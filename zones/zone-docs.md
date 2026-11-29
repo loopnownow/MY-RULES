@@ -8,6 +8,7 @@ owns: [Z3, N2]
 # `{doc_root}` 区（资料库）
 - 中文称**资料库**；活根是 `{doc_root}` / `{lib_root}`（`_Library`，旧名 `_Docs`；原 `_library` 已摊平进本根）。三仓在 `{github_root}`，mem 在 `{mem_root}`。与 `{RAW}`（数据库）分区，勿混称。
 - 管：`{lib_root}` 各席、glossary 入口、资料库分桶、harvest 对象与布局、H1–H4、harvest 授权（§Z3）、ASCII 目录命名（§N2）。mem 查阅 → `My rule.md` §W3。
+- 管理权：内容、结构、harvest 耐久台账与 QC、检索 / 盘点归 Victor；harvest 仍由 00 调度，耐久抽取落入本根由 Victor 接收。→ `My rule.md` §7。
 - 不管：批件与期刊池契约（→ `library-taxonomy.md`）；`{DEL}` 三档与新建禁区（→ `zone-del.md`）。
 
 # 1 先判 harvest 再定落点（H1–H4）

@@ -127,7 +127,9 @@ owns: [W1, W2, W3, W4, W5, X1, P1, S1, S2]
 
 # 7 库管理 / 座位
 管理栈分三层，是管理权划分，不改活树、不搬家。三仓物理上在 `{github_root}\`。治理正文只写本仓，不进任何 bot 的 mem，也不放 `{doc_root}`。
-- 一层：规则与调度归 Aitor（本仓）。敏感信息（地址、电话、伦理批件号）只进 Vault（只写标签），不进 mem、不进仓。mem 条数与查阅 → `execution.md`、§W3；记忆不顶 Rules / Skills。
-- 二层：`{SKILLS}` 是全席 SSOT，不整仓划给单一席。Lee 只管 06 指针和机械 validate/pack；02 / 03 / 05 / 07 技能仍归 Loopnow / Victor / Aitee。`{code_root}` 归 Loopnow（含 `db-library`、库结构与台账字段）。
-- 三层：`{doc_root}` 内容与结构（与 `{lib_root}` 同根，harvest 耐久台账）归 Victor；检索 / 盘点归 Bai。`{RAW}` 不整库划席：`db-library`、库结构与台账字段归 Loopnow；目录说明与预览归 Aitee（不改表结构、不写脚本）。`{DEL}` 归 Bai；清空只由主人手动（§X1）。
+- 一层：规则与调度归 Aitor。本仓（`{github_root}\MY-RULES`）内容、结构、台账与 QC，以及技能 00 执行，归 Aitor。harvest 仍由 00 调度（`00_orchestrator/harvest`），不新开 fine ID，不整项划给 Bai。`{mem_root}` 不划给专员（§W3 不变）。敏感信息（地址、电话、伦理批件号）只进 Vault（只写标签），不进 mem、不进仓。mem 条数与查阅 → `execution.md`、§W3；记忆不顶 Rules / Skills。
+- 二层：`{SKILLS}` 是全席 SSOT，不整仓划给单一席。Lee 执行 06，并负责整仓 MY-SKILLS 的机械 validate / tests / CI；不改 00 / 02 / 03 / 05 / 07 技能正文。02 执行归 Loopnow，03 归 Victor，05 与 07 归 Aitee。`{code_root}`（`{github_root}\MY-CODES`）内容、结构、台账与 QC 归 Loopnow。`{RAW}` 库结构、台账与 db-library 归 Loopnow（含原 Aitee 的目录说明 / 预览，不再分席）。
+- 三层（资料库）：`{doc_root}` / `{lib_root}`内容、结构、harvest 耐久台账与 QC 归 Victor；检索 / 盘点也归 Victor（Bai 不再做 `{doc_root}` 检索 / 盘点）。耐久抽取落入 `_Library`，由 Victor 接收；SCI 期刊核验（来信）仍交 Victor。fill-protocol 例外不变（正文留 03，执行 Bai）。
+- 三层（课题）：活阶段夹（`drafting` / `pre-submit` / `reviewing` / `accepted`）内容、结构、稿件台账与 QC 归 Aitee；`archived` 不由单席独管（closeout 会碰到 `_Library` 与 `{DEL}`），仅主人点名 closeout 时协同。课题内 `<project>\_Docs\` 是课题约定，不是实验室根。
+- 三层（`{DEL}`）：`{DEL}` 内容、结构与 QC 归 Bai（park / 勿清空 / 仅主人清空）；投稿门户、伦理表与主人邮箱仍归 Bai。不把 harvest 整项划给 Bai。
 各座管本层、向 Aitor 汇报。写盘仍须当轮点名（§W1）；三仓变更仍走 §S2，须「合」。活树与根对照 → `workspace-layout.md`；席位执行 → `execution.md`；各区细则 → 对应 `zone-*.md`。

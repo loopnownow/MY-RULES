@@ -8,6 +8,7 @@ up: My rule.md §5
 - 中文称**数据库**；活根仍是 `{RAW}`，不改路径、不另造活根。与 `{doc_root}`（资料库）分区，勿混称。
 - 管：`{RAW}` 落点、家族分桶、`_PHI` / `__zip`（学位目标落点 `__zip\thesis`）、`Family` 目标树、家族库与子库 1+N、散表归并、`_DataBase` 可收、`_grants` / `_reviews`。
 - 不管：表结构与 DICOM 映射（→ `db-schema.md`）；D 码（→ `db-gates.md`）；伦理材料留存（→ `library-taxonomy.md` §3）。
+- 管理权：`{RAW}` 归 Loopnow，不再与 Aitee 分席。→ `My rule.md` §7。
 
 ## 1 `{RAW}`
 

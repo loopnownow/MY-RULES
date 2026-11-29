@@ -7,6 +7,7 @@ owns: [Z1, Z2]
 
 # 子工程区
 - 管：阶段夹与课题名、阶段库管理、closeout、accepted 收工、archived 冷库（仍是冷库，不进阶段别名）、项目内文件落点、子工程约定、`settings.ini` 与 codes / skills 的调用口径。
+- 管理权：活阶段夹归 Aitee；`archived` 不独管。细则 → `My rule.md` §7。
 - 不管：`ref\` 地图（→ `project-ref-layout.md`）；稿件硬闸（→ `manuscript-docx.md`）。
 
 ## 阶段夹与课题名

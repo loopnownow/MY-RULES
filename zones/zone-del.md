@@ -7,6 +7,7 @@ owns: [X2, N1]
 
 # {DEL} 区
 - 管：`{DEL}` 三档怎么落、落 `harvested` 前三查、活依赖怎么解、新建禁区（§N1）、旧稿与中间件落点（§X2）、永不自动清名单。
+- 管理权：内容、结构与 QC 归 Bai（park / 勿清空 / 仅主人清空）。→ `My rule.md` §7。
 - 不管：harvest 方法与对象（→ `zone-docs.md`）、编辑授权（→ `My rule.md` §2）、扫描实现（→ `{doc_root}\test\cleanup_scan.py`）、何时清（→ `QC.md` §5）。
 
 # 1 `{DEL}` 三档
