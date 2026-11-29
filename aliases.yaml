@@ -65,7 +65,7 @@ entries:
 
   - old: 'D:\0script'
     tokens: ['0script']
-    new: '{code_stats}\tools\<fine-id>\'
+    new: '{code_root}\tools\<group>\'
     kind: dir
     status: retired
     ref: 'workspace-layout.md 文件落点'

@@ -13,11 +13,12 @@ owns: [X2, N1]
 | 档 | 判据 | 可弃度 | 处置 |
 |---|---|---|---|
 | `park` | 未定归属、待分流的旧件 | 可弃 | 定期清，或按 `zone-docs.md` §1（H1–H4）分流 |
-| `harvest-park` | 可能抽出 how-to 的批次 | 条件可弃 | 抽完或判 H2 后移 `harvested` |
+| `harvest-park` | 可能抽出 how-to 的批次 | 条件可弃 | promote 只更新台账与去向；夹迁 `harvested` 是 closeout，须主人点名或主人自己清 `{DEL}` |
 | `harvested` | 已抽完 / 不需要抽的剩余件 | 可弃 | 达保留期由城城手动清 |
 
 - 三档一律**平铺**，不再新增层级；旧档名映射见 `aliases.yaml`（`kind: del_tier`）。harvest 轮次夹是三档下的分类目录，不是新的可弃度档。
 - **harvest 剩余件**：一次 harvest 之后应进 `{DEL}` 的剩余件一律落 `harvested`，含原可进 `_by-project` 或 `harvest-park` 的收尾件；非 harvest 的三档落点不变。
+- **promote 不是夹迁**：promote 只更新 `{doc_root}\harvest\LEDGER.tsv` 与去向，不自动把轮次夹移出 `{DEL}\harvest-park\rounds\`。把该夹移 `{DEL}\harvested\rounds\<round>\` 是 closeout，须主人点名或主人自己清 `{DEL}`；执行方不得自动搬字节。待定 ≠ H2：有可复用做法但无现行 fine id 的，记待定，不因缺细 ID 判 H2 丢掉。
 - **禁止活指针引用 `{DEL}`**：不得留 junction / link / 写死路径指向 `{DEL}` 内文件（实例：DSH profile `link:` 项指向 `.Del\_by-function\…\bundle`）。
 - **只能主人清空**：`{DEL}`（含就地 `_Del`）只能由主人手动清空；执行方不得清空、批量删除或「压缩后删除」。主人逐项点名删除时，须先备份台账与报告。
 - **空目录**：确认目录内文件已全部落位、文件数为 0 后，才可移除该空目录。
