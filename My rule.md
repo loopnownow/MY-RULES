@@ -48,7 +48,7 @@ owns: [W1, W2, W3, W4, W5, X1, P1, S1, S2]
 | `{doc_root}` 其余 | 禁止，除非当轮点名「放 _Docs」或用户当轮明确同意；默认禁 mkdir | 须当轮点名 | 须当轮点名 | 禁止 |
 | 子工程根与 `ref\` 其余子夹 | 仅限 §3 落点表所列交付，且须当轮点名 | 须当轮点名 | 须当轮点名；把原件移出子工程根须先同意 | 禁止 |
 | `.docx` / `.pdf` 稿件 | 无稿不造空件（§M4） | 须当轮点名；只许 Track Changes 增量（§M1） | 覆盖禁止；回滚须当轮点名（§M3） | 禁止 |
-| `{RAW}` | 默认只读，`_index.csv` 与 `_diseases.csv` 除外；其余须当轮点名 | 须当轮点名 | 须当轮点名 | 禁止 |
+| `{RAW}` | 默认只读，`_index.csv` / `_index-nonpaper.csv` 与 `_diseases.csv` 除外；其余须当轮点名 | 须当轮点名 | 须当轮点名 | 禁止 |
 | `{RULES}`、`{SKILLS}` | 只读 | 只读 | 只读 | 只读；变更走 PR（§S1、§S2） |
 | `{code_root}` | 允许写代码；`{code_modules}` 增改移须先同意 | 同左 | 同左 | 禁止 |
 
@@ -77,7 +77,7 @@ owns: [W1, W2, W3, W4, W5, X1, P1, S1, S2]
 | `{SKILLS}` | `D:\MyProjects\_Docs\GitHub\MY-SKILLS` |
 | `{code_root}` / `{code_stats}` | `D:\MyProjects\_Docs\GitHub\MY-CODES` |
 | `{code_modules}` | `{code_root}\modules` |
-| `{RAW}` | `D:\MyProjects\_DataBase`（除 `_index.csv` / `_diseases.csv` 只读） |
+| `{RAW}` | `D:\MyProjects\_DataBase`（除 `_index.csv` / `_index-nonpaper.csv` / `_diseases.csv` 只读） |
 | `{DEL}` | `D:\MyProjects\.Del` |
 | `{doc_root}` / `{lab_root}` | `D:\MyProjects\_Docs` / `D:\MyProjects` |
 | `{lib_root}` | `{doc_root}\_library` |
