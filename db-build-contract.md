@@ -23,7 +23,7 @@ up: My rule.md §5
 | 3 | 不设同月多次检查；随访按「间隔 ≥6 个月一次」；术前 / 术后按实际时间。 |
 | 4 | `dict` / `qc` 不放映射（中文）；映射在入库前解决（`map.csv` 台账）。 |
 | 5 | 「列名与值语义不符」算停列第 6 类。 |
-| 6 | **已落地（2026-11-28）**：`dict` 已升级为全局单表 `{RAW}\Family\dict.db`（24,329 行）；26 个家族已进 `{RAW}\Family\`（VEGF 仅家族库，`meta.no_data=1`）；旧家族树整体在 `{DEL}\_by-function\db5t-build-20261128\retired-20261128\`。 |
+| 6 | **已落地（2026-11-28）**，盘面以 2026-11-29 清点为准：`dict` 已升级为全局单表 `{RAW}\Family\dict.db`（20,753 行；此前官方落盘计数为 24,329，差额原因未查）；31 个家族夹已进 `{RAW}\Family\`。无活叶 5 个：`GDM`、`LAA`、`SFRP4`、`STD`、`VEGF`（其中 `LAA` 有 `__zip` 叶档但无兄妹叶夹）。有叶无 `__zip`：`MM`。仅 `_PHI`、无叶无 `__zip`：`GDM`、`SFRP4`、`STD`、`VEGF`。旧家族树整体在 `{DEL}\_by-function\db5t-build-20261128\retired-20261128\`。 |
 | 7 | 试点重建现库、开工前备份（不用影子库）是待另点名的操作口径；本批未备份、未重建、未改现行家族 `.db`。 |
 | 8 | DB 数据按实际填写，参考区间只是软门（D93 基线数字只报数，不是失败阈值）。 |
 | 9 | `NLR` / `PLR` 要有 `canonical_id`（`lab.nlr` / `lab.plr`，`role=derived`，`unit=ratio`）。 |
@@ -110,10 +110,8 @@ up: My rule.md §5
 - dict 里没有该列 → 不许 ALTER，先补 dict 行。
 - dict 行通过 `source='map:<slug>#<n>'` 指回 map.csv 行号。
 
-建该全局库**已落**（2026-11-28，`mkdict.py`）：28 家族里 25 个有旧 `dict`（LAA / UGIB / VEGF 为空表，待补），
-旧 11 列补 `unit_si` / `enum_values` / `canonical_id` 三列为 14 列，另追加 116 行 `scope='stage'` 骨架行
-（家族表全列 + `src` / `person` / `qc` 全列 + `clin` 头 11 列与 15 个 `path_*`），合并后 24,329 行，
-43 处同键异写进冲突报告（`id.name` / `id.id_status` / `ref_project.period_unit` 在列）。
+建该全局库**已落**（2026-11-28，`mkdict.py`）：当时按 28 家族合并为 24,329 行（旧 11 列补 `unit_si` / `enum_values` / `canonical_id` 三列为 14 列，另追加 116 行 `scope='stage'` 骨架行；43 处同键异写进冲突报告）。
+**2026-11-29 盘面**：`dict` 20,753 行，`meta` 11 行；`scope` 为 `stage` 116 行、`family` 24 行，其余为 `proj:<slug>`。以本轮计数为准，不编造与 24,329 的差额原因。
 D95 按 `DB5T_DICT` 读该表；旧家族库里的 `dict` 表未删（那是批 C）。
 
 ### 过渡期口径（D95 / D96 / D98）
@@ -238,7 +236,7 @@ _DataBase\
 │  │  ├─ __zip\<leaf>\        ← 源压缩包（双下划线，不改名）
 │  │  ├─ __zip\thesis\<slug>\ ← 论文原件目标落点（勿再新建 _thesis）
 │  │  └─ <slug>\<slug>db      ← 子工程库：clin / person / qc / src / _modules_* / *_value
-│  └─ …共 28
+│  └─ …共 31
 └─ _grants\ _lab\ _med\ _reviews\ _teach\        ← 不再新建 _work 类工作区
 ```
 
@@ -246,7 +244,8 @@ _DataBase\
 - 勿再新建 `_thesis`；论文目标落点 `__zip\thesis\<slug>\`；实体改挂待另点名。
 - 非家族目录留 `_DataBase` 根，不搬进 `Family\`。
 - `__zip` 下普通叶仍 ≤2 层（`__zip\<leaf>\<文件>`）；`__zip\thesis\<slug>\<文件>` 是学位支例外。
-- 自 `_DataBase` 起：`Family` 深 1，家族深 2，叶深 3，子库文件深 4。现行盘面在迁入 `Family\` 之前仍为 `{RAW}\<family>\...`（自 `_DataBase` 起总深 3）。
+- 自 `_DataBase` 起：`Family` 深 1，家族深 2，叶深 3，子库文件深 4。现行盘面已迁入 `{RAW}\Family\`。
+- 叶库预置官方模态空桩（白名单 7 对：`_modules_<mod>` + `<mod>_value`，即使现行工作簿空席不垫）；白名单外的特征域须成对追加，禁止多模态共用一张长表。不要把「库里已有某模态宽表」读成「这份工作簿有该模态数据」。
 
 ## D93–D99 实测基线
 

@@ -1,13 +1,11 @@
 ---
 name: library-taxonomy
-description: 库分类 L1/L2、三库分工、批件与期刊池契约；伦理材料留存。
+description: 库分类 L1/L2、文献三库与其它根席分工、批件与期刊池契约；伦理材料留存。
 ---
 
 # 库分类与三库契约（L1/L2 SSOT）
 
-**范围**：`{doc_root}\_library` 下的 `references`（全文）、`lit-bank`（书目）、`journals`（期刊池）、
-
-`ethics`（批件/提取），以及子工程 `ref\citation` / `ref\refer` 的分工。
+**范围**：`{doc_root}\_library` 的现役根席：`references`（全文）、`lit-bank`（书目）、`journals`（期刊池）、`ethics`（批件/提取）、`lab-ref-ranges`（写稿/审稿数值可压性）、`glossary`（自有写作语料）、`scanner-registry`（扫描参数）、`graduate`（名册脱敏备份，不外发），以及子工程 `ref\citation` / `ref\refer` 的分工。文献侧三库（references / lit-bank / journals）与 ethics 的 L1/L2 仍按 §1–§4；后四席不按临床 L1/L2 归类。
 
 权威顺序：用户当轮 > 本文件 > `project-ref-layout.md` > `zone-docs.md` / `workspace-layout.md`。
 
@@ -43,6 +41,9 @@ description: 库分类 L1/L2、三库分工、批件与期刊池契约；伦理�
 | `_library\journals\` | 期刊池 `index.csv`（单表；不再留 xlsx）/ `l1-l2-map.csv` / 选刊侧私有 `whitelist-submitted.csv` + `submission-prior.jsonl`（旧表按年重建时移 `{DEL}`，不留 `archive\`） | 全文、`submission-urls.csv`、名单本体 |
 | `_library\ethics\` | `approvals\<L1>\<L2>\` 批件 PDF + `approvals-index.xlsx` + `extract\`（briefs/phrases/doc-role/held-out 提取层） + **`sections\`** | 已填申请材料原件、第二份全文副本 |
 | `_library\glossary\` | **自有写作语料 + 四层**（与 glossary README 同口径）：`words\` / `sentences\` / `paragraphs\` + `sections\*.md` **指针页**（无正文）+ `index.csv`（**13 列**，含 `sections` 列，**由 md 生成**）；证据层 `banks\`（jsonl + `glossary.db`，gitignore；`GATES.md` 已清）。环境变量 **`GLOSSARY_ROOT`**。判据 SSOT 在 `{SKILLS}\05_manuscript\base\vocab\`（+ 具名 advanced）；此处只放实例 + `rule_ptr` | **他人文献**（不进 `references`/`lit-bank`）、L1/L2 归类、规则/词表本体 |
+| `_library\lab-ref-ranges\` | 写稿/审稿数值可压性工作簿（`lab-reference-ranges.xlsx` + `schema.yaml`）。不是临床决策支持，不能替代机构 LIS | 含 PHI 的 LIS 导出；实验室区间不要写入 `scanner-registry` |
+| `_library\scanner-registry\` | 扫描参数：稿件摘录工作簿 `scanner-parameter-registry.xlsx` 与 DICOM 头汇总 `protocol-registry.csv`。二者互补，csv 不是唯一 SSOT | 实验室参考区间；不要把机读行（机构/站点字段）写入技能正文 |
+| `_library\graduate\` | 名册脱敏备份（gitignore，不进 Harvest watch，不可外发） | 账号、密码、证件号；不要把名册行写入技能或规则 |
 
 子工程侧：`ref\refer\` 只放**文献指针**（`DOI_*.md`，`fulltext:` 指向 `_library\references`）+ NLM 引用与摘要列表 + 写作参考；
 `ref\citation\` 放**审计台账 + 期刊/候选刊**（见 `project-ref-layout.md`）。
@@ -53,7 +54,8 @@ description: 库分类 L1/L2、三库分工、批件与期刊池契约；伦理�
 - `approval_id`：批号规范化（空格 -> `-`，去「编号未知」段）；确缺时 `NOID` / `<机构>-<year>-NOID`。
 - `year`：批准日期年 > 批号内年份 > `NOYEAR`。
 - 索引 `approvals-index.xlsx` 19 列：`seq,l1,l2,approval_id,id_year,approval_date,valid_until,project_title,institution,file_name,rel_path,pages,size_kb,sha256,archive_name,original_name_zh,id_source,needs_owner,note`。
-- `approval_date` 与 `valid_until`（**批件有效期**）必录；扫描件无文本层时用本机 OCR 出候选 + **人工确认**，只补空、不覆盖人工值。
+- `approval_date` 与 `valid_until`（**批件有效期**）必录；批件未载明有效期时显式填 `NOEXP`（区分「没有」与「还没做」）。扫描件无文本层时用 OCR 出候选 + **人工确认**，只补空、不覆盖人工值。
+- 压缩件为现役批件（建议体积较小）；未压缩原件在 `approvals\_originals\<L1>\<L2>\`，与压缩件同名（扩展名随原件）。台账 `_MANIFEST.tsv` 记复制关系。`approvals-index.xlsx` **只登记压缩件**；原件不另开索引行。原件只复制入库，不从 `{DEL}` 退役树删移。压缩件与原件哈希不同属正常，不要用压缩件哈希去对原件台账。
 - 子工程只挂指针（批号 + 路径），不存批件副本。
 - **伦理材料落点** = `_Docs\_library\ethics\`，只收两处产物：`approvals\<L1>\<L2>\` + `approvals-index.xlsx`（批件 PDF）、`extract\{briefs,phrases}\`（写作模式提取物，SSOT 层）。`sections\` 是空白表分节的生成物，不手放原件。`_DataBase` 侧不设伦理桶：原件按家族落 `{DEL}\retired-ethics\<family>\`，带 sha256 台账。
 - **批件原件**：仅保留日期 ≥ 2023-11-10 的进 `_Docs\_library\ethics\approvals\<L1>\<L2>\`，并在 `approvals-index.xlsx` 登记。日期取批件批准日 / 文件标注日（能确定者）；**早于 2023-11-10** 的批件原件 → `{DEL}`。分类口径见本节，不另造 approvals 路径。
@@ -73,7 +75,7 @@ description: 库分类 L1/L2、三库分工、批件与期刊池契约；伦理�
 ## 5 索引与巡检（harvest-watch）
 
 `_library\INDEX.md` 的 Harvest watch 段是**索引清单**：只列路径、形态、计数、复查节奏
-（`lit-bank/index.csv`、`references/index.csv`、`journals/index.csv`、`journals/l1-l2-map.csv`、`journals/whitelist-submitted.csv`、`journals/submission-prior.jsonl`、`ethics/approvals-index.xlsx`、`glossary/index.csv` + `glossary/banks/` 的 jsonl 与 `glossary.db`）。
+（`lit-bank/index.csv`、`references/index.csv`、`journals/index.csv`、`journals/l1-l2-map.csv`、`journals/whitelist-submitted.csv`、`journals/submission-prior.jsonl`、`ethics/approvals-index.xlsx`、`glossary/index.csv` + `glossary/banks/` 的 jsonl 与 `glossary.db`、`lab-ref-ranges` 工作簿、`scanner-registry` 工作簿与 `protocol-registry.csv`）。`graduate\` 为内部备份，不进 Harvest watch。
 
 **禁止**把 PDF 全文、批件扫描、期刊全量行抽进技能正文；技能只引用路径与列名。
 
@@ -81,3 +83,7 @@ description: 库分类 L1/L2、三库分工、批件与期刊池契约；伦理�
 
 - 库内改名/移动：保留 `MOVED-FROM.md` 记录；被替代原件进 `{DEL}\_by-project\<task>\superseded\`。
 - 未进 `accepted\` 前，子工程的临时/中间/旧版/试跑一律 `ref\tmp\`；**禁止自动进 `{DEL}`、禁止自动删**。
+
+- `_library` 下深度 ≤3 层（数据年份目录除外）。**不预建空 L1/L2**；L2 判不出落 `<L1>\_unmapped\`，索引标 `needs_owner`，不硬凑。盘上若出现 `pending-L2` 之类与 `_unmapped` 不同的待裁决夹名，保持待主人裁决，不要把某席 README 里的旧 L2 表当 SSOT，也不要擅自编目。
+- 库内**不建 `archive\`**；旧表或过窗记录整表或整批移 `{DEL}`，并在 `MOVED-FROM.md` 记一行。
+- 根上现役说明文件是 `README.md` / `INDEX.md` / `MOVED-FROM.md`。盘已打平：不再有树级 `personal\` / `base\` 目录；`lit-bank` 的 personal/base 只是 `index.csv` 的 `layer` 字段。`STRUCTURE.md` 里出现的 `personal/base` 人读层是史证，勿据此重建目录。
