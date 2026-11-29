@@ -84,6 +84,6 @@ description: 库分类 L1/L2、文献三库与其它根席分工、批件与期�
 - 库内改名/移动：保留 `MOVED-FROM.md` 记录；被替代原件进 `{DEL}\_by-project\<task>\superseded\`。
 - 未进 `accepted\` 前，子工程的临时/中间/旧版/试跑一律 `ref\tmp\`；**禁止自动进 `{DEL}`、禁止自动删**。
 
-- `_library` 下深度 ≤3 层（数据年份目录除外）。**不预建空 L1/L2**；L2 判不出落 `<L1>\_unmapped\`，索引标 `needs_owner`，不硬凑。现行未映射夹名是 `_unmapped`；盘上若仍有 `pending-L2` 等旧名，改名为 `<L1>\_unmapped\`，文件仍不硬编进 index。不要把某席 README 里的旧 L2 表当 SSOT。
+- `{lib_root}` 下深度 ≤3 层（数据年份目录除外）。**不预建空 L1/L2**；L2 判不出落 `<L1>\_unmapped\`，索引标 `needs_owner`，不硬凑。现行未映射夹名是 `_unmapped`；盘上若仍有 `pending-L2` 等旧名，改名为 `<L1>\_unmapped\`，文件仍不硬编进 index。不要把某席 README 里的旧 L2 表当 SSOT。
 - 库内**不建 `archive\`**；旧表或过窗记录整表或整批移 `{DEL}`，并在 `MOVED-FROM.md` 记一行。
 - 根上现役说明文件是 `README.md` / `INDEX.md` / `MOVED-FROM.md`。盘已打平：不再有树级 `personal\` / `base\` 目录；`lit-bank` 的 personal/base 只是 `index.csv` 的 `layer` 字段。`STRUCTURE.md` 里出现的 `personal/base` 人读层是史证，勿据此重建目录。

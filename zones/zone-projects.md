@@ -104,7 +104,7 @@ owns: [Z1, Z2]
 - **非阶段：** 不进阶段表、不进 `study_folder_stage_aliases`；`project-state.yaml` 的 `stage` 保持 `accepted`（不加 `archived` 枚举，避免 MY-SKILLS PR）。
 - **与 QC 禁令消歧：** `My rule.md` §6 与 `skills.md` §6 的 skip/archived 禁令只约束**技能树/文档 QC**，**不适用**项目冷库；冷库 = 已完成，不是未处理。
 - **只读默认：** 冷库不参与日常检索/改写；解冻 = 移回对应阶段夹 + 移除 `ARCHIVED.md`（须当轮点名）。
-- **命名：** `name_zh → prefix` 进 `{mem_root}\people.csv`（`/mem/` 已 gitignore、`{doc_root}` 仓无 remote）。
+- **命名：** `name_zh → prefix` 进 `{mem_root}\people.csv`。
 - 不预建空夹；同一 `<prefix_suffix>` 不重复。
 
 ## 文件落点
