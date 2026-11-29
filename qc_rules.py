@@ -30,6 +30,8 @@ import sys
 from difflib import SequenceMatcher
 from pathlib import Path
 
+from check_paths import index_live_rules, resolve_rule
+
 ROOT = Path(__file__).resolve().parent
 
 CONTENT = [
@@ -70,7 +72,17 @@ BAN_CUES = ("勿再新建", "已退役", "退役", "禁止", "勿用", "不要",
 
 
 def load(name: str) -> str:
-    return (ROOT / name).read_text(encoding="utf-8")
+    path = resolve_rule(name, ROOT)
+    if path is None:
+        raise FileNotFoundError(name)
+    return path.read_text(encoding="utf-8")
+
+
+def rule_exists(name: str) -> bool:
+    try:
+        return resolve_rule(name, ROOT) is not None
+    except ValueError:
+        return True
 
 
 def lines(name: str):
@@ -98,18 +110,26 @@ def fail(gate: str, msg: str) -> dict:
 
 def check_r1() -> list[dict]:
     hits = []
+    unique, dupes = index_live_rules(ROOT)
+    for name, paths in sorted(dupes.items()):
+        locs = ", ".join(sorted(p.relative_to(ROOT).as_posix() for p in paths))
+        hits.append(fail("R1", f"{name}: duplicate live-rule basename ({locs})"))
+    if "My rule.md" in dupes or "My rule.md" not in unique:
+        if "My rule.md" not in unique and "My rule.md" not in dupes:
+            hits.append(fail("R1", "My rule.md: routed but missing on disk"))
+        return hits
     router = load("My rule.md")
     routed = set(re.findall(r"`([A-Za-z0-9_.-]+\.md)`", router))
     fm = frontmatter(router)
     if fm.get("routes"):
         routed |= {x.strip(" []") for x in fm["routes"].split(",") if x.strip()}
     routed.add("My rule.md")
-    local = {p.name for p in ROOT.glob("*.md") if p.name not in ARCHIVE}
+    local = {name for name in unique if name not in ARCHIVE}
     for name in sorted(local):
         if name not in routed:
             hits.append(fail("R1", f"{name}: live file not reachable from My rule.md routing"))
     for name in sorted(routed & local):
-        if not (ROOT / name).exists():
+        if not rule_exists(name):
             hits.append(fail("R1", f"{name}: routed but missing on disk"))
     return hits
 
@@ -253,7 +273,7 @@ def check_r9() -> list[dict]:
                 if m.group(1):
                     last = m.group(1)
                 target = last
-                if target in ARCHIVE or not (ROOT / target).exists():
+                if target in ARCHIVE or not rule_exists(target):
                     continue
                 ref = m.group(2)
                 if not ok(target, ref):
@@ -386,7 +406,7 @@ def letter_defs() -> dict[str, list[tuple[str, int, str]]]:
 
 
 def heading_texts(name: str) -> list[str]:
-    if not (ROOT / name).exists():
+    if not rule_exists(name):
         return []
     heads = []
     for line in load(name).splitlines():
@@ -447,7 +467,7 @@ def check_r14() -> list[dict]:
             for m in TITLE_PTR_RE.finditer(line):
                 target = m.group(1) or name
                 title = m.group(2)
-                if not (ROOT / target).exists():
+                if not rule_exists(target):
                     hits.append(fail("R14", f"{name}:{i}: title pointer target missing: {target}"))
                     continue
                 if not title_matches(title, heading_texts(target)):
@@ -463,7 +483,7 @@ def check_r14() -> list[dict]:
             hits.append(fail("R14", f"{name}: unparsable up: {up!r}"))
             continue
         target, secn = m.group(1).strip(), m.group(2)
-        if not (ROOT / target).exists():
+        if not rule_exists(target):
             hits.append(fail("R14", f"{name}: up: target missing: {target}"))
             continue
         if secn and re.match(r"^\d", secn):
@@ -490,7 +510,7 @@ def check_r14() -> list[dict]:
             if len(cells) < 2 or cells[0] in {"触发", "触发条件"} or cells[1] in {"读", "读什么"}:
                 continue
             for fn in re.findall(r"`([A-Za-z0-9_. -]+\.md)`", cells[1]):
-                if (ROOT / fn).exists():
+                if rule_exists(fn):
                     read_md.append(fn)
         if set(routes) != set(read_md):
             hits.append(fail(

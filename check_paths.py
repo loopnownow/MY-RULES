@@ -27,6 +27,84 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 
+
+LIVE_RULE_DIRS = ("core", "zones", "database", "projects", "library")
+LIVE_SCAN_EXCLUDE = frozenset({"tests", "tools", ".github", ".git", "__pycache__"})
+
+
+def iter_live_rule_md(root: Path):
+    """Yield live-rule markdown at the repo root and in the five feature folders.
+
+    Only immediate ``*.md`` files in those directories are considered. The
+    scan never walks ``tests/``, ``tools/``, ``.github/``, ``.git/``, or
+    ``__pycache__``, so ``tools/README.md`` is not a live routed rule.
+    """
+    bases = [root]
+    bases.extend(root / name for name in LIVE_RULE_DIRS)
+    for base in bases:
+        if not base.is_dir():
+            continue
+        try:
+            rel_base = base.relative_to(root)
+        except ValueError:
+            continue
+        if any(part in LIVE_SCAN_EXCLUDE for part in rel_base.parts):
+            continue
+        for path in sorted(base.glob("*.md")):
+            if path.is_file() and path.suffix.lower() == ".md":
+                yield path
+
+
+def index_live_rules(root: Path) -> tuple[dict[str, Path], dict[str, list[Path]]]:
+    buckets: dict[str, list[Path]] = {}
+    for path in iter_live_rule_md(root):
+        buckets.setdefault(path.name, []).append(path)
+    unique: dict[str, Path] = {}
+    dupes: dict[str, list[Path]] = {}
+    for name, paths in buckets.items():
+        if len(paths) == 1:
+            unique[name] = paths[0]
+        else:
+            dupes[name] = paths
+    return unique, dupes
+
+
+def resolve_rule(name: str, root: Path | None = None) -> Path | None:
+    """Resolve a unique live-rule basename under *root*.
+
+    Markdown files are found in the repo root or the five feature folders.
+    Non-markdown files such as ``aliases.yaml`` are resolved at the repo
+    root only. Returns ``None`` if the basename is missing. Raises
+    ``ValueError`` when the same live markdown basename appears more than
+    once.
+    """
+    if root is None:
+        root = ROOT
+    basename = Path(name).name
+    if not basename.lower().endswith(".md"):
+        path = root / basename
+        return path if path.is_file() else None
+    unique, dupes = index_live_rules(root)
+    if basename in dupes:
+        locs = ", ".join(
+            sorted(p.relative_to(root).as_posix() for p in dupes[basename])
+        )
+        raise ValueError(f"duplicate live-rule basename {basename}: {locs}")
+    return unique.get(basename)
+
+
+def check_unique_live_rules(root: Path | None = None) -> list[str]:
+    if root is None:
+        root = ROOT
+    _, dupes = index_live_rules(root)
+    hits: list[str] = []
+    for name, paths in sorted(dupes.items()):
+        locs = ", ".join(sorted(p.relative_to(root).as_posix() for p in paths))
+        hits.append(f"duplicate live-rule basename {name}: {locs}")
+    return hits
+
+
+
 REQUIRED_RULES_MD = (
     "skills.md",
     "My rule.md",
@@ -180,8 +258,8 @@ def resolve_skills() -> Path | None:
 def check_skill_cites(skills: Path) -> list[str]:
     missing: list[str] = []
     for name in REQUIRED_RULES_MD:
-        path = ROOT / name
-        if not path.is_file():
+        path = resolve_rule(name, ROOT)
+        if path is None:
             missing.append(f"required Rules file missing: {name}")
             continue
         text = path.read_text(encoding="utf-8")
@@ -201,8 +279,8 @@ def check_stale_md_paths() -> list[str]:
     """N14: Rules MD must not claim stale live paths that conflict with SSOT."""
     bad: list[str] = []
     for name in SCAN_MD:
-        path = ROOT / name
-        if not path.is_file():
+        path = resolve_rule(name, ROOT)
+        if path is None:
             if name in REQUIRED_RULES_MD:
                 continue
             bad.append(f"scan target missing: {name}")
@@ -244,8 +322,12 @@ def check_f15_mirrors(skills: Path, rules_root: Path | None = None) -> list[str]
             src_name, claimed = m.group(1), m.group(2).lower()
             rel = path.relative_to(skills).as_posix()
             seen.add(rel)
-            src = root / src_name
-            if not src.is_file():
+            try:
+                src = resolve_rule(src_name, root)
+            except ValueError as exc:
+                bad.append(f"F15: {rel} {exc}")
+                continue
+            if src is None:
                 bad.append(f"F15: {rel} mirrors missing source {src_name}")
                 continue
             actual = sha256_8(src)
@@ -262,7 +344,12 @@ def check_f15_mirrors(skills: Path, rules_root: Path | None = None) -> list[str]
 
 
 def check(skills: Path) -> list[str]:
-    return check_skill_cites(skills) + check_stale_md_paths() + check_f15_mirrors(skills)
+    return (
+        check_unique_live_rules(ROOT)
+        + check_skill_cites(skills)
+        + check_stale_md_paths()
+        + check_f15_mirrors(skills)
+    )
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -372,3 +372,49 @@ def test_r17_missing_undeclared_code():
             "本表覆盖 D1–D3。D3 不存在。\n| 码 | 说明 |\n|---|---|\n| D1 | 一 |\n",
         )
         assert gates(run(tmp), "R17")
+
+
+def test_r1_tools_readme_is_not_a_live_rule():
+    with tempfile.TemporaryDirectory() as d:
+        tmp = Path(d); build(tmp)
+        tools = tmp / "tools"
+        tools.mkdir()
+        (tools / "README.md").write_text("# tools helper\n", encoding="utf-8")
+        (tmp / ".github").mkdir()
+        (tmp / ".github" / "extra.md").write_text("# ci note\n", encoding="utf-8")
+        (tmp / "tests").mkdir()
+        (tmp / "tests" / "extra.md").write_text("# test fixture\n", encoding="utf-8")
+        assert not gates(run(tmp), "R1")
+
+
+def test_r1_live_file_in_feature_folder_resolves():
+    with tempfile.TemporaryDirectory() as d:
+        tmp = Path(d); build(tmp)
+        dest = tmp / "core"
+        dest.mkdir()
+        (tmp / "skills.md").replace(dest / "skills.md")
+        assert run(tmp) == []
+        qc.ROOT = tmp
+        assert "正文" in qc.load("skills.md")
+
+
+def test_r1_duplicate_basename_fails():
+    with tempfile.TemporaryDirectory() as d:
+        tmp = Path(d); build(tmp)
+        (tmp / "core").mkdir()
+        (tmp / "core" / "skills.md").write_text(
+            "---\nname: skills\ndescription: d\n---\n# 0\n正文。\n",
+            encoding="utf-8",
+        )
+        qc.ROOT = tmp
+        hits = gates(qc.check_r1(), "R1")
+        assert hits
+        assert any("duplicate live-rule basename" in h["msg"] for h in hits)
+
+
+def test_r1_same_name_in_tests_is_not_a_duplicate():
+    with tempfile.TemporaryDirectory() as d:
+        tmp = Path(d); build(tmp)
+        (tmp / "tests").mkdir()
+        (tmp / "tests" / "skills.md").write_text("# not a live rule\n", encoding="utf-8")
+        assert not gates(run(tmp), "R1")

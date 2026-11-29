@@ -55,3 +55,15 @@ def test_f15_fails_when_source_missing(tmp_path: Path) -> None:
     )
     bad = check_f15_mirrors(skills, rules_root=rules)
     assert any("missing source" in row for row in bad)
+
+
+def test_f15_ok_when_source_is_in_projects_folder(tmp_path: Path) -> None:
+    rules = tmp_path / "rules"
+    skills = tmp_path / "skills"
+    src = _write(rules / "projects" / "project-ref-layout.md", "# chinese source\n")
+    digest = sha256_8(src)
+    _write(
+        skills / "00_orchestrator/references/project-ref-layout.md",
+        f"<!-- rules-mirror-of: project-ref-layout.md src-sha256-8: {digest} -->\n# index\n",
+    )
+    assert check_f15_mirrors(skills, rules_root=rules) == []
