@@ -1,13 +1,13 @@
 ---
 name: zone-docs
-description: L1 专题：_Docs 区（资料库），harvest 对象与布局、H1–H4、harvest 授权、_Docs 分桶、目录命名（N2）。
+description: L1 专题：{doc_root} 区（资料库），harvest 对象与布局、H1–H4、harvest 授权、资料库分桶、目录命名（N2）。
 up: My rule.md §5
 owns: [Z3, N2]
 ---
 
-# `_Docs` 区（资料库）
-- 中文称**资料库**；活根仍是 `{doc_root}`，不改路径、不另造活根。与 `{RAW}`（数据库）分区，勿混称。
-- 管：`_library`、`mem`、glossary 入口、`_Docs` 分桶、harvest 对象与布局、H1–H4、harvest 授权（§Z3）、ASCII 目录命名（§N2）。
+# `{doc_root}` 区（资料库）
+- 中文称**资料库**；活根是 `{doc_root}` / `{lib_root}`（`_Library`，旧名 `_Docs`；原 `_library` 已摊平进本根）。三仓在 `{github_root}`，mem 在 `{mem_root}`。与 `{RAW}`（数据库）分区，勿混称。
+- 管：`{lib_root}` 各席、glossary 入口、资料库分桶、harvest 对象与布局、H1–H4、harvest 授权（§Z3）、ASCII 目录命名（§N2）。mem 查阅 → `My rule.md` §W3。
 - 不管：批件与期刊池契约（→ `library-taxonomy.md`）；`{DEL}` 三档与新建禁区（→ `zone-del.md`）。
 
 # 1 先判 harvest 再定落点（H1–H4）
@@ -33,7 +33,7 @@ owns: [Z3, N2]
 - **城城标记：** Word 中作者标记 **Adm** 下的订正和批注是重要 harvest 对象（只抽标记，不抽全文）。助手作者 **A** 不是城城本人，不当作业主标记来抽。
 - **多次使用的一次性脚本：** 功能相近、已被多次使用的一次性脚本是重要 harvest 对象（抽可复用做法、接口与陷阱，提案进 MY-CODES，不把整树脚本写入技能）。仅用一次、无复用价值的修补脚本不当对象。
 - **三桶**：规则候选、技能候选、不抽（→ `harvested`）。
-- 轨道可以是现行 fine id、去向类（规则 / `_Docs` / 代码）或待定，不预先定技能；不新造 fine id。待定 ≠ H2：有可复用做法但无现行 fine id 的，记待定，不因缺细 ID 判 H2 丢掉。抽与 promote 分离，promote 走 `skills.md` §5。
+- 轨道可以是现行 fine id、去向类（规则 / `{doc_root}` / 代码）或待定，不预先定技能；不新造 fine id。待定 ≠ H2：有可复用做法但无现行 fine id 的，记待定，不因缺细 ID 判 H2 丢掉。抽与 promote 分离，promote 走 `skills.md` §5。
 - **快照不保留**：只收正文 + `MANIFEST.tsv` + `evidence\` + `tools\`；实体镜像不进 `{doc_root}`。
 - **轮次工作目录**落 `{DEL}\harvest-park\rounds\<YYYYMMDD><letter>-<slug>\`（必含 `HARVEST-*.md` / `INDEX.md` / `MANIFEST.tsv` / `evidence\`；`tools\` 可选）。不在 `{doc_root}\harvest\` 下建 `rounds\` 或 lane 活层，也不把 `harvest\rounds` + `by-fine-id` 写成活 SSOT。一次 harvest 可有多条轨道；轨道为现行 fine id（`registry.yaml`，今日 22 个，只作分类列与文件名，不建目录）、去向类、或待定。
 - 收集标准 → `skills.md` §3；轮次台账 `{doc_root}\harvest\LEDGER.tsv`（一行一轮，属耐久层，不进 `{DEL}`）。`by-fine-id` 笔记只落 `{DEL}`（§N1）。内容进规则 / 技能后，轮次目录可由主人删除。
@@ -45,20 +45,20 @@ owns: [Z3, N2]
 - `archived` 默认只读：从冷库抽也要当轮点名；不解冻整夹除非另批。
 - **QC 分三处** → `skills.md` §3。
 
-### 不进 harvest / 慎进 `_Docs` 公开层
+### 不进 harvest / 慎进 `{doc_root}` 公开层
 
-填好知情、含姓名表、未发表全文、PHI：不进 harvest；慎进 `_Docs` 公开层（与 `zone-projects.md`「accepted 收工」同口径）。
+填好知情、含姓名表、未发表全文、PHI：不进 harvest；慎进 `{doc_root}` 公开层（与 `zone-projects.md`「accepted 收工」同口径）。
 
-# 5 `_Docs` 分桶
-须当轮点名「放 _Docs」才写；默认禁 mkdir，`mem` 例外（`My rule.md` §2）。
+# 5 `{doc_root}` 分桶
+须当轮点名「放 _Library」才写；默认禁 mkdir。mem 已不在本根下（`{mem_root}`；`My rule.md` §2）。
 - `templates\`：空白伦理/SCI骨架/清单/金样/brand
-- `_library\ethics\approvals\`：已批批件 PDF+索引
-- `_library\references\`：文献全文；课题 `ref\refer` 只 DOI 指针
-- `_library\lit-bank` / `journals\`：书目、期刊池、投稿 prior
+- `ethics\approvals\`：已批批件 PDF+索引
+- `references\`：文献全文；课题 `ref\refer` 只 DOI 指针
+- `lit-bank\` / `journals\`：书目、期刊池、投稿 prior
 - `harvest\`：可复用写法/方法句（「进skills」再进 MY-SKILLS）
-- `mem\`：people.csv、JCR 可变、证件/签名（不进 skill 正文）
+- mem 不在本根：`{mem_root}\`（people.csv、JCR 可变、证件/签名；不进 skill 正文）
 
-填好知情、含姓名表、未发表全文不进 harvest；慎进 `_Docs` 公开层。
+填好知情、含姓名表、未发表全文不进 harvest；慎进 `{doc_root}` 公开层。
 
 # 6 **§N2** 目录命名
-`_Docs` 下目录一律 ASCII 英文（`approvals` / `journals` / `jcr`）；中文目录发现即当轮 rename，并在 `_library\MOVED-FROM.md` 记一行。库分类与 L1/L2 → `library-taxonomy.md`。
+`{doc_root}` 下目录一律 ASCII 英文（`approvals` / `journals` / `jcr`）；中文目录发现即当轮 rename，并在 `{doc_root}\MOVED-FROM.md` 记一行。库分类与 L1/L2 → `library-taxonomy.md`。

@@ -19,7 +19,7 @@
 | `core/` | `network-security.md` | L1 | 网段红线、敏感外发、代理、留痕 | 不写执行步骤 |
 | `core/` | `skills.md` | L1 | 技能仓读边界、按需加载、演进、MY-SKILLS PR | fine-id 路由在技能仓，不在此 |
 | `core/` | `QC.md` | 支撑 | 规则门 R1–R12、频率、失败处置、豁免 | 技能树 QC → `skills.md` §6 |
-| `zones/` | `zone-docs.md` | L1 | harvest 对象与布局、H1–H4、harvest 授权（§Z3）、`_Docs` 分桶、目录命名（§N2） | 批件 / 期刊池 → `library-taxonomy.md` |
+| `zones/` | `zone-docs.md` | L1 | harvest 对象与布局、H1–H4、harvest 授权（§Z3）、`{doc_root}` 分桶、目录命名（§N2） | 批件 / 期刊池 → `library-taxonomy.md` |
 | `zones/` | `zone-database.md` | L1 | `{RAW}` 落点、家族分桶、`_PHI` / `__zip`（学位改挂 `__zip\thesis`）、`Family` 目标树、散表归并、`_grants` / `_reviews` | 表结构 → `db-schema.md`；D 码 → `db-gates.md`；建库契约 → `db-build-contract.md` |
 | `zones/` | `zone-projects.md` | L1 | 阶段夹、closeout、accepted 收工、archived 冷库、项目内落点、子工程约定 | `ref\` 地图 → `project-ref-layout.md`；稿件硬闸 → `manuscript-docx.md` |
 | `zones/` | `zone-del.md` | L1 | `{DEL}` 三档、三查、活依赖、新建禁区（§N1）、旧稿落点（§X2） | harvest 方法 → `zone-docs.md` |

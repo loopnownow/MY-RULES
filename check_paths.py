@@ -201,7 +201,7 @@ STALE_RULES = (
     ),
     (
         re.compile(r"D:[\\/]+MyProjects[\\/]+0doc(?![A-Za-z0-9_-])", re.I),
-        r"D:\MyProjects\0doc (old doc root; -> D:\MyProjects\_Docs)",
+        r"D:\MyProjects\0doc (old doc root; -> D:\MyProjects\_Library)",
         "old_root_0doc",
     ),
     (
@@ -213,6 +213,26 @@ STALE_RULES = (
         re.compile(r"[\\/]+00ds(?![A-Za-z0-9_-])", re.I),
         r"...\00ds\ (old _DataBase dir name; -> _DataBase)",
         "old_root_00ds",
+    ),
+    (
+        re.compile(r"D:[\\/]+MyProjects[\\/]+_Docs(?![A-Za-z0-9_-])", re.I),
+        r"D:\MyProjects\_Docs (old doc root; renamed 2026-11-29 -> D:\MyProjects\_Library)",
+        "old_root_docs",
+    ),
+    (
+        re.compile(r"\{doc_root\}[\\/]+GitHub(?![A-Za-z0-9_-])"),
+        r"{doc_root}\GitHub (old three-repo seat; -> {github_root})",
+        "old_root_doc_github",
+    ),
+    (
+        re.compile(r"\{doc_root\}[\\/]+_library(?![A-Za-z0-9_-])"),
+        r"{doc_root}\_library (flattened into {doc_root} / {lib_root})",
+        "old_root_doc_library",
+    ),
+    (
+        re.compile(r"\{doc_root\}[\\/]+mem(?![A-Za-z0-9_-])"),
+        r"{doc_root}\mem (old mem seat; -> {mem_root})",
+        "old_root_doc_mem",
     ),
 )
 

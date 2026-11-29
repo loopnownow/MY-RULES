@@ -37,10 +37,10 @@ owns: [X2, N1]
 # 4 新建禁区
 **§N1** **新建**（本条为定义；所有写盘另须 §W1）：
 1. 全部新建默认只许 `{DEL}` 的 `_by-project\` / `_by-function\`。
-2. 显式例外四类：bot 记忆导出（`_Docs\mem\`）、子工程 `ref\tmp\`、`My rule.md` §3 落点表所列的当轮点名交付落点（含子工程根与 `ref\` 各子夹）、用户当轮明确同意的其他路径。
+2. 显式例外四类：bot 记忆导出（`{mem_root}\`）、子工程 `ref\tmp\`、`My rule.md` §3 落点表所列的当轮点名交付落点（含子工程根与 `ref\` 各子夹）、用户当轮明确同意的其他路径。
    例外只开放新建路径，不构成编辑许可。不得把未点名的文件写到子工程根。
    一次性脚本 / 小补丁只落 `{DEL}`，不进主目录、`.grok\tmp`、课题根。
-3. **改已有文件同问**：`{RULES}` / `{SKILLS}` / `_Docs\harvest\*` / `_Docs\mem\*` / 子工程已有稿（含 Track Changes）都不是自由编辑区。
+3. **改已有文件同问**：`{RULES}` / `{SKILLS}` / `{doc_root}\harvest\*` / `{mem_root}\*` / 子工程已有稿（含 Track Changes）都不是自由编辑区。
 4. `{doc_root}` 默认禁 mkdir；唯一例外是用户当轮明确同意。目录名 ASCII 英文。
 5. ACCEPT 备注、digest、by-fine-id lane、笔记只落 `{DEL}`；子工程内旧版稿与中间件落点 → §X2。
 6. 优先 patch 已有文件；不新建 `ACCEPT.md`；不在课题根 / 主目录新建未点名的文件。
@@ -52,4 +52,4 @@ owns: [X2, N1]
 - 任何情形都不静默永久删除（§X1）。过后把子工程内旧件清出 `ref\tmp\`、移入 `{DEL}`，须当轮先问。
 
 # 6 永不自动清名单
-`_Docs` 清理时下列对象属 C 档，永不自动清：`_library`、期刊池、批件、`mem`、harvest 台账。何时清与扫描实现 → `QC.md` §5。
+`{doc_root}` 清理时下列对象属 C 档，永不自动清：`{lib_root}`、期刊池、批件、`{mem_root}`、harvest 台账。何时清与扫描实现 → `QC.md` §5。

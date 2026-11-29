@@ -16,12 +16,13 @@ up: My rule.md §5
 |---|---|---|
 | `{RAW}` | **数据库**（`_DataBase`）：课题原始件（目标：`Family` 下家族桶 `_PHI` / `__zip`，学位改挂 `__zip\thesis`；勿再新建 `_thesis`）+ `_` 非课题分支 + `_lab` 历史档只读；除 `_index.csv` / `_index-nonpaper.csv` / `_diseases.csv` 外只读除非点名 | `zone-database.md`；表结构 `db-schema.md`；D 码 `db-gates.md`；建库契约 `db-build-contract.md` |
 | `{DEL}` | AI 可操作临时 / 移出区（`_by-project` / `_by-function`）；**syn 不同步**（`/XD .Del`） | `zone-del.md` |
-| `{doc_root}` | **资料库**（`_Docs`）：语料与可复用层：`_library` / `templates` / `mem` / `GitHub` / `test` / `harvest` | `zone-docs.md`；库分类 `library-taxonomy.md` |
-| `{doc_root}\mem` | bot 记忆导出（仅隐私 + 可变 SSOT）；查阅授权 → `My rule.md` §2 | `execution.md`（mem 口径） |
+| `{doc_root}` / `{lib_root}` | **资料库**（`_Library`，旧名 `_Docs`；`_library` 已摊平）：`references` / `ethics` / `journals` / `templates` / `test` / `harvest` 等 | `zone-docs.md`；`library-taxonomy.md` |
+| `{github_root}` | 三仓 MY-RULES / MY-SKILLS / MY-CODES（旧名 `{doc_root}\GitHub`） | `My rule.md` §4 / §7 |
+| `{mem_root}` | bot 记忆导出（仅隐私 + 可变 SSOT）；查阅授权 → `My rule.md` §2 | `execution.md` |
 | `{lab_root}` | 分阶段子工程工作区（`drafting` / `pre-submit` / `reviewing` / `accepted`） | `zone-projects.md` |
 | `{lab_root}\archived` | 已完结项目冷库（非阶段、不进阶段别名） | `zone-projects.md` |
 
-中文称呼以 `My rule.md` §4 为准：`_Docs` = 资料库，`_DataBase` = 数据库；活路径不改。
+中文称呼以 `My rule.md` §4 为准：`_Library`（旧名 `_Docs`）= 资料库，`_DataBase` = 数据库。
 
 ## 2 同步
 - `syn.bat`：`{lab_root}` → **`{AITOR}`**（镜像到 Aitor **根**；**不是** `{AITOR}\MyProjects`）。
@@ -50,7 +51,7 @@ up: My rule.md §5
 | `00ds` 旧根 / 夹名 `00ds` | 禁止再建；改用 `{RAW}`。活引用算 QC 发现，不得当 legacy 保留 |
 | `0script` 旧根 / 课题根 `0script\` | 禁止再建；改用 `{code_root}\tools\<group>\` |
 | 活兄弟根 `R&P` | 禁止再建；申请包 → `_DataBase\_grants\<year>\`；评阅 → `_DataBase\_reviews\{peer,grants,thesis}\<year>\`（细则 `zone-database.md`） |
-| `_Docs\_code` | 禁止再建；脚本在 `{code_root}`；壳与索引在 `{DEL}` |
+| retired path: `_Docs\_code` | 禁止再建；脚本在 `{code_root}`；壳与索引在 `{DEL}` |
 | `_DataBase\_lab\ethics` | 禁止再建该子树；批件留存 → `library-taxonomy.md` §3 |
 | 勿建 `_code\04-analysis\stats-analysis` | 禁止再建；改用 `{code_root}` |
 | 课题根或 `ref\` 下的 `results\` / `analysis\` / `materials\` / `exec\` / `code\` / `gates\` / `writing-refs\` / `raw-pre\` | 禁止再建；改用 `ref\` 地图（`project-ref-layout.md`） |

@@ -24,7 +24,7 @@ owns: [Z1, Z2]
 
 课题夹名：`lowercase_UPPERCASE`（如 `fyh_CAC`、`xlm_LG`）。禁止 `CAC_fyh`、`lung_xlm` 这类写法。
 
-**命名：** `<prefix>_<suffix>`——`<prefix>` = sub-PI 小写拼音首字母（如 `lxf`），`<suffix>` = 项目短码（大写或约定写法，如 `RC`/`CID`）。一人多题、一题多人都不改名；同后缀多例加 `_1`/`_2`（如 `llj_OV_1`）。中文人名只进台账（`_Docs\mem\people.csv`），路径与正文不写中文名。
+**命名：** `<prefix>_<suffix>`——`<prefix>` = sub-PI 小写拼音首字母（如 `lxf`），`<suffix>` = 项目短码（大写或约定写法，如 `RC`/`CID`）。一人多题、一题多人都不改名；同后缀多例加 `_1`/`_2`（如 `llj_OV_1`）。中文人名只进台账（`{mem_root}\people.csv`），路径与正文不写中文名。
 
 ### 阶段库管理规则（工程库）
 
@@ -45,22 +45,22 @@ owns: [Z1, Z2]
 ### **§Z1** 两层：活阶段 vs 分流落点
 
 - **四阶段 = 活课题生命周期：** `drafting` / `pre-submit` / `reviewing` / `accepted`。路径 `{lab_root}\<stage>\<prefix_suffix>\`。
-- **分流落点（非阶段）：** `_DataBase` / `_Docs` / `.Del` / `archived`。`archived` **不是**第五阶段（见本文件「archived 冷库」；不进阶段表、不进 `study_folder_stage_aliases`）。
+- **分流落点（非阶段）：** `_DataBase` / `{doc_root}` / `.Del` / `archived`。`archived` **不是**第五阶段（见本文件「archived 冷库」；不进阶段表、不进 `study_folder_stage_aliases`）。
 
 ### closeout（物理落点；绑 accepted 流程结束）
 
 **closeout = 收工搬盘**：精简活树后把字节落到分流落点。绑在 `accepted` 该稿流程结束之后；细节见本文件「accepted 收工」。概要：
 
-1. 可复用语料 / 批件 / 模板 → `_Docs`（默认 `_library`；须当轮点名「放 _Docs」）
+1. 可复用语料 / 批件 / 模板 → `{doc_root}`（与 `{lib_root}` 同根；须当轮点名「放 _Library」）
 2. raw / 不可复现图 / `R*`/`P*` 包 / 难再算中间件 → `_DataBase\<family>\<prefix_suffix>\`（≥20 散文件先压，沿用现条）
 3. 可脚本重生图 / 热副本 / 过期草稿 → `.Del`
 4. 硬留：终稿 Word + `FinalData_`（或钉死 data）+ 可选 `settings.ini` → `archived\<family>\<prefix_suffix>\` + `ARCHIVED.md`（四条件齐仍有效）
 
 ### **§Z2** harvest（抽取）≠ closeout（搬盘）
 
-- **harvest：** 抽「怎么做」→ `_Docs\harvest`；仅当主人说「进skills」才进 MY-SKILLS（extract ≠ promote；流程与纳入门禁见 `{SKILLS}\00_orchestrator\harvest\SKILL.md`，00 只调度/门禁/复核；指针见 `skills.md` §3）。
+- **harvest：** 抽「怎么做」→ `{doc_root}\harvest`；仅当主人说「进skills」才进 MY-SKILLS（extract ≠ promote；流程与纳入门禁见 `{SKILLS}\00_orchestrator\harvest\SKILL.md`，00 只调度/门禁/复核；指针见 `skills.md` §3）。
 - **closeout：** 物理落点与精简；**不是** harvest 的替代步骤。
-- **harvest 也不代替搬盘：** 抽完仍须按 closeout 把字节落到 `_DataBase` / `_Docs` / `.Del` / `archived`。
+- **harvest 也不代替搬盘：** 抽完仍须按 closeout 把字节落到 `_DataBase` / `{doc_root}` / `.Del` / `archived`。
 - **harvest 剩余件 / 先判 H1–H4 / 轮次去留** → `zone-del.md` §1 / §2 与 `zone-docs.md` §1（本文件不复写判据）。
 - 关系总图 / harvest 授权 → §Z1、§Z2、§Z3。harvest 技能只抽「怎么做」；closeout 是落点；勿把 closeout 写成 harvest 步骤。
 
@@ -97,13 +97,13 @@ owns: [Z1, Z2]
 - **疾病短码 SSOT：** `_DataBase\_diseases.csv`（UTF-8；列 `suffix,name_en,name_zh,l1,l2,aliases,family`）。`suffix` = 基码；`family` = 家族根（留空 = 自家族）；编号形式进 `aliases`（如 `SSD_1`）。中英文全称**只**进本表（及 `_index.csv` 可抄空值）；路径规则不写长病名。
 - **ethics / references** 仍用 library L1/L2（`library-taxonomy.md`）；靠 `_diseases.csv` 的 `suffix`↔`l1`/`l2` 对照，不另造路径层。
 
-- **进场（四条全满足）：** ① 在 `accepted` 且该稿流程结束（接收/校样完成）；② skill 已提取或已按 `skills.md` §3 提案（`harvest` 有记录，无则记 `none`）；③ rule 候选已提交（无则记 `none`）；④ `_DataBase\_index.csv` 行与 `_Docs\mem\people.csv` 行已更新。
-- **历史旧论文（如 `000-vip\科研\文章`）：** 先进 `accepted`，按 `<prefix>_<suffix>` 建项目；抽取（skill/rule/_DataBase/_Docs）完成后再按上条进冷库。**先 accepted，后 archived**，不直进冷库。
+- **进场（四条全满足）：** ① 在 `accepted` 且该稿流程结束（接收/校样完成）；② skill 已提取或已按 `skills.md` §3 提案（`harvest` 有记录，无则记 `none`）；③ rule 候选已提交（无则记 `none`）；④ `_DataBase\_index.csv` 行与 `{mem_root}\people.csv` 行已更新。
+- **历史旧论文（如 `000-vip\科研\文章`）：** 先进 `accepted`，按 `<prefix>_<suffix>` 建项目；抽取（skill/rule/_DataBase/`{doc_root}`）完成后再按上条进冷库。**先 accepted，后 archived**，不直进冷库。
 - **`ARCHIVED.md`（每个项目根一份）：** `archived_on`、`from_stage`、`slug`、`family`、`skill_ref`、`rule_ref`、`index_row`、`note`；缺项不进。
 - **非阶段：** 不进阶段表、不进 `study_folder_stage_aliases`；`project-state.yaml` 的 `stage` 保持 `accepted`（不加 `archived` 枚举，避免 MY-SKILLS PR）。
 - **与 QC 禁令消歧：** `My rule.md` §6 与 `skills.md` §6 的 skip/archived 禁令只约束**技能树/文档 QC**，**不适用**项目冷库；冷库 = 已完成，不是未处理。
 - **只读默认：** 冷库不参与日常检索/改写；解冻 = 移回对应阶段夹 + 移除 `ARCHIVED.md`（须当轮点名）。
-- **命名：** `name_zh → prefix` 进 `{doc_root}\mem\people.csv`（`/mem/` 已 gitignore、_Docs 仓无 remote）。
+- **命名：** `name_zh → prefix` 进 `{mem_root}\people.csv`（`/mem/` 已 gitignore、`{doc_root}` 仓无 remote）。
 - 不预建空夹；同一 `<prefix_suffix>` 不重复。
 
 ## 文件落点
@@ -131,13 +131,13 @@ owns: [Z1, Z2]
 
 ## 子工程约定
 
-- 写入 `_Docs\`须用户点名「放 _Docs」。
+- 写入 `{doc_root}\` 须用户点名「放 _Library」。
 - 最终 / 中间 / 临时落点与备忘录查阅入口 → `My rule.md` §3；旧版稿与中间件 → §X2。
-- 可复用脚本 → 统计引擎与建模 CLI 在 `{code_root}`（`modules/` + `model-validation/`），运维/加工脚本在 `{code_root}\tools\<group>\`（壳与索引在 `{DEL}`；例：`tools\db-library\lab-align\`）。长期规则/语料 → `_Docs` 相应层。
-- 根不留临时/草稿/一次性中间件（例外：现行在改稿 / 现行 `Vn`）。旧版稿与中间件落点 → §X2。`_Docs\GitHub\MY-CODES\modules\`增改移须先同意。
-- 数据课题根可留：`rawdata`、`derivatives`、`atlases`、索引/manifest、`ref`。`_Docs` 仅当点名「放 _Docs」。默认从 `derivatives` 拷出要用的结果，原件留在原处。最终交付与不建 `0result\` → `My rule.md` §3。禁止再建 `0script\`（→ 总图退役禁建表）。
+- 可复用脚本 → 统计引擎与建模 CLI 在 `{code_root}`（`modules/` + `model-validation/`），运维/加工脚本在 `{code_root}\tools\<group>\`（壳与索引在 `{DEL}`；例：`tools\db-library\lab-align\`）。长期规则/语料 → `{doc_root}` 相应层。
+- 根不留临时/草稿/一次性中间件（例外：现行在改稿 / 现行 `Vn`）。旧版稿与中间件落点 → §X2。`_GitHub\MY-CODES\modules\`增改移须先同意。
+- 数据课题根可留：`rawdata`、`derivatives`、`atlases`、索引/manifest、`ref`。`{doc_root}` 仅当点名「放 _Library」。默认从 `derivatives` 拷出要用的结果，原件留在原处。最终交付与不建 `0result\` → `My rule.md` §3。禁止再建 `0script\`（→ 总图退役禁建表）。
 - 同键终表合并为一张（一段说明，值列加前缀）。把原件移出子工程根须先同意。
-- 移脚本或文档前先搜 `import` / `addpath` / `settings.ini` / README。仍有未改引用则不移。移完后改路径与 `_Docs` 示例再测。
+- 移脚本或文档前先搜 `import` / `addpath` / `settings.ini` / README。仍有未改引用则不移。移完后改路径与 `{doc_root}` 示例再测。
 - **改名 / 搬迁后的旧路径门**（与 `QC.md` R11 同方向，范围扩到项目数据件）：先扫描影响面，再定「改引用 / 留史证 / 回滚」，不允许先改目录、引用以后再说。数据件（csv / tsv / ini / py 等）当批改值，改前备份；活文档改指向，不留旧值；史证（交接单 / MOVED 台账 / changelog）可留旧值，但同句必须带标记词（`史证` / `旧布局` / `MOVED` / `已退役`）。通过标准：命中清单里只剩带标记词的史证行。
 - 课题索引用 `.xlsx`，说明用 `.md`。不用 `*.tsv` 当课题索引。
 - 02 整理 / 清洗 / 同步 / 抽取 → `{SKILLS}\02_data-processing\advanced\route.md`（编码 `coding.md`，抽取 `extract.md`）。表先于统计、`exc`、假分类、控制台键位与界面不在本文件展开 → 同目录 `coding.md` / `extract.md`，以及 `{SKILLS}\02_data-processing\advanced\analysis\pipeline.md`。

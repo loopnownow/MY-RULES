@@ -36,7 +36,7 @@ description: 项目 ref\ 地图、稿名与文件命名、幂等；落点总则�
 |---|---|---|
 | `ref\review/` | 每轮 `changelog.md` / `CHANGELOG_*.md`；审稿交接 YAML；Lee 轮次笔记 | 主 Word 变更 ledger（仍用 `manuscript-revision.md`） |
 | `ref\citation/` | **审计台账 + 期刊/候选刊**：`CITATION_AUDIT.json`（或 `.jsonl`）；引用 README / 跳过说明；**期刊/候选刊只用 `journals.csv`（或 `.xlsx`）** + 合并笔记 `_notes.md`；期刊/引用日志（`ref_journal_log.txt`、`CITATION*`） | NLM+摘要列表与文献正文（见 `refer/`）；写作参考草稿；**期刊信息的散装 md/json/html**（合并进 `_notes.md`，被替代原稿进 `ref\tmp/`） |
-| `ref\refer/` | **文献指针 + NLM 引用与摘要列表**：每篇一个 `DOI_*.md`（`fulltext:` 指向 `_library\references`）；文献清单（原「参考文献」/ `materials/citation` / `materials/refer`）；**亦可**放写作参考 pptx/doc/docx（课题申请书/汇报幻灯/三线表等） | 文献全文实体；审计台账（`CITATION_AUDIT` 等仍在 `citation/`）；**期刊/候选刊**；勿把 locks（hashes/MANIFEST/log）放这里 |
+| `ref\refer/` | **文献指针 + NLM 引用与摘要列表**：每篇一个 `DOI_*.md`（`fulltext:` 指向 `{lib_root}\references`）；文献清单（原「参考文献」/ `materials/citation` / `materials/refer`）；**亦可**放写作参考 pptx/doc/docx（课题申请书/汇报幻灯/三线表等） | 文献全文实体；审计台账（`CITATION_AUDIT` 等仍在 `citation/`）；**期刊/候选刊**；勿把 locks（hashes/MANIFEST/log）放这里 |
 | `ref\code-gates/` | 脚本/路径说明、补丁指针（无密钥）；`GATE*_report.md`、数字锁定、输入/输出哈希报告 | 现役 `settings.ini`；原始凭据。**`code/` 与 `gates/` 禁止分夹**，统一用本夹 |
 | `ref\figures-orig/` | 投稿图**原始可编辑件**（`.ai` `.psd` `.pptx` 原始 `.tif`、未标题导出等）；**QC 登记为允许夹**，按课题保留原形（不改名、不合并、不压包） | 终图（`ref\figures/`）；被替代的旧图件（→ `ref\tmp/`） |
 | `ref\tmp/` | 子工程内**临时/中间**默认落点（**非**先丢 `{DEL}`）：中间 Word/PDF/草稿（Claude diff、被替代的 TC、`-copy`、合并草稿）；**旧版 SCI 稿与非最新 tracked**（如 `Manuscript_<slug>_V1.docx` / 旧 `_tracked` 稿）、根上的 PDF 导出；被合并的期刊/引文散装原稿（如 `journal-archive-<YYYYMMDD>/`）；保留到主人说清理/收工。**未进 `accepted\` 前的临时/中间/旧版/试跑一律留此**：禁止自动进 `{DEL}`、禁止自动删；进 `accepted` 须主人另批 | 根上现行的 `_clean` 与最新带版本号稿（子工程根）；已关闭轮次 changelog（`review/`）；citation / code-gates ledger；密钥 |
@@ -49,7 +49,7 @@ description: 项目 ref\ 地图、稿名与文件命名、幂等；落点总则�
 - **分析临时结果**（`ASL/`、`DKI/`、`DTI_IVIM/` 等）落**当次结果夹** `<project>/<endpoint>/`（或解析出的 OUT_DIR / `SUBPROJECT_BY_OUTCOME` 夹），**不在子工程根**，也**不进 `ref\`**。
 - 面向稿件/门控的统计**表图**在 `ref\tables/` `ref\figures/`；**锁定件** `hashes.tsv` `MANIFEST.md` `pipeline_run.log` 在 **`ref\pipeline/`**；**勿**与 `ASL/` 等分析树合并。
 - **分析错分/临时表**：`false_classification*` 与同类 ASL 分析临时表落**当次结果夹** `<project>/<endpoint>/`（或解析出的 OUT_DIR / `SUBPROJECT_BY_OUTCOME` 夹），**不在子工程根**，也**不进 `ref\`**。结果 HTML 同落该结果夹为 `Results*.html`（见 `workspace-layout.md`）；**不**把 `{slug}_results.html` 或旧结果 HTML 提升到子工程根——根上已有的旧副本属错位。
-- **文献全文：** PDF/HTML 实体一律进 `{doc_root}\_library\references\<L1>\<L2>\`（命名、索引、指针契约见该库 `README.md`）；子工程 `ref\refer/` 只写 `DOI_*.md` 指针，`ref\citation/` 不放全文，`_library\lit-bank` 只存书目。
+- **文献全文：** PDF/HTML 实体一律进 `{lib_root}\references\<L1>\<L2>\`（命名、索引、指针契约见该库 `README.md`）；子工程 `ref\refer/` 只写 `DOI_*.md` 指针，`ref\citation/` 不放全文，`{lib_root}\lit-bank` 只存书目。
 - **终稿 / 控制台终表**留在子工程根。查阅入口用备忘录 HTML 的 `file:///` 链接（`My rule.md` §3）；`{memo_dir}` 不放快捷方式。不另存一份。
 - **已接受**的最终通稿（无刊名短码）留在子工程根；按刊格式化的再投稿不放根上，进 `ref\submission-*`（见 `manuscript-docx.md`「投稿包」「目标刊格式版」）。主人点名时，中间 xlsx 也可留在子工程根，勿擅自挪走。
 
@@ -110,7 +110,7 @@ Stem、V/R/P 版本规则、根上两份现行稿与旧版进 `ref\tmp/` → `ma
 
 项目一旦采用本布局，在 `ref\` 根备一份简短 **`ref\README.md`**，至少各用一行写明：
 
-- `refer/`：文献**指针**（每篇 `DOI_*.md`，`fulltext:` 指向 `_library\references`）+ NLM 引用与摘要列表（原「参考文献」/ materials/citation）；**亦可**写作参考 pptx/doc/docx；与 `citation/` 审计台账分夹；全文实体在 `_library\references`。
+- `refer/`：文献**指针**（每篇 `DOI_*.md`，`fulltext:` 指向 `{lib_root}\references`）+ NLM 引用与摘要列表（原「参考文献」/ materials/citation）；**亦可**写作参考 pptx/doc/docx；与 `citation/` 审计台账分夹；全文实体在 `{lib_root}\references`。
 - `citation/`：仅 `CITATION_AUDIT*` / 跳过说明 / 期刊引用日志。
 - `code-gates/`：脚本说明 + 门控/哈希报告（原 `code/`+`gates/`）。
 - 根上 `tables/` `figures/` `pipeline/`：统计表图与流水线夹；**hashes / MANIFEST / pipeline_run.log 在 `ref\pipeline/`**（原 `analysis/`/`results/` locks）；`qc.html` 仍在 `ref\` 根。

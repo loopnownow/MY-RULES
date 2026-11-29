@@ -37,4 +37,4 @@ owns: [W6, E1, E2, E3, E4, E5, E6]
 # 5 汇报
 - 说明 / QC 中文；期刊英文稿英文；时区 `Asia/Shanghai`；「；」=两任务，「|」=同任务并列；状态用表格或列表。
 - **标点**：允许 U+2212 `−`；禁 em dash 与 spaced `--`（仅英文稿件 / 对外英文；中文「——」不受限）；STE → `{SKILLS}\05_manuscript\base\vocab\L3\lab-ste.md`。
-- **mem**：bot 记忆只放隐私与可变 SSOT（如 JCR xlsx）；运营口径进本仓，技能口径进 `{SKILLS}`；导出落 `{doc_root}\mem\`；查阅授权见 `My rule.md` §2。
+- **mem**：bot 记忆只放隐私与可变 SSOT（如 JCR xlsx）；运营口径进本仓，技能口径进 `{SKILLS}`；导出落 `{mem_root}\`；查阅授权见 `My rule.md` §2。

@@ -17,7 +17,7 @@ description: 技能库契约、按需加载、演进门、PR 与合并后部署�
 
 ## 2 按需使用
 
-先读 `<skill>/SKILL.md` 再只读其引用；路由 `00` → `02` → `03` → `05` → `06` → `07` → `00` QC（粗 ID = 执行座位）。细则→`00` `SKILL.md`。**索引边界**：技能正文一律用 `{SKILLS}\…` 绝对路径直读；`{doc_root}\.cursorignore` 排除 `GitHub\`；勿依赖 Cursor 索引去「找」技能。
+先读 `<skill>/SKILL.md` 再只读其引用；路由 `00` → `02` → `03` → `05` → `06` → `07` → `00` QC（粗 ID = 执行座位）。细则→`00` `SKILL.md`。**索引边界**：技能正文一律用 `{SKILLS}\…` 绝对路径直读；三仓在 `{github_root}`，不在 `{doc_root}` 下；勿依赖 Cursor 索引去「找」技能。
 
 运行时只按 fine id（如 clean-data）选型；path 与 slug 仅用于定位实体；入口文件名固定为 SKILL.md；不得把目录名或展示名当作第二套运行时键。
 
@@ -36,7 +36,7 @@ description: 技能库契约、按需加载、演进门、PR 与合并后部署�
 Live bodies SSOT = MY-SKILLS in-repo `NN_slug/base/`。不得在别处再建第二棵技能树、挂载缓存树或整树副本。外挂挂载（MOUNTED / PROPOSED / REFERENCE 与包缓存溯源）已正式废除；全部细 id 均在仓内（source: my-skills）。禁止对任何旧缓存路径 `robocopy /MIR` 或重建包字节。
 
 
-**写作语料席位（证据，非判据）**：`GLOSSARY_ROOT` = `_Docs\_library\glossary`。口径与 glossary README 对齐为 **四层**（`words` / `sentences` / `paragraphs` + `sections` 指针页）+ `index.csv`；`banks\` 只作证据。判据 SSOT 在 `{SKILLS}\05_manuscript\base\vocab\`（+ 具名 advanced，如 `preferred-advanced.md` / `ai_patterns.md` / de-AI lexicons）。Rules 只写短指针；细则与路由见 MY-SKILLS `05_manuscript/SKILL.md`。
+**写作语料席位（证据，非判据）**：`GLOSSARY_ROOT` = `{lib_root}\glossary`。口径与 glossary README 对齐为 **四层**（`words` / `sentences` / `paragraphs` + `sections` 指针页）+ `index.csv`；`banks\` 只作证据。判据 SSOT 在 `{SKILLS}\05_manuscript\base\vocab\`（+ 具名 advanced，如 `preferred-advanced.md` / `ai_patterns.md` / de-AI lexicons）。Rules 只写短指针；细则与路由见 MY-SKILLS `05_manuscript/SKILL.md`。
 
 ## 5 MY-SKILLS 仓流程
 
@@ -56,7 +56,7 @@ Live bodies SSOT = MY-SKILLS in-repo `NN_slug/base/`。不得在别处再建第�
 
 **指针壳 = QC 清理对象（R10）**：规则侧与技能侧同一口径——正文 ≤5 行且只含 move/pointer 线索，或正文为空，即为 stub，当场删；不留 stub 停放位。
 
-**退役且仅剩指针 = QC 清理对象**：能力由现行座位 / fine-id / 路径承担后，live 树只剩「已退役→见某某」、空 README、SUPERSEDED / retired / page-not-on-disk 等**无实现字节**的壳或单向指针时，与 skip/archived **同档 P0/P1**：删壳、删活引用；必要的一句并入现行文档；若仍有字节则移 `{DEL}`（保相对路径）。**禁止**新造「仅指针」壳当停放。**不算壳（勿误清）**：`{SKILLS}\tests\retired_ids.py` 退休 id 清单（不是运行时路由表）；现行契约指针（如 `DOI_*.md`→`_library/references`、批件指针、`journals.csv`）；`HISTORIC` 审计记录（只标历史、不新建活链到 `{DEL}`）。
+**退役且仅剩指针 = QC 清理对象**：能力由现行座位 / fine-id / 路径承担后，live 树只剩「已退役→见某某」、空 README、SUPERSEDED / retired / page-not-on-disk 等**无实现字节**的壳或单向指针时，与 skip/archived **同档 P0/P1**：删壳、删活引用；必要的一句并入现行文档；若仍有字节则移 `{DEL}`（保相对路径）。**禁止**新造「仅指针」壳当停放。**不算壳（勿误清）**：`{SKILLS}\tests\retired_ids.py` 退休 id 清单（不是运行时路由表）；现行契约指针（如 `DOI_*.md`→`{lib_root}/references`、批件指针、`journals.csv`）；`HISTORIC` 审计记录（只标历史、不新建活链到 `{DEL}`）。
 
 - 退休 fine-id **只**保留在 `{SKILLS}\tests\retired_ids.py`（不是运行时 id；激发词留在入口正文）；live 路由 / workflow / advanced 只写现行 fine-id 与现存路径。
 - 发现 skip / skipped / archived / 已归档 /「archived … (page not on disk)」等残留 = QC **P0/P1**：当场删除、合并或改写为现行能力，不得再扩散 skipped / archived 标签。

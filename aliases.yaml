@@ -17,7 +17,7 @@
 #   note    一句说明；不写规则正文
 
 version: 1
-updated: '2026-11-14'
+updated: '2026-11-29'
 owner: MY-RULES
 
 entries:
@@ -29,13 +29,46 @@ entries:
     since: '2026-11-08'
     ref: t1791u/t1794u/t1796u
 
+  - old: 'D:\MyProjects\_Docs'
+    new: 'D:\MyProjects\_Library'
+    kind: dir
+    status: renamed
+    since: '2026-11-29'
+    ref: t2397u
+    note: '资料库根改名。GitHub 上提到 {github_root}=D:\MyProjects\_GitHub，mem 上提到 {mem_root}=D:\MyProjects\.Mem，原 _library 摊平进本根。{lib_root} 与 {doc_root} 同根。'
+
+  - old: 'D:\MyProjects\_Docs\GitHub'
+    new: 'D:\MyProjects\_GitHub'
+    kind: dir
+    status: renamed
+    since: '2026-11-29'
+    ref: t2397u
+    note: '三仓物理根；不再放在 {doc_root} 下。'
+
+  - old: 'D:\MyProjects\_Docs\_library'
+    new: 'D:\MyProjects\_Library'
+    kind: dir
+    status: merged
+    since: '2026-11-29'
+    ref: t2397u
+    note: '{lib_root} 与 {doc_root} 同根，不再套一层 _library。'
+
+  - old: 'D:\MyProjects\_Docs\mem'
+    new: 'D:\MyProjects\.Mem'
+    kind: dir
+    status: renamed
+    since: '2026-11-29'
+    ref: t2397u
+    note: 'mem 与 .Del 一样落在实验室根上。'
+
   - old: 'D:\MyProjects\0doc'
     tokens: ['0doc']
-    new: 'D:\MyProjects\_Docs'
+    new: 'D:\MyProjects\_Library'
     kind: dir
     status: renamed
     since: '2026-11-08'
-    ref: t1791u/t1794u/t1796u
+    ref: t1791u/t1794u/t1796u/t2397u
+    note: '中间名 _Docs；现行资料库根是 _Library。'
 
   - old: 'D:\MyProjects\00db'
     tokens: ['00db']
@@ -90,7 +123,7 @@ entries:
 
   - old: 'D:\MyProjects\_Docs\_bank'
     tokens: ['_bank']
-    new: 'D:\MyProjects\_Docs\_library\glossary'
+    new: 'D:\MyProjects\_Library\glossary'
     kind: dir
     status: renamed
     since: '2026-11-01'
@@ -297,13 +330,13 @@ entries:
 
   # ── 语料 park 2026-11-14 瘦身 ───────────────────────────────────────
   - old: 'D:\MyProjects\_Docs\_library\lab-ste'
-    new: 'D:\MyProjects\_Docs\GitHub\MY-SKILLS\05_manuscript\advanced\lab-ste'
+    new: 'D:\MyProjects\_GitHub\MY-SKILLS\05_manuscript\advanced\lab-ste'
     kind: dir
     status: moved
     since: '2026-11-14'
     note: 'Lab-STE 全本（SPEC/config/lexicons/tools/html，16 件）并入技能仓；`_library\lab-ste` 只留 MOVED.md 指针（S14 只许 stub）。`{doc_lab_ste}` 指技能仓路径。'
   - old: 'D:\MyProjects\_Docs\harvest-sources-park\library-methods-20261023\lab-ste'
-    new: 'D:\MyProjects\_Docs\GitHub\MY-SKILLS\05_manuscript\advanced\lab-ste'
+    new: 'D:\MyProjects\_GitHub\MY-SKILLS\05_manuscript\advanced\lab-ste'
     kind: dir
     status: moved
     since: '2026-11-14'
@@ -331,7 +364,7 @@ entries:
     note: '原始件池：按子工程分夹放压缩档与随档非表格件；学位一支目标落点 `__zip\thesis\<slug>\`，勿再新建 `_thesis`（实体改挂待另点名）；伦理一支整夹退役。'
   - old: 'D:\MyProjects\_DataBase\<family>\_share\ethics'
     tokens: ['_ethics']
-    new: 'D:\MyProjects\_Docs\_library\ethics'
+    new: 'D:\MyProjects\_Library\ethics'
     kind: ref_dir
     status: retired
     since: '2026-11-27'

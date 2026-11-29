@@ -22,7 +22,7 @@ owns: [W1, W2, W3, W4, W5, X1, P1, S1, S2]
 - 单项目约定写在子工程内（`<project>\_Docs\` / `ref\`），不写全局 `{RULES}` / `{SKILLS}`。
 
 ## 1.2 硬闸五类
-1. **写盘授权**：只读不用授权（`{doc_root}\mem\` 除外，见 §2）；任何写盘先获当轮点名（§2）。
+1. **写盘授权**：只读不用授权（`{mem_root}\` 除外，见 §2）；任何写盘先获当轮点名（§2）。
 2. **禁删**：清理只移不删，保相对路径（§X1）；旧稿落点 → §X2。
 3. **新建禁区**：默认只许 `{DEL}`（§N1）。
 4. **网络红线**：禁止网段默认拒绝；敏感外发先说明再获同意（`network-security.md`）。
@@ -31,12 +31,12 @@ owns: [W1, W2, W3, W4, W5, X1, P1, S1, S2]
 **§P1** 另有 **PII 边界**：姓名 / 电话 / 身份证 / 地址只许落本机 `_DataBase\<family>\_PHI\<family>db` 的 `id` 表（不进 GitHub）；子工程库 `<slug>\<slug>db` 零 PHI；有 PHI 家族跨库引用一律用 `family_uid`，不以姓名为键。身份证与地址一并允许落家族库 `id` 表；PHI 不得写进任何仓、回执或聊天；无 PHI 家族不建身份表，家族级登记与跨库引用改用家族编码（`meta.family_code`），PHI 永不下沉子库。DICOM 来源的 PHI、伪匿名标识与冲突判级 → §P2、§P3（`db-schema.md`）。
 
 # 2 写盘与授权
-**§W1** **总闸：只读不用授权（`{doc_root}\mem\` 查阅见下条）；任何新建 / 编辑 / 覆盖 / 移动 / 删除前，须用户当轮点名该项或明确同意；未获授权即停，不静默落盘。** 下表只回答「这个位置允许做什么」；所有写盘另须本条。
-- **§W3** **mem 查阅：** 未经当轮点名，`{doc_root}\mem\` 下只许读 `README.md` 与 `SENSITIVE.md`；其余文件与子夹（含列出、打开、检索）即使只读，也须用户当轮点名该文件、路径或该项任务。写盘仍按本条总闸，须当轮点名。
+**§W1** **总闸：只读不用授权（`{mem_root}\` 查阅见下条）；任何新建 / 编辑 / 覆盖 / 移动 / 删除前，须用户当轮点名该项或明确同意；未获授权即停，不静默落盘。** 下表只回答「这个位置允许做什么」；所有写盘另须本条。
+- **§W3** **mem 查阅：** 未经当轮点名，`{mem_root}\` 下只许读 `README.md` 与 `SENSITIVE.md`；其余文件与子夹（含列出、打开、检索）即使只读，也须用户当轮点名该文件、路径或该项任务。写盘仍按本条总闸，须当轮点名。
 - **§W2** **授权按项按轮**：点名 A 只授权 A 的该处；「继续」「好」「你看着办」不等于写盘许可。须问条款（D-1 移底表、网络、MY-SKILLS PR/merge、Word 城城已改先问、稿件回滚须授权）继续有效。
 - **§X1** **禁删**：清理只移不删，保留相对路径；禁止静默永久删除。旧稿与中间件落点 → §X2。 `{DEL}` 只能由主人手动清空（空目录、就地 `_Del` 等细则 → `zone-del.md` §1）。
 - **新建**默认只许 `{DEL}`；显式例外与细则 → §N1。
-- **§W4** 默认禁止直接改 `{RULES}`、`{SKILLS}`、`_Docs`、子工程已有文件；**改已有文件同样须当轮点名**，含 `_Docs\harvest\*`、`_Docs\mem\*`、已有稿（含 Track Changes）。
+- **§W4** 默认禁止直接改 `{RULES}`、`{SKILLS}`、`{doc_root}`、子工程已有文件；**改已有文件同样须当轮点名**，含 `{doc_root}\harvest\*`、`{mem_root}\*`、已有稿（含 Track Changes）。
 - 目录名一律 ASCII 英文，中文只进索引列；`{doc_root}` 下 mkdir 见下表。
 - **§W5** **后果性操作**（投稿 Approve、付费、改稿开跑、接审）与**开工**（目标与验收、假设 ≤3、取舍、谁执行）都先出计划等「同意」；「直接做」不跳过 PR/merge 确认与须批网络。
 - 盘问 / grill-me（§W6）→ `execution.md`。
@@ -45,8 +45,8 @@ owns: [W1, W2, W3, W4, W5, X1, P1, S1, S2]
 |---|---|---|---|---|
 | `{DEL}` | 允许（默认唯一落点） | 须当轮点名 | 移入须当轮点名 | 禁止；只由主人手动清空 |
 | 子工程 `ref\tmp\` | 允许（常设例外） | 须当轮点名 | 须当轮点名 | 禁止；移入 `{DEL}` 须当轮先问（§X2） |
-| `{doc_root}\mem\` | 允许（bot 记忆导出） | 须当轮点名 | 须当轮点名 | 禁止 |
-| `{doc_root}` 其余 | 禁止，除非当轮点名「放 _Docs」或用户当轮明确同意；默认禁 mkdir | 须当轮点名 | 须当轮点名 | 禁止 |
+| `{mem_root}\` | 允许（bot 记忆导出） | 须当轮点名 | 须当轮点名 | 禁止 |
+| `{doc_root}` 其余 | 禁止，除非当轮点名「放 _Library」或用户当轮明确同意；默认禁 mkdir | 须当轮点名 | 须当轮点名 | 禁止 |
 | 子工程根与 `ref\` 其余子夹 | 仅限 §3 落点表所列交付，且须当轮点名 | 须当轮点名 | 须当轮点名；把原件移出子工程根须先同意 | 禁止 |
 | `.docx` / `.pdf` 稿件 | 无稿不造空件（§M4） | 须当轮点名；只许 Track Changes 增量（§M1） | 覆盖禁止；回滚须当轮点名（§M3） | 禁止 |
 | `{RAW}` | 默认只读，`_index.csv` / `_index-nonpaper.csv` 与 `_diseases.csv` 除外；其余须当轮点名 | 须当轮点名 | 须当轮点名 | 禁止 |
@@ -74,19 +74,21 @@ owns: [W1, W2, W3, W4, W5, X1, P1, S1, S2]
 # 4 别名与术语
 | 别名 | 值 |
 |---|---|
-| `{RULES}` | `D:\MyProjects\_Docs\GitHub\MY-RULES` |
-| `{SKILLS}` | `D:\MyProjects\_Docs\GitHub\MY-SKILLS` |
-| `{code_root}` / `{code_stats}` | `D:\MyProjects\_Docs\GitHub\MY-CODES` |
+| `{RULES}` | `D:\MyProjects\_GitHub\MY-RULES` |
+| `{SKILLS}` | `D:\MyProjects\_GitHub\MY-SKILLS` |
+| `{code_root}` / `{code_stats}` | `D:\MyProjects\_GitHub\MY-CODES` |
 | `{code_modules}` | `{code_root}\modules` |
 | `{RAW}` | `D:\MyProjects\_DataBase`（除 `_index.csv` / `_index-nonpaper.csv` / `_diseases.csv` 只读） |
 | `{DEL}` | `D:\MyProjects\.Del` |
-| `{doc_root}` / `{lab_root}` | `D:\MyProjects\_Docs` / `D:\MyProjects` |
-| `{lib_root}` | `{doc_root}\_library` |
+| `{lab_root}` | `D:\MyProjects` |
+| `{github_root}` | `D:\MyProjects\_GitHub` |
+| `{doc_root}` / `{lib_root}` | `D:\MyProjects\_Library`（二者同根；旧名 `{doc_root}\_library` 已摊平） |
+| `{mem_root}` | `D:\MyProjects\.Mem` |
 | `{memo_dir}` | `C:\Users\loopn\Downloads\备忘录` |
 
 机位差异（`{RULES}` / `{SKILLS}` / `{code_root}` 的实际盘面、`{AITOR}`、盘位与只读口径）由 `local-overlay.md` §1 承接；上表为 SSOT 默认值。
 
-中文称呼：`{doc_root}`（`_Docs`）称**资料库**，`{RAW}`（`_DataBase`）称**数据库**。活路径与夹名不改，两区勿混称。
+中文称呼：`{doc_root}`（`_Library`，旧名 `_Docs`）称**资料库**，`{RAW}`（`_DataBase`）称**数据库**。两区勿混称。
 
 旧名一律不写进正文，映射见 `aliases.yaml`。术语：`A`=助手批注/修订作者；`Adm`=城城本人的修订与批注作者标记（其下订正和批注是重要 harvest 对象）；`00`–`07`=技能层。
 
@@ -101,7 +103,7 @@ owns: [W1, W2, W3, W4, W5, X1, P1, S1, S2]
 | `id` 表 / 病理段 / 入表清洗 / DICOM 映射 | `db-schema.md` | `db-library` |
 | D 码 / 库门禁 | `db-gates.md` | `db-library` |
 | 建库契约 / 全局 dict / map.csv | `db-build-contract.md` | `db-library` |
-| `_Docs` / harvest / `mem` / `_library` | `zone-docs.md` | `00_orchestrator` harvest |
+| `{doc_root}` / harvest / `{mem_root}` / `{lib_root}` | `zone-docs.md` | `00_orchestrator` harvest |
 | 库分类 L1–L2 / 批件 / 期刊池 | `library-taxonomy.md` | `find-journal` |
 | 阶段夹 / closeout / accepted 收工 / archived / 子工程约定 | `zone-projects.md` | — |
 | 项目 `ref\` 地图 / 稿名 / 幂等 | `project-ref-layout.md` | — |
@@ -124,8 +126,8 @@ owns: [W1, W2, W3, W4, W5, X1, P1, S1, S2]
 - **§S2** **三仓流程**：本地分支 + 测试 → 出示完整变更清单 → 批准开 PR → 不直推 main → 用户说「合」「和」「推合」才 merge；默认 QC 由 Aitor 本人做（点名除外）；MY-SKILLS 细则 → `skills.md` §5。
 
 # 7 库管理 / 座位
-管理栈分三层，是管理权划分，不改活树、不搬家。三仓物理上仍在 `{doc_root}\GitHub\`。治理正文只写本仓，不进任何 bot 的 mem，也不放 `{doc_root}`。
+管理栈分三层，是管理权划分，不改活树、不搬家。三仓物理上在 `{github_root}\`。治理正文只写本仓，不进任何 bot 的 mem，也不放 `{doc_root}`。
 - 一层：规则与调度归 Aitor（本仓）。敏感信息（地址、电话、伦理批件号）只进 Vault（只写标签），不进 mem、不进仓。mem 条数与查阅 → `execution.md`、§W3；记忆不顶 Rules / Skills。
 - 二层：`{SKILLS}` 是全席 SSOT，不整仓划给单一席。Lee 只管 06 指针和机械 validate/pack；02 / 03 / 05 / 07 技能仍归 Loopnow / Victor / Aitee。`{code_root}` 归 Loopnow（含 `db-library`、库结构与台账字段）。
-- 三层：`{doc_root}` 内容与结构（`_library`、harvest 耐久台账）归 Victor；检索 / 盘点归 Bai。`{RAW}` 不整库划席：`db-library`、库结构与台账字段归 Loopnow；目录说明与预览归 Aitee（不改表结构、不写脚本）。`{DEL}` 归 Bai；清空只由主人手动（§X1）。
+- 三层：`{doc_root}` 内容与结构（与 `{lib_root}` 同根，harvest 耐久台账）归 Victor；检索 / 盘点归 Bai。`{RAW}` 不整库划席：`db-library`、库结构与台账字段归 Loopnow；目录说明与预览归 Aitee（不改表结构、不写脚本）。`{DEL}` 归 Bai；清空只由主人手动（§X1）。
 各座管本层、向 Aitor 汇报。写盘仍须当轮点名（§W1）；三仓变更仍走 §S2，须「合」。活树与根对照 → `workspace-layout.md`；席位执行 → `execution.md`；各区细则 → 对应 `zone-*.md`。
