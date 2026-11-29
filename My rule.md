@@ -12,6 +12,7 @@ owns: [W1, W2, W3, W4, W5, X1, P1, S1, S2]
 - 生效对象：Aitor、子代理、本机 DSH、Cline、Cloud Agent，一律遵守，无例外、无需再问。云端 prompt 必须写明 `{RULES}`；Skills 按本次任务写入。云端 = Grok Bot 的 box；本地 = 城城本机（盘面见 §4），勿对调。
 - 工作区只有一层 → `workspace-layout.md`。
 - 席位分工与一任务一执行方 → `execution.md`。
+- 库管理 / 座位分层 → §7。
 
 # 1 裁决与硬闸
 ## 1.1 裁决顺序
@@ -115,8 +116,16 @@ owns: [W1, W2, W3, W4, W5, X1, P1, S1, S2]
 | 派单 / 盯梢 | `{SKILLS}\00_orchestrator\references\ownership-contract.md` / `handoff-monitor.md` | `00_orchestrator` |
 | 稿件禁令 | `{SKILLS}\05_manuscript\qc\manuscript-local-qc.md` | `05_manuscript` |
 | 文献 / 选刊 / 统计 / 建模 | — | `03_research` / `find-journal` / `02_data-processing` |
+| 库管理 / 座位分层 / 谁管哪一层 | 本文件 §7 | — |
 
 # 6 QC 与三仓流程
 - **频率**：改规则跑 `python -B check_paths.py --check` + `python -B qc_rules.py`（R1–R3 / R5–R7 / R9 / R10；负向用例 `python -B -m pytest -q tests`；R11 活文档门在 `{doc_root}\test\structure_check.py` S30 与本仓 `audit_readme_counts.py` 同侧）；每季度清一次史。
 - **规则门 R1–R12**（判据 / 豁免 / 失败处置）→ `QC.md`；QC 不得 ignore / skip / 假绿，skip / archived / 退役仅指针不是停放位（技能树 → `skills.md` §6）。
 - **§S2** **三仓流程**：本地分支 + 测试 → 出示完整变更清单 → 批准开 PR → 不直推 main → 用户说「合」「和」「推合」才 merge；默认 QC 由 Aitor 本人做（点名除外）；MY-SKILLS 细则 → `skills.md` §5。
+
+# 7 库管理 / 座位
+管理栈分三层，是管理权划分，不改活树、不搬家。三仓物理上仍在 `{doc_root}\GitHub\`。治理正文只写本仓，不进任何 bot 的 mem，也不放 `{doc_root}`。
+- 一层：规则与调度归 Aitor（本仓）。敏感信息（地址、电话、伦理批件号）只进 Vault（只写标签），不进 mem、不进仓。mem 条数与查阅 → `execution.md`、§W3；记忆不顶 Rules / Skills。
+- 二层：`{SKILLS}` 是全席 SSOT，不整仓划给单一席。Lee 只管 06 指针和机械 validate/pack；02 / 03 / 05 / 07 技能仍归 Loopnow / Victor / Aitee。`{code_root}` 归 Loopnow（含 `db-library`、库结构与台账字段）。
+- 三层：`{doc_root}` 内容与结构（`_library`、harvest 耐久台账）归 Victor；检索 / 盘点归 Bai。`{RAW}` 不整库划席：`db-library`、库结构与台账字段归 Loopnow；目录说明与预览归 Aitee（不改表结构、不写脚本）。`{DEL}` 归 Bai；清空只由主人手动（§X1）。
+各座管本层、向 Aitor 汇报。写盘仍须当轮点名（§W1）；三仓变更仍走 §S2，须「合」。活树与根对照 → `workspace-layout.md`；席位执行 → `execution.md`；各区细则 → 对应 `zone-*.md`。

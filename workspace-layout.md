@@ -8,6 +8,8 @@ up: My rule.md §5
 
 工作区只有一层（`{lab_root}\<stage>\<project>`）；不再有 A/B 双工作区或挂载缓存树。路径别名见 `My rule.md` §4。各区内部规则按 zone 文件，不在本文件展开。
 
+管理权分层（不改活树、不搬家）→ `My rule.md` §7。
+
 ## 1 根 → zone
 
 | 根 | 角色 | 细则 |

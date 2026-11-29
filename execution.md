@@ -11,6 +11,7 @@ owns: [W6, E1, E2, E3, E4, E5, E6]
 
 # 1 席位与执行方
 一任务一执行方：编码 / 脚本 / MY-CODES → Loopnow（粗席位 `02_data-processing`）；整理 / 提取 / 填写 / 本机 IDE → 本机 DSH 或 Cline（点名或批准时）；盯梢 → `{SKILLS}\00_orchestrator\references\handoff-monitor.md`。选模型用客户端当前配置，不在此指定。
+库管理 / 座位分层（管理权，不改活树）→ `My rule.md` §7。
 
 # 2 **§W6** 盘问 / grill-me（SSOT；技能只指针）
 - 何时：多节点、新能力、高风险、或用户说 `grill-me` /「盘问」；单节点且无关键未知 → 不问。
