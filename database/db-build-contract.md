@@ -23,7 +23,7 @@ up: My rule.md §5
 | 3 | 不设同月多次检查；随访按「间隔 ≥6 个月一次」；术前 / 术后按实际时间。 |
 | 4 | `dict` / `qc` 不放映射（中文）；映射在入库前解决（`map.csv` 台账）。 |
 | 5 | 「列名与值语义不符」算停列第 6 类。 |
-| 6 | **已落地（2026-11-28）**，盘面以 2026-11-29 清点为准：`dict` 已升级为全局单表 `{RAW}\Family\dict.db`（20,753 行；此前官方落盘计数为 24,329，差额原因未查）；31 个家族夹已进 `{RAW}\Family\`。无活叶 5 个：`GDM`、`LAA`、`SFRP4`、`STD`、`VEGF`（其中 `LAA` 有 `__zip` 叶档但无兄妹叶夹）。有叶无 `__zip`：`MM`。仅 `_PHI`、无叶无 `__zip`：`GDM`、`SFRP4`、`STD`、`VEGF`。旧家族树整体在 `{DEL}\_by-function\db5t-build-20261128\retired-20261128\`。 |
+| 6 | **已落地（2026-11-28）**，盘面以 2026-11-29 清点为准：`dict` 已升级为全局单表 `{RAW}\Family\dict.db`（20,753 行；此前官方落盘计数为 24,329，差额原因未查）；31 个家族夹已进 `{RAW}\Family\`。无活叶 5 个：`GDM`、`LAA`、`SFRP4`、`STD`、`VEGF`（其中 `LAA` 有 `__zip` 叶档但无兄妹叶夹）。有叶无 `__zip`：`MM`。仅 `_PHI`、无叶无 `__zip`：`GDM`、`SFRP4`、`STD`、`VEGF`。旧家族树已于 2026-11-28 整体退役（史证；退役树现已不作为默认活路径）。 |
 | 7 | 试点重建现库、开工前备份（不用影子库）是待另点名的操作口径；本批未备份、未重建、未改现行家族 `.db`。 |
 | 8 | DB 数据按实际填写，参考区间只是软门（D93 基线数字只报数，不是失败阈值）。 |
 | 9 | `NLR` / `PLR` 要有 `canonical_id`（`lab.nlr` / `lab.plr`，`role=derived`，`unit=ratio`）。 |
@@ -38,7 +38,7 @@ up: My rule.md §5
 
 新建一个子库，先冻结三份契约，缺一不许建表、不许导数据：
 
-1. **`map.csv`**：源列 → 目标列的逐列契约，13 列固定（见下表）。文件名即 `map.csv`（目录名已含 slug）；开工落 `{DEL}\_by-function\<batch>\_work\<slug>\`，收口后随库。
+1. **`map.csv`**：源列 → 目标列的逐列契约，13 列固定（见下表）。文件名即 `map.csv`（目录名已含 slug）；开工落 `{RAW}\_lab\db-runtime\db5t\_work\<slug>\`，收口后随库。
 2. **`qc_codes.tsv`**：`qc.code` 受控词表，家族级台账，新增码必须先在词表登记。
 3. **`schema.sql`**：结构唯一真源，由 `schema-v1.md` 反编译生成；手工改库不算建库。生成物落
    `{code_root}\tools\db-library\db5t\schema.sql`，随 MY-CODES 提交；生成与校验用 `mkschema.py`
