@@ -19,7 +19,7 @@ owns: [Z3, N2]
 
 - **多次使用的一次性脚本：** 功能相近、已被多次使用的一次性脚本视为 harvest 对象，按 H1 抽可复用做法、接口与陷阱，并提案进 MY-CODES；不得因文件名或落点是「一次性」就直接判 H2。仅用一次、不再重复的修补脚本仍属 H2。
 - `park` **不是长期仓**，禁止积压；批次进 park 当轮就要分到 H1–H4。
-- 已 promote 或判 H2 的轮次不留活层：整轮从 `{DEL}\harvest-park\rounds\<round>\` 移 `harvested\rounds\<round>\`，`{doc_root}\harvest\LEDGER.tsv` 只留一行。内容已进规则 / 技能后，这些轮次目录可由主人删除。
+- promote 只更新 `{doc_root}\harvest\LEDGER.tsv` 与去向，不自动把轮次夹移出 `{DEL}\harvest-park\rounds\`。把该夹移 `{DEL}\harvested\rounds\<round>\` 是 closeout，须主人点名或主人自己清 `{DEL}`。内容已进规则 / 技能后，这些轮次目录可由主人删除。
 
 # 2 耐久层 vs 瞬态
 - **耐久**：成品稿、批件、索引、可复用数据 → 按 `My rule.md` §3 落点表，不进 `{DEL}`。
@@ -32,9 +32,9 @@ owns: [Z3, N2]
 - **城城标记：** Word 中作者标记 **Adm** 下的订正和批注是重要 harvest 对象（只抽标记，不抽全文）。助手作者 **A** 不是城城本人，不当作业主标记来抽。
 - **多次使用的一次性脚本：** 功能相近、已被多次使用的一次性脚本是重要 harvest 对象（抽可复用做法、接口与陷阱，提案进 MY-CODES，不把整树脚本写入技能）。仅用一次、无复用价值的修补脚本不当对象。
 - **三桶**：规则候选、技能候选、不抽（→ `harvested`）。
-- fine-id 只作 lane，不预先定技能；抽与 promote 分离，promote 走 `skills.md` §5。
+- 轨道可以是现行 fine id、去向类（规则 / `_Docs` / 代码）或待定，不预先定技能；不新造 fine id。待定 ≠ H2：有可复用做法但无现行 fine id 的，记待定，不因缺细 ID 判 H2 丢掉。抽与 promote 分离，promote 走 `skills.md` §5。
 - **快照不保留**：只收正文 + `MANIFEST.tsv` + `evidence\` + `tools\`；实体镜像不进 `{doc_root}`。
-- **轮次工作目录**落 `{DEL}\harvest-park\rounds\<YYYYMMDD><letter>-<slug>\`（必含 `HARVEST-*.md` / `INDEX.md` / `MANIFEST.tsv` / `evidence\`；`tools\` 可选）。不在 `{doc_root}\harvest\` 下建 `rounds\` 或 lane 活层，也不把 `harvest\rounds` + `by-fine-id` 写成活 SSOT。一次 harvest 一个 lane；lane = `registry.yaml` 里的现行 fine id，只作分类列与文件名，不建目录。
+- **轮次工作目录**落 `{DEL}\harvest-park\rounds\<YYYYMMDD><letter>-<slug>\`（必含 `HARVEST-*.md` / `INDEX.md` / `MANIFEST.tsv` / `evidence\`；`tools\` 可选）。不在 `{doc_root}\harvest\` 下建 `rounds\` 或 lane 活层，也不把 `harvest\rounds` + `by-fine-id` 写成活 SSOT。一次 harvest 可有多条轨道；轨道为现行 fine id（`registry.yaml`，今日 22 个，只作分类列与文件名，不建目录）、去向类、或待定。
 - 收集标准 → `skills.md` §3；轮次台账 `{doc_root}\harvest\LEDGER.tsv`（一行一轮，属耐久层，不进 `{DEL}`）。`by-fine-id` 笔记只落 `{DEL}`（§N1）。内容进规则 / 技能后，轮次目录可由主人删除。
 
 # 4 **§Z3** harvest 授权范围
