@@ -1,11 +1,12 @@
 ---
 name: zone-docs
-description: L1 专题：_Docs 区，harvest 对象与布局、H1–H4、harvest 授权、_Docs 分桶、目录命名（N2）。
+description: L1 专题：_Docs 区（资料库），harvest 对象与布局、H1–H4、harvest 授权、_Docs 分桶、目录命名（N2）。
 up: My rule.md §5
 owns: [Z3, N2]
 ---
 
-# `_Docs` 区
+# `_Docs` 区（资料库）
+- 中文称**资料库**；活根仍是 `{doc_root}`，不改路径、不另造活根。与 `{RAW}`（数据库）分区，勿混称。
 - 管：`_library`、`mem`、glossary 入口、`_Docs` 分桶、harvest 对象与布局、H1–H4、harvest 授权（§Z3）、ASCII 目录命名（§N2）。
 - 不管：批件与期刊池契约（→ `library-taxonomy.md`）；`{DEL}` 三档与新建禁区（→ `zone-del.md`）。
 
