@@ -35,7 +35,7 @@ def write_my_rule(tmp: Path, extra_body: str = "") -> None:
         + "---\n# 0\n"
         + extra_body
         + "# 4 别名与术语\n"
-        "术语：`A` 助手，`Adm` 城城标记，席位 `00`。\n"
+        "术语：`A` 城城本人标记，`Adm` 历史主人标记，席位 `00`。\n"
         "# 5 路由\n"
         "| 触发 | 读 | 挂 |\n|---|---|---|\n"
         + router
