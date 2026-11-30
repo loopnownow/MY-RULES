@@ -90,7 +90,7 @@ owns: [W1, W2, W3, W4, W5, X1, P1, S1, S2]
 
 中文称呼：`{doc_root}`（`_Library`，旧名 `_Docs`）称**资料库**，`{RAW}`（`_DataBase`）称**数据库**。两区勿混称。
 
-旧名一律不写进正文，映射见 `aliases.yaml`。术语：`A`=城城本人的修订与批注作者标记；`Adm`=历史主人标记（仍可 harvest，不再新写）；各席展示名 `Aitor` / `Bai` / `Loopnow` / `Aitee` / `Victor` / `Lee` 为该席作者标记；本机 DeepSeek / Cline 用 `DSH` / `Cline`，不得写 `A`；`00`–`07`=技能层。
+旧名一律不写进正文，映射见 `aliases.yaml`。术语：`A`=城城本人的修订与批注作者标记；`Adm`=不得新写的历史标记，不再作为主人 harvest 标记；各席展示名 `Aitor` / `Bai` / `Loopnow` / `Aitee` / `Victor` / `Lee` 为该席作者标记；本机 DeepSeek / Cline 用 `DSH` / `Cline`，不得写 `A`；`00`–`07`=技能层。
 
 角色（草稿，本轮不替换现行用词）：主人 / 城城 = 所有者（点名授权、批准、手改、手动清空 `{DEL}`、说「合」）；Aitor = 总调度（派单、开子代理）；用户 = 当轮发话者（只有「用户当轮」能放宽硬闸）。
 

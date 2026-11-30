@@ -21,7 +21,7 @@ owns: [Z3, N2]
 
 - **多次使用的一次性脚本：** 功能相近、已被多次使用的一次性脚本视为 harvest 对象，按 H1 抽可复用做法、接口与陷阱，并提案进 MY-CODES；不得因文件名或落点是「一次性」就直接判 H2。仅用一次、不再重复的修补脚本仍属 H2。
 - `park` **不是长期仓**，禁止积压；批次进 park 当轮就要分到 H1–H4。
-- promote 只更新 `{doc_root}\harvest\LEDGER.tsv` 与去向，不自动把轮次夹移出 `{DEL}\harvest-park\rounds\`。把该夹移 `{DEL}\harvested\rounds\<round>\` 是 closeout，须主人点名或主人自己清 `{DEL}`。内容已进规则 / 技能后，这些轮次目录可由主人删除。
+- **抽完即搬：** 抽取与纳入质控完成后，把轮次夹从 `{DEL}\harvest-park\rounds\<round>\` 移到 `{DEL}\harvested\rounds\<round>\`，并在 `{doc_root}\harvest\LEDGER.tsv` 记下离场日期与 harvested 落点。promote 仍只更新台账与去向，仍须主人说「进skills」或批准规则 / 资料库 / 代码去向；不得清空 `{DEL}`，也不得把其他树的 closeout 写成 harvest 步骤。内容已进规则 / 技能后，这些轮次目录可由主人删除。
 
 # 2 耐久层 vs 瞬态
 - **耐久**：成品稿、批件、索引、可复用数据 → 按 `My rule.md` §3 落点表，不进 `{DEL}`。
@@ -31,7 +31,7 @@ owns: [Z3, N2]
 
 # 3 harvest 对象与布局
 - **三类对象**：过程 how-to、判据 / 阈值、模板片段；不含未发表全文、含姓名表、PHI。
-- **城城标记：** Word 中作者标记 **A**（以及历史标记 **Adm**）下的订正和批注是重要 harvest 对象（只抽标记，不抽全文）。各席展示名与 `DSH` / `Cline` 不是城城本人，不当作业主标记来抽。旧口径下写成 **A** 的助手痕迹，不得盲目当作城城本人来抽，也不回改既有 `w:author`。
+- **城城标记：** Word 中作者标记 **A** 下的订正和批注是重要 harvest 对象（只抽标记，不抽全文）。各席展示名与 `DSH` / `Cline` 不是城城本人，不当作业主标记来抽。不得新写 **Adm**。既有稿面的 `w:author` 一律不回改。
 - **多次使用的一次性脚本：** 功能相近、已被多次使用的一次性脚本是重要 harvest 对象（抽可复用做法、接口与陷阱，提案进 MY-CODES，不把整树脚本写入技能）。仅用一次、无复用价值的修补脚本不当对象。
 - **三桶**：规则候选、技能候选、不抽（→ `harvested`）。
 - 轨道可以是现行 fine id、去向类（规则 / `{doc_root}` / 代码）或待定，不预先定技能；不新造 fine id。待定 ≠ H2：有可复用做法但无现行 fine id 的，记待定，不因缺细 ID 判 H2 丢掉。抽与 promote 分离，promote 走 `skills.md` §5。
