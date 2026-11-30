@@ -17,7 +17,7 @@
 #   note    一句说明；不写规则正文
 
 version: 1
-updated: '2026-11-29'
+updated: '2026-12-01'
 owner: MY-RULES
 
 entries:
@@ -350,14 +350,14 @@ entries:
   # ── 家族桶四类落点 2026-11-27 ─────────────────────────────────────
   - old: 'D:\MyProjects\_DataBase\<family>\_db'
     tokens: ['_db']
-    new: 'D:\MyProjects\_DataBase\<family>\_PHI'
+    new: 'D:\MyProjects\_DataBase\Family\<family>\_PHI'
     kind: dir
     status: renamed
     since: '2026-11-27'
-    note: '家族身份桶：身份与登记（目标态不留 dict，改读全局 Family\dict.db）+ 冻结旧库 + 目录说明 + 可重建预览；唯一 PHI 落点，不存业务表，整桶不外发。'
+    note: '家族身份桶：身份与登记（目标态不留 dict，改读全局 Family\dict.db）+ 冻结旧库 + 目录说明 + 可重建预览；唯一 PHI 落点，不存业务表，整桶不外发。t2478u：现行落点纳入 Family 容器；无 Family 层的旧根不再作为活布局。'
   - old: 'D:\MyProjects\_DataBase\<family>\_share'
     tokens: ['_share']
-    new: 'D:\MyProjects\_DataBase\<family>\__zip'
+    new: 'D:\MyProjects\_DataBase\Family\<family>\__zip'
     kind: dir
     status: renamed
     since: '2026-11-27'

@@ -48,7 +48,7 @@ owns: [P2, P3]
 
 ### 身份表与病理段（`id` v2 · 病理拆分 · 入表前清洗）
 
-家族库 `_PHI\<FAM>db` 目标态不留 `dict`（改读 `{RAW}\Family\dict.db`），身份与登记为 `meta` / `id` / `id_number` / `ref_project` 及既有 `ref_*`，**不因病理信息加表**。现行 D23 仍按旧五表机器校验，待另批改 MY-CODES。
+家族库 `{RAW}\Family\<FAM>\_PHI\<FAM>db` 目标态不留 `dict`（改读 `{RAW}\Family\dict.db`），身份与登记为 `meta` / `id` / `id_number` / `ref_project` 及既有 `ref_*`，**不因病理信息加表**。现行 D23 仍按旧五表机器校验，待另批改 MY-CODES。
 
 #### `id` v2：24 列、物理列序固定
 

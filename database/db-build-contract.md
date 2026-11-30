@@ -181,7 +181,7 @@ CREATE TABLE dict (
 - 伪匿名编号不得当真名；9 段占位可多人共用，不判冲突。
 - `id.sex` / `id.birth_date` 入库时归一：`M` / `F` / `U`，日期 ISO。非 `M` / `F` / `U` 的 `sex` 一律停列送审（D99，尚未机器化）。
 
-**PHI 边界（硬）**：`_PHI\<FAM>db` 的 `id` / `id_number` 是唯一允许放姓名、电话、身份证、地址的表；子库 `clin` / `_modules_*` / `qc` / `*_value` 一律零 PHI，跨表引用只用 `family_uid`。
+**PHI 边界（硬）**：`{RAW}\Family\<FAM>\_PHI\<FAM>db` 的 `id` / `id_number` 是唯一允许放姓名、电话、身份证、地址的表；子库 `clin` / `_modules_*` / `qc` / `*_value` 一律零 PHI，跨表引用只用 `family_uid`。
 
 ## 契 6 计数守恒
 

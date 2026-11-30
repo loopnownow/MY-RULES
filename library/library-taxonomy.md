@@ -54,11 +54,12 @@ description: 库分类 L1/L2、文献三库与其它根席分工、批件与期�
 - `approval_id`：批号规范化（空格 -> `-`，去「编号未知」段）；确缺时 `NOID` / `<机构>-<year>-NOID`。
 - `year`：批准日期年 > 批号内年份 > `NOYEAR`。
 - 索引 `approvals-index.xlsx` 19 列：`seq,l1,l2,approval_id,id_year,approval_date,valid_until,project_title,institution,file_name,rel_path,pages,size_kb,sha256,archive_name,original_name_zh,id_source,needs_owner,note`。
-- `approval_date` 与 `valid_until`（**批件有效期**）必录；批件未载明有效期时显式填 `NOEXP`（区分「没有」与「还没做」）。扫描件无文本层时用 OCR 出候选 + **人工确认**，只补空、不覆盖人工值。
+- `approval_date` 与 `valid_until`（**批件有效期**）能确定者必录；批件未载明有效期时显式填 `NOEXP`（区分「没有」与「还没做」）。扫描件无文本层时用 OCR 出候选 + **人工确认**，只补空、不覆盖人工值。
+- **批件日期不能确定则待判、留原夹、不得自填日期。** 不得为凑满索引或切分 2023-11-10 线而臆造批准日 / 文件标注日；`approval_date` 留空，`needs_owner` / `note` 标明待判，文件留原夹，不搬进 `approvals\<L1>\<L2>\`，也不按猜测日期进 `{DEL}`。
 - 压缩件为现役批件（建议体积较小）；未压缩原件在 `approvals\_originals\<L1>\<L2>\`，与压缩件同名（扩展名随原件）。台账 `_MANIFEST.tsv` 记复制关系。`approvals-index.xlsx` **只登记压缩件**；原件不另开索引行。原件只复制入库，不从 `{DEL}` 退役树删移。压缩件与原件哈希不同属正常，不要用压缩件哈希去对原件台账。
 - 子工程只挂指针（批号 + 路径），不存批件副本。
 - **伦理材料落点** = `{lib_root}\ethics\`，只收两处产物：`approvals\<L1>\<L2>\` + `approvals-index.xlsx`（批件 PDF）、`extract\{briefs,phrases}\`（写作模式提取物，SSOT 层）。`sections\` 是空白表分节的生成物，不手放原件。`_DataBase` 侧不设伦理桶：原件按家族落 `{DEL}\retired-ethics\<family>\`，带 sha256 台账。
-- **批件原件**：仅保留日期 ≥ 2023-11-10 的进 `{lib_root}\ethics\approvals\<L1>\<L2>\`，并在 `approvals-index.xlsx` 登记。日期取批件批准日 / 文件标注日（能确定者）；**早于 2023-11-10** 的批件原件 → `{DEL}`。分类口径见本节，不另造 approvals 路径。
+- **批件原件**：仅保留日期 ≥ 2023-11-10 的进 `{lib_root}\ethics\approvals\<L1>\<L2>\`，并在 `approvals-index.xlsx` 登记。日期取批件批准日 / 文件标注日（能确定者；不能确定则按上条待判、留原夹、不得自填日期）；**早于 2023-11-10** 的批件原件 → `{DEL}`。分类口径见本节，不另造 approvals 路径。
 - **临床研究方案 + 知情同意书**：随所在家族整夹退役进 `{DEL}`，不落 `sections\`；文件名保留 `<CODE>__` 前缀便于回溯。harvest 只抽写作模式进 `extract\`，原件不留 `_DataBase`。
 - **`_DataBase\_lab\ethics` 子树**：禁止再建（→ 总图退役禁建表）；`_lab` 根其它历史档只读口径不变。
 - 申请包/申报原件不是批件：随家族退役进 `{DEL}`，不落 `{lib_root}\ethics\sections\`。`{lib_root}\ethics` 只收批件 PDF + 索引 + 提取层。

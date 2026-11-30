@@ -28,7 +28,7 @@ owns: [W1, W2, W3, W4, W5, X1, P1, S1, S2]
 4. **网络红线**：禁止网段默认拒绝；敏感外发先说明再获同意（`network-security.md`）。
 5. **§S1** **三仓写边界**：`{RULES}` / `{SKILLS}` 只读，变更走 PR；可写代码只在 `{code_root}`。
 
-**§P1** 另有 **PII 边界**：姓名 / 电话 / 身份证 / 地址只许落本机 `_DataBase\<family>\_PHI\<family>db` 的 `id` 表（不进 GitHub）；子工程库 `<slug>\<slug>db` 零 PHI；有 PHI 家族跨库引用一律用 `family_uid`，不以姓名为键。身份证与地址一并允许落家族库 `id` 表；PHI 不得写进任何仓、回执或聊天；无 PHI 家族不建身份表，家族级登记与跨库引用改用家族编码（`meta.family_code`），PHI 永不下沉子库。DICOM 来源的 PHI、伪匿名标识与冲突判级 → §P2、§P3（`db-schema.md`）。
+**§P1** 另有 **PII 边界**：姓名 / 电话 / 身份证 / 地址只许落本机 `_DataBase\Family\<family>\_PHI\<family>db` 的 `id` 表（不进 GitHub）；子工程库 `<slug>\<slug>db` 零 PHI；有 PHI 家族跨库引用一律用 `family_uid`，不以姓名为键。身份证与地址一并允许落家族库 `id` 表；PHI 不得写进任何仓、回执或聊天；无 PHI 家族不建身份表，家族级登记与跨库引用改用家族编码（`meta.family_code`），PHI 永不下沉子库。DICOM 来源的 PHI、伪匿名标识与冲突判级 → §P2、§P3（`db-schema.md`）。
 
 # 2 写盘与授权
 **§W1** **总闸：只读不用授权（`{mem_root}\` 查阅见下条）；任何新建 / 编辑 / 覆盖 / 移动 / 删除前，须用户当轮点名该项或明确同意；未获授权即停，不静默落盘。** 下表只回答「这个位置允许做什么」；所有写盘另须本条。
