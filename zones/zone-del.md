@@ -14,14 +14,14 @@ owns: [X2, N1]
 | 档 | 判据 | 可弃度 | 处置 |
 |---|---|---|---|
 | `park` | 未定归属、待分流的旧件 | 可弃 | 定期清，或按 `zone-docs.md` §1（H1–H4）分流 |
-| `harvest-park` | 可能抽出 how-to 的批次 | 条件可弃 | 抽完即搬：抽取完成后把轮次夹迁 `harvested\rounds\`；promote 仍只更新台账与去向；不得清空 `{DEL}` |
+| `harvest-park` | 可能抽出 how-to 的批次 | 条件可弃 | 先吸收再抽完即搬：吸收进技能或资料库后再把轮次夹迁 `harvested\rounds\`；待定留在本档；promote 仍只更新台账与去向；不得清空 `{DEL}` |
 | `harvested` | 已抽完 / 不需要抽的剩余件 | 可弃 | 达保留期由城城手动清 |
 | `_keep-do-not-purge` | 须保留的唯一副本，不得当收获剩余件丢进 `harvested` | 不可弃（除非主人点名删除） | 不进定期清；只由主人清空或逐项点名 |
 
 - 分流档一律**平铺**在 `{DEL}` 根下，不再新增可弃度层级；旧路径映射见 `aliases.yaml`。harvest 轮次夹是档下的分类目录，不是新的可弃度档。
 - **harvest 剩余件**：一次 harvest 之后应进 `{DEL}` 的剩余件一律落 `harvested`，含原可进 `_by-project` 或 `harvest-park` 的收尾件；非 harvest 的 park / harvest-park 落点不变，但分流完成后见下条。
 - **分流后工作层应空**：按本条分流之后，除 `harvested` 与 `_keep-do-not-purge` 外，其余夹（含 `_by-function`、`_by-project`、`_work`、`gates`、`harvest-park` 等）不应再有文件；空目录可留作容器。本条是分流口径，不是删除 `harvested` / `_keep-do-not-purge` 的授权，也不是清空整个 `{DEL}` 的授权。已空的 `harvested` 不得自行恢复，除非主人当轮重新点名。
-- **抽完即搬，promote 不是夹迁**：抽取与纳入质控完成后，把轮次夹从 `{DEL}\harvest-park\rounds\<round>\` 移 `{DEL}\harvested\rounds\<round>\`。promote 只更新 `{doc_root}\harvest\LEDGER.tsv` 与去向；不得清空 `{DEL}`，也不得搬其他树。待定 ≠ H2：有可复用做法但无现行 fine id 的，记待定，不因缺细 ID 判 H2 丢掉。
+- **抽完即搬（先吸收再搬），promote 不是夹迁**：抽取与纳入质控本身不够迁夹。须先吸收进技能或 `{doc_root}`（仍须主人说「进skills」或「进库」/「放 _Library」，或批准规则 / 代码去向），再把轮次夹从 `{DEL}\harvest-park\rounds\<round>\` 移 `{DEL}\harvested\rounds\<round>\`。待定仍留在活 `harvest-park`，直到指定去向并完成吸收。已在 `{DEL}\harvested`、尚未吸收进技能或资料库的 H1，仍应吸收；不得把 `_keep-do-not-purge` 当收获投放点，也不得自动吞入 H2 / PHI / 数据表 / 图片 / 库转储。promote 只更新 `{doc_root}\harvest\LEDGER.tsv` 与去向；不得清空 `{DEL}`，也不得搬其他树。待定 ≠ H2：有可复用做法但无现行 fine id、也无现成去向类的，记待定，不因缺细 ID 判 H2 丢掉。无 `vocab` 细 ID 的 glossary 可去向 `{doc_root}\glossary`。
 - **禁止活指针引用 `{DEL}`**：不得留 junction / link / 写死路径指向 `{DEL}` 内文件（含 `harvested` 与 `_keep-do-not-purge`；实例：DSH profile `link:` 项指向 `.Del\_by-function\…\bundle`）。代码、技能与规则里的默认活路径不得落在 `{DEL}`。建库工具的稳定活根是 `{RAW}\_lab\db-runtime`（可用环境变量 `DB_RUNTIME` 覆盖）；史证不得把 `{DEL}` 写成现行默认。落 `harvested` 前须先改写活引用（见 §2、§3）。
 - **只能主人清空**：`{DEL}`（含就地 `_Del`）只能由主人手动清空；执行方不得清空、批量删除或「压缩后删除」。主人逐项点名删除时，须先备份台账与报告。
 - **空目录**：确认目录内文件已全部落位、文件数为 0 后，才可移除该空目录。

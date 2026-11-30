@@ -59,7 +59,7 @@ owns: [Z1, Z2]
 
 ### **§Z2** harvest（抽取）≠ closeout（搬盘）
 
-- **harvest：** 抽「怎么做」→ `{doc_root}\harvest`；仅当主人说「进skills」才进 MY-SKILLS（extract ≠ promote；流程与纳入门禁见 `{SKILLS}\00_orchestrator\harvest\SKILL.md`，00 只调度/门禁/复核；指针见 `skills.md` §3）。
+- **harvest：** 抽「怎么做」→ `{DEL}\harvest-park` 草稿；吸收进 MY-SKILLS 须「进skills」，写入 `{doc_root}` 活夹须「进库」或「放 _Library」。`{doc_root}\harvest` 只留台账与标准，不当摘录投放点（extract ≠ promote；流程与纳入门禁见 `{SKILLS}\00_orchestrator\harvest\SKILL.md`，00 只调度/门禁/复核；指针见 `skills.md` §3）。先吸收再抽完即搬，见 `zone-docs.md` §1 / `zone-del.md` §1。
 - **closeout：** 物理落点与精简；**不是** harvest 的替代步骤。
 - **harvest 也不代替搬盘：** 抽完仍须按 closeout 把字节落到 `_DataBase` / `{doc_root}` / `.Del` / `archived`。
 - **harvest 剩余件 / 先判 H1–H4 / 轮次去留** → `zone-del.md` §1 / §2 与 `zone-docs.md` §1（本文件不复写判据）。
@@ -132,7 +132,7 @@ owns: [Z1, Z2]
 
 ## 子工程约定
 
-- 写入 `{doc_root}\` 须用户点名「放 _Library」。
+- 写入 `{doc_root}\` 须用户点名「进库」或「放 _Library」。
 - 最终 / 中间 / 临时落点与备忘录查阅入口 → `My rule.md` §3；旧版稿与中间件 → §X2。
 - 可复用脚本 → 统计引擎与建模 CLI 在 `{code_root}`（`modules/` + `model-validation/`），运维/加工脚本在 `{code_root}\tools\<group>\`（壳与索引在 `{DEL}`；例：`tools\db-library\lab-align\`）。长期规则/语料 → `{doc_root}` 相应层。
 - 根不留临时/草稿/一次性中间件（例外：现行在改稿 / 现行 `Vn`）。旧版稿与中间件落点 → §X2。`_GitHub\MY-CODES\modules\`增改移须先同意。
