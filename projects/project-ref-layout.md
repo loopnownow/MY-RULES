@@ -48,6 +48,7 @@ description: 项目 ref\ 地图、稿名与文件命名、幂等；落点总则�
 - **站立：** 子工程内临时与中间文件默认进 `ref\tmp/`，**不**默认进 `{DEL}`。过后清理（先问）再移 `{DEL}`。
 - **分析临时结果**（`ASL/`、`DKI/`、`DTI_IVIM/` 等）落**当次结果夹** `<project>/<endpoint>/`（或解析出的 OUT_DIR / `SUBPROJECT_BY_OUTCOME` 夹），**不在子工程根**，也**不进 `ref\`**。
 - 面向稿件/门控的统计**表图**在 `ref\tables/` `ref\figures/`；**锁定件** `hashes.tsv` `MANIFEST.md` `pipeline_run.log` 在 **`ref\pipeline/`**；**勿**与 `ASL/` 等分析树合并。
+- **正文图：** 修过且已写入稿件正文的图，独立终图必须落 `ref\figures/`（可编辑原件落 `ref\figures-orig/`），不得只嵌在 docx 或只留下载夹/临时目录；细则见 `manuscript-docx.md`。
 - **分析错分/临时表**：`false_classification*` 与同类 ASL 分析临时表落**当次结果夹** `<project>/<endpoint>/`（或解析出的 OUT_DIR / `SUBPROJECT_BY_OUTCOME` 夹），**不在子工程根**，也**不进 `ref\`**。结果 HTML 同落该结果夹为 `Results*.html`（见 `workspace-layout.md`）；**不**把 `{slug}_results.html` 或旧结果 HTML 提升到子工程根——根上已有的旧副本属错位。
 - **文献全文：** PDF/HTML 实体一律进 `{lib_root}\references\<L1>\<L2>\`（命名、索引、指针契约见该库 `README.md`）；子工程 `ref\refer/` 只写 `DOI_*.md` 指针，`ref\citation/` 不放全文，`{lib_root}\lit-bank` 只存书目。
 - **终稿 / 控制台终表**留在子工程根。查阅入口用备忘录 HTML 的 `file:///` 链接（`My rule.md` §3）；`{memo_dir}` 不放快捷方式。不另存一份。
