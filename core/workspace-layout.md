@@ -57,3 +57,7 @@ up: My rule.md §5
 | 课题根或 `ref\` 下的 `results\` / `analysis\` / `materials\` / `exec\` / `code\` / `gates\` / `writing-refs\` / `raw-pre\` | 禁止再建；改用 `ref\` 地图（`project-ref-layout.md`） |
 | `harvest-sources-park` 吸收批次夹 | 禁止按旧批次名再建；原件去向见 `aliases.yaml` |
 | `<family>\_share\ethics` / `_DataBase` 伦理桶 | 禁止再建；伦理材料不进 `{RAW}`；批件与提取物 → `{lib_root}\ethics\`（`library-taxonomy.md` §3） |
+
+## 5 影像流程落点
+
+算法在 `{code_modules_imaging}`，入口在 `{code_preprocess_imaging}`；主链为 Python（ANTsPy 分割/配准），旧 CAT12 / MATLAB 在 `{code_preprocess_t1vbm}`，只作参考，不删不盖。一例一配置（TR、丢卷、平滑、FD、协变量、推断、种子、GSR、滤波、回归列），路径只走别名，研究定义不改；fMRIPrep 为另开可选链。
