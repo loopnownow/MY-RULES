@@ -25,3 +25,7 @@ jobs:
         env:
           SKILLS_ROOT: ${{ runner.workspace }}/MY-SKILLS
         run: python -B check_paths.py --check
+      - name: qc_rules
+        env:
+          SKILLS_ROOT: ${{ runner.workspace }}/MY-SKILLS
+        run: python -B qc_rules.py

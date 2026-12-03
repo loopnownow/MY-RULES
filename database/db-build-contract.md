@@ -23,7 +23,7 @@ up: My rule.md §5
 | 3 | 不设同月多次检查；随访按「间隔 ≥6 个月一次」；术前 / 术后按实际时间。 |
 | 4 | `dict` / `qc` 不放映射（中文）；映射在入库前解决（`map.csv` 台账）。 |
 | 5 | 「列名与值语义不符」算停列第 6 类。 |
-| 6 | **已落地（2026-11-28）**，盘面以 2026-11-29 清点为准：`dict` 已升级为全局单表 `{RAW}\Family\dict.db`（20,753 行；此前官方落盘计数为 24,329，差额原因未查）；31 个家族夹已进 `{RAW}\Family\`。无活叶 5 个：`GDM`、`LAA`、`SFRP4`、`STD`、`VEGF`（其中 `LAA` 有 `__zip` 叶档但无兄妹叶夹）。有叶无 `__zip`：`MM`。仅 `_PHI`、无叶无 `__zip`：`GDM`、`SFRP4`、`STD`、`VEGF`。旧家族树已于 2026-11-28 整体退役（史证；退役树现已不作为默认活路径）。 |
+| 6 | **已落地**：`dict` 是全局单表 `{RAW}\Family\dict.db`（20,753 行）；31 个家族夹已进 `{RAW}\Family\`，旧家族树不再作活路径。差额原因未查，不编造。桶级盘面（无活叶 / 有叶无 `__zip` / 仅 `_PHI` 各是哪些）→ `zone-database.md` §4。 |
 | 7 | 试点重建现库、开工前备份（不用影子库）是待另点名的操作口径；本批未备份、未重建、未改现行家族 `.db`。 |
 | 8 | DB 数据按实际填写，参考区间只是软门（D93 基线数字只报数，不是失败阈值）。 |
 | 9 | `NLR` / `PLR` 要有 `canonical_id`（`lab.nlr` / `lab.plr`，`role=derived`，`unit=ratio`）。 |
@@ -110,8 +110,8 @@ up: My rule.md §5
 - dict 里没有该列 → 不许 ALTER，先补 dict 行。
 - dict 行通过 `source='map:<slug>#<n>'` 指回 map.csv 行号。
 
-建该全局库**已落**（2026-11-28，`mkdict.py`）：当时按 28 家族合并为 24,329 行（旧 11 列补 `unit_si` / `enum_values` / `canonical_id` 三列为 14 列，另追加 116 行 `scope='stage'` 骨架行；43 处同键异写进冲突报告）。
-**2026-11-29 盘面**：`dict` 20,753 行，`meta` 11 行；`scope` 为 `stage` 116 行、`family` 24 行，其余为 `proj:<slug>`。以本轮计数为准，不编造与 24,329 的差额原因。
+建该全局库**已落**（`mkdict.py`）：当时按 28 家族合并为 24,329 行（旧 11 列补 `unit_si` / `enum_values` / `canonical_id` 三列为 14 列，另追加 116 行 `scope='stage'` 骨架行；43 处同键异写进冲突报告）。
+**现行盘面**：`dict` 20,753 行，`meta` 11 行；`scope` 为 `stage` 116 行、`family` 24 行，其余为 `proj:<slug>`。以本轮计数为准，不编造与 24,329 的差额原因。
 D95 按 `DB5T_DICT` 读该表；旧家族库里的 `dict` 表未删（那是批 C）。
 
 ### 过渡期口径（D95 / D96 / D98）
@@ -119,7 +119,7 @@ D95 按 `DB5T_DICT` 读该表；旧家族库里的 `dict` 表未删（那是批 
 代码已入 `gates.py`，判级先按 report-only：默认输出 `· 待修(report-only)`，`--strict` 或
 `DB5T_GATES_STRICT=1` 才写 `!! P1`。理由：这条判据有三块存量债不是「改完就对」的——
 
-| 码 | 存量（2026-11-28 实测） | 翻 P1 的条件 |
+| 码 | 存量（现测） | 翻 P1 的条件 |
 |---|---|---|
 | D95 | 829 项，主要是旧 `dict.dtype='text'` 与物理 `INTEGER`/`REAL` 矛盾（数值全存 TEXT 的旧账） | 折叠进 L2 清洗回填，逐列改 dtype |
 | D96 | 56 / 80 个子库 `Σ clin.merged_n ≠ Σ src.rows(active)` | 每库重算 src.rows 与 merged_n 并留 dry-run 记录 |

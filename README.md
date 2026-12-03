@@ -66,4 +66,4 @@ python -B qc_rules.py              # R1–R3、R5–R7、R9、R10、R13–R17：
 python -B -m pytest -q tests       # 门的负向用例（改规则时必跑）
 ```
 
-R4 需要本机同时克隆兄弟仓 MY-SKILLS（默认与本仓同级，或设 `SKILLS_ROOT` / `MY_SKILLS`）。`check_paths.py` 缺技能根默认 fail loud（exit 1），除非 `--allow-missing-skills`；`qc_rules.py` 的判据与豁免见 [QC.md](<core/QC.md>)。GitHub Actions（`.github/workflows/ci.yml`）在每条 push / PR 上跑 `check_paths.py --check` 与 `tests/`；`qc_rules.py` 仍建议本机跑（R13 对已超目标文件只报告，见 QC.md）。R15 不禁「主人」、R13 对 C8 时已超目标的文件只报告不失败，均异于计划原文（D-3 / D-8）。
+R4 需要本机同时克隆兄弟仓 MY-SKILLS（默认与本仓同级，或设 `SKILLS_ROOT` / `MY_SKILLS`）。`check_paths.py` 缺技能根默认 fail loud（exit 1），除非 `--allow-missing-skills`；`qc_rules.py` 的判据与豁免见 [QC.md](<core/QC.md>)。GitHub Actions（`.github/workflows/ci.yml`）在每条 push / PR 上跑 `check_paths.py --check`、`qc_rules.py` 与 `tests/`。`qc_rules.py` 的判据与豁免见 [QC.md](<core/QC.md>)。R15 不禁「主人」、R13 对已超目标的文件只报告不失败，均异于计划原文（D-3 / D-8）。

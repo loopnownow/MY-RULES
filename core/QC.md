@@ -11,7 +11,7 @@ up: My rule.md §6
 # 1 频率
 | 时点 | 跑什么 | 失败怎么办 |
 |---|---|---|
-| 每次改规则 | `python -B check_paths.py --check` | 阻断 merge，不推 |
+| 每次改规则 | `python -B qc_rules.py`（R1–R17 全跑）+ `python -B check_paths.py --check` | 阻断 merge，不推 |
 | 每次 PR | R1–R10、R13–R17 脚本全绿 + R11、R12 用 `{doc_root}\test\structure_check.py` 全绿 + `tests/` 通过；R8 人门 | 不开 PR |
 | 每季度 | 史清理、别名合并、路由表复核 | 出清单，批准后做 |
 
