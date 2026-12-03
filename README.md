@@ -4,7 +4,7 @@
 
 入口永远是 `My rule.md` §5 / `routes:` 路由表：先认触发，再读专题。三仓互指只用别名，不复制正文。
 
-## 文件结构（20 个）
+## 文件结构（22 个）
 
 根目录只留 L0、`README.md`、`aliases.yaml` 和两道门脚本（`check_paths.py`、`qc_rules.py`）。L1 / 支撑正文按功能分五个夹；文件名不变，正文反引号引用与 `My rule.md` §5「读」列仍只用文件名。
 
@@ -13,7 +13,8 @@
 | （根） | `My rule.md` | L0 | 裁决顺序、硬闸、授权矩阵、交付落点、路由第一跳、QC | 不写领域细节 / 步骤 / 史 |
 | （根） | `README.md` | 支撑 | 本文件：仓地图与维护入口 | 不承载规则正文 |
 | （根） | `aliases.yaml` | 档案 | 旧名 → 现行名（机器可读） | 不是规则 |
-| `core/` | `workspace-layout.md` | L1 总图 | 根到 zone 对照、`syn.bat`、数据流向、退役禁建表 | 各区内部规则 → 各 zone 文件 |
+| `core/` | `workspace-layout.md` | L1 总图 | 根到 zone 对照、`syn.bat`、数据流向 | 退役禁建表 → `retired-paths.md`；各区内部规则 → 各 zone 文件 |
+| `core/` | `retired-paths.md` | L1 | 退役禁建表：禁止再建的旧根 / 旧夹与去向（机器来源 `aliases.yaml`） | 根到 zone 对照 → `workspace-layout.md` |
 | `core/` | `execution.md` | L1 | 席位、执行准则、E1–E6、交接、汇报、备忘录、盘问 | 授权与落点 → `My rule.md`；做法 → `{SKILLS}` |
 | `core/` | `local-overlay.md` | L1 | 本机覆盖层只收紧、路径与授权分工、冲突先报再执行 | 别名表 → `My rule.md` §4 |
 | `core/` | `network-security.md` | L1 | 网段红线、敏感外发、代理、留痕 | 不写执行步骤 |
@@ -23,9 +24,10 @@
 | `zones/` | `zone-database.md` | L1 | `{RAW}` 落点、家族分桶、`_PHI` / `__zip`（学位改挂 `__zip\thesis`）、`Family` 目标树、散表归并、`_grants` / `_reviews` | 表结构 → `db-schema.md`；D 码 → `db-gates.md`；建库契约 → `db-build-contract.md` |
 | `zones/` | `zone-projects.md` | L1 | 阶段夹、closeout、accepted 收工、archived 冷库、项目内落点、子工程约定 | `ref\` 地图 → `project-ref-layout.md`；稿件硬闸 → `manuscript-docx.md` |
 | `zones/` | `zone-del.md` | L1 | `{DEL}` 三档、三查、活依赖、新建禁区（§N1）、旧稿落点（§X2） | harvest 方法 → `zone-docs.md` |
-| `database/` | `db-schema.md` | L1 | 家族库 / 子库表结构、`id` v2、`clin` v2、病理段、入表清洗、DICOM 映射（§P2、§P3） | PII 总闸 → `My rule.md` §P1；D 码 → `db-gates.md`；建库契约 → `db-build-contract.md` |
+| `database/` | `db-schema.md` | L1 | 家族库 / 子库表结构、`id` v2、`clin` v2、病理段、DICOM 映射（§P2、§P3） | PII 总闸 → `My rule.md` §P1；D 码 → `db-gates.md`；建库契约 → `db-build-contract.md` |
 | `database/` | `db-build-contract.md` | L1 | 建库契约（契 1–10、律 1–5）、全局 dict、目录目标态 | 表结构 → `db-schema.md`；D 码 → `db-gates.md`；落点 → `zone-database.md` |
 | `database/` | `db-gates.md` | L1 | 库门禁码表 D1–D99（手写口径；D93–D99 尚未机器化 / report-only） | 表结构 → `db-schema.md` |
+| `database/` | `db-adjudication.md` | L1 | 入库判据（数据清洗裁定）、入表前清洗、建库工程约束 | 建库契约 → `db-build-contract.md`；表结构 → `db-schema.md`；D 码 → `db-gates.md` |
 | `projects/` | `project-ref-layout.md` | L1 | 项目 `ref\` 地图、幂等 | 落点总则 → `My rule.md` §3；稿名 / 投稿包 / 目标刊格式版 → `manuscript-docx.md`；稿件硬闸 / 手改识别 → `manuscript-docx.md` |
 | `projects/` | `project-fact-lookup.md` | L1 | 开工、改稿、内审必查：通讯作者、伦理号、扫描序列、实验室范围 | 批件分类 → `library-taxonomy.md`；指针落点 → `project-ref-layout.md` |
 | `projects/` | `manuscript-docx.md` | L1 | Track Changes、手改后禁止重标、回滚、无稿不造空件（§M1–§M4）、稿名 / 投稿包 / 目标刊格式版 | `-org` 落点 → `project-ref-layout.md`；版式 → 技能 |
