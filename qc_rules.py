@@ -28,6 +28,12 @@ import json
 import re
 import sys
 from difflib import SequenceMatcher
+
+# The R13 table prints CJK; a Windows console defaults to cp1252 and would crash
+# with UnicodeEncodeError before any gate result could be reported.
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
 from pathlib import Path
 
 from check_paths import index_live_rules, resolve_rule
