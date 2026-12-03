@@ -7,7 +7,7 @@ generated: false
 
 # 库门禁码表
 - 管：D 码表（D1–D99）的口径记录。
-- 不管：表结构与入表清洗（→ `db-schema.md`）；机器实现（`verify_db.py` / `gates.py`，判级以脚本为准）。
+- 不管：表结构与入表清洗（→ `db-schema.md` / `db-adjudication.md`）；机器实现（`verify_db.py` / `gates.py`，判级以脚本为准）。
 
 ### 库门禁码表（D1–D99；D76–D86 判级以 `gates.py` 为准）
 
@@ -91,7 +91,7 @@ generated: false
 | D91 | 病理长文本不得入 `clin` | P2 | 除 `path_dx` / `path_other` / `ihc_panel_raw` 外，`clin` 任一 TEXT 列 max 长度 >200 即报；`path_dx` >1000 字须有 `qc(PATH_DX_LONG)`。只报数：先把长列点出来，再决定拆哪一列 |
 | D92 | 入表清洗残留 | P2 | 值内嵌单位（`\d+\s*(mm|cm|%)`）、`值+单位` 与 `号+名` 拼接串、全角数字、`#VALUE!` / `#N/A` 公式残值、行内换行、首尾空白；逐列报数。实测 `lvsi0` 里 108 个 `#VALUE!` 与 `g分级` 的 `I/高/1/0` 混装都属此类 |
 | D93 | 参考区间软门 | 只报数（尚未机器化） | 对 `ri_normal` 软判：`OUT_OF_RI` / `UNIT_SUSPECT` / `IMPLAUSIBLE`。单侧区间不得判单位。基线不是失败阈值：121 列 pass 27 / OUT_OF_RI 61 / IMPLAUSIBLE 5 列 71 值。 |
-| D94 | qc.code 受控 | report-only | `qc.code` 须在 `{code_root}\tools\db-library\db5t\qc_codes.tsv`（code/severity/meaning/since）登记。2026-11-28 词表落地 **189 码**（首版 42 基础上，从退役库 190 个历史码里挑入 147）；另 `qc_codes_retired.tsv` 记 11 个被新码取代（`superseded_by`）与 16 个一次性历史码（`status=retired`，样例保留）。未登记码只报数、不判级（翻 P1 前先把码补齐）；新增码先登记再写库（`db-build-contract.md` 契 11.3）。 |
+| D94 | qc.code 受控 | report-only | `qc.code` 须在 `{code_root}\tools\db-library\db5t\qc_codes.tsv`（code/severity/meaning/since）登记。2026-11-28 词表落地 **189 码**（首版 42 基础上，从退役库 190 个历史码里挑入 147）；另 `qc_codes_retired.tsv` 记 11 个被新码取代（`superseded_by`）与 16 个一次性历史码（`status=retired`，样例保留）。未登记码只报数、不判级（翻 P1 前先把码补齐）；新增码先登记再写库（`db-adjudication.md` §1.3）。 |
 | D95 | dict 覆盖契约 | P1（默认 report-only，`--strict` 转 P1） | 物理列（除 `meta` / `dict`）须在 `{RAW}\Family\dict.db` 有行；`dtype` 与存储域不矛盾；scope 解析顺序见 `db-build-contract.md` 契 3。 |
 | D96 | 计数守恒 | P1（默认 report-only，`--strict` 转 P1） | `Σ clin.merged_n = Σ src.rows`（`src.status='active'`）。 |
 | D97 | 列格式纯度 | 尚未机器化 / report-only | 按域判混合；禁 `typeof` 四类占比（曾误报 32 列）。基线：真混合 0 列。 |
@@ -102,14 +102,4 @@ generated: false
 - **`D76`–`D86` 未入表**：`D76`–`D79`（模块派生句 / 旧库迁移句）、`D80`（PHI 拼接串）、`D81`、`D82`（`dict.source` 债）已在 `gates.py` 实现并出报告，本表只记到这里；新码从 `D87` 起编，**不回填** `D76`–`D86` 行，免得文档与脚本各写一套口径。
 - **判级**：P0 阻断（退出码 1），P1 应修，P2 提示；同一问题按最高级只报一次。
 
-**建库工程约束**（每条都对应一次实测事故，改门禁或写 build 时逐条对照）：
-
-1. **改判据必须自带正反 fixture**：改动门禁判据时同批提两张最小库（该报的、不该报的），否则「改完变绿」分不清是修对了还是判据失效。
-2. **门禁只读、先写完库再算 sha**：`mode=ro` 打开，跑完不得写任何东西；`meta` / `sha256` 在最后一次写库之后计算，且连跑两遍结果不变（幂等）。
-3. **计数一律 SQL 现算**：`meta` 与 `ref_project` 的人数/行数不得用「总数 − 已知数」构造（`7,656 − 210` 这类减法在两个库上各错 5 与 1）。
-4. **清值 / 删行先 dry-run**：先把将被改动的行导出 csv 再执行；判据按该 `kind` 的合法形态写，禁「长度 < 4 当垃圾」这种复用 PHI 阈值的规则（曾删掉 8 家 357 条合法短号）。
-5. **`src_row` 只在同一 `src_id` 内唯一**：`UPDATE … WHERE src_row = ?` 会跨表命中，必须带 `src_id`。
-6. **DDL 逐字读时只剥行首注释符**：含 `**` 的散文行曾被整行吃掉，导致 `ref_project` 少一列而门禁全绿。
-7. **`entity` / `feature` 一维一字段**：不许把两个维度拼进一个字符串（`<样本>|<靶标>`）；拼接后的同名重复会被主键 `INSERT OR REPLACE` 静默吃掉（实测 16,586 格塌成 5,436 格）。
-8. **不是身份键的正确落点是「换一张表」**：从 `id_number` 撤下的号码进 `clin` 的 `*_seq_no` / `label_id` 等 `role='aux'` 列并留痕，**不删**——删把已知变未知，而库最贵的是还能查回去。
-
+- **建库工程约束**（改门禁或写 build 时逐条对照）→ `db-adjudication.md`。

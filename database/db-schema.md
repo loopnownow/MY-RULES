@@ -1,13 +1,13 @@
 ---
 name: db-schema
-description: L1 子页：家族库 / 子库表结构、id v2、clin v2、病理段、入表清洗、DICOM 映射（P2、P3）。
+description: L1 子页：家族库 / 子库表结构、id v2、clin v2、病理段、DICOM 映射（P2、P3）。
 up: My rule.md §5
 owns: [P2, P3]
 ---
 
 # 库表结构与 DICOM 映射
-- 管：项目业务表、`id` v2、`clin` v2、病理段、入表前清洗、DICOM 来源的 PHI 映射（§P2）、伪匿名标识（§P3）。
-- 不管：PII 总闸（→ `My rule.md` §P1）；D 码与门禁码表（→ `db-gates.md`）；家族桶与 `_PHI` 落点（→ `zone-database.md`）。
+- 管：项目业务表、`id` v2、`clin` v2、病理段、DICOM 来源的 PHI 映射（§P2）、伪匿名标识（§P3）。
+- 不管：PII 总闸（→ `My rule.md` §P1）；D 码与门禁码表（→ `db-gates.md`）；入表前清洗（→ `db-adjudication.md`）；家族桶与 `_PHI` 落点（→ `zone-database.md`）。
 
 ### 项目业务表（`clin` + `_modules_<mod>` + `qc`；不再按长/宽各一限表）
 
@@ -107,15 +107,7 @@ owns: [P2, P3]
 | `ihc_<marker>` | 0-3 或 `neg` / `pos` | ER / PR / P53 / Ki-67 / P16 / CK7 / Vimentin / MLH1 / MSH2 / MSH6 / PMS2 / PTEN；强度 0-3，百分比进 `ihc_<marker>_pct`，P53 野生 / 突变 / 缺失进 `ihc_p53_state` |
 | `ihc_panel_raw` | TEXT ≤300 | 原始半定量串（如 `CK7(+)/ER(90% 强)/PR(-)`），**只作溯源**；必须有对应 `ihc_*` 列，不得只有它不拆 |
 
-#### 入表前清洗（`id` 与 `clin` 同规）
-
-- **值先归位、再入库**：入表前逐列过「形态 → 枚举 / 数值 / 空」；形态不合法即 NULL + `qc(VALUE_DIRTY, P2)`，不许原样入库等下游猜。EC 实证脏值：`g分级` 混 `I` / `II` / `III` / `高` / `1` / `0`；`lvsi0` 有 `#VALUE!` 108 个与句子碎片；`诊刮` 有 `/`、`无`、`0` 与自由句。
-- **数值列不带单位**：单位进 `dict.unit`，不得写进列名或值；「值 + 单位」拼接串按 D92 报数。
-- **定性列不留自由文本**：值域须在 `dict.value_map` 有映射；映射不上的不许自造枚举，宁可 NULL 并记 `qc(VALUE_UNMAPPED)`。
-- **空值不挪位**：空就是 NULL，不写 `0` / `无` / `/` / `-`，不把 A 列缺失挪进 B 列（D90 从 `id` 扩到 `clin` 全表）。
-- **同义列先归一**：全库 103 个病理同义列（`figo_raw` / `figo_canon` / `figo_stage` / `FIGO stage`、`mi` / `nmi` / `smi` / `肌层1`、`p53` / `p53_status`、`ki67` / `Ki67` / `ki67_status` …）入表前映射到规范名；`*_raw` 只作溯源列，必须有 `*_canon` 配套。
-- **列名规范**：`^[a-z][a-z0-9_]{1,30}$`；禁中文列名、禁 `_数字` 后缀族（D48）、禁 SQL 保留字（D89）。
-- **`dict` 全覆盖**：每列入全局 `{RAW}\Family\dict.db`，缺行即 D88（与尚未机器化的 D95 同读全局表）。
+- **入表前清洗**（`id` 与 `clin` 同规）→ `db-adjudication.md`。
 
 #### 门禁
 

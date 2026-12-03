@@ -50,6 +50,8 @@ CONTENT = [
     "zone-del.md",
     "zone-database.md",
     "db-gates.md",
+    "db-adjudication.md",
+    "retired-paths.md",
     "zone-docs.md",
     "zone-projects.md",
 ]

@@ -1,0 +1,61 @@
+---
+name: db-adjudication
+description: L1 子页：入库判据（数据清洗裁定）、入表前清洗、建库工程约束——用户裁定与实测教训。
+up: My rule.md §5
+---
+
+# 入库判据与工程约束
+- 管：入库判据（数据清洗裁定）、入表前清洗口径、建库工程约束（改门禁 / 写 build 时逐条对照）。
+- 不管：建库契约与全局 `dict`（→ `db-build-contract.md`）；表结构与 `id` v2 / `clin` v2 / 病理段（→ `db-schema.md`）；D 码表（→ `db-gates.md`）；家族桶与台账（→ `zone-database.md`）。
+
+## 1 入库判据（数据清洗裁定）
+
+来源：对 27 个家族、68 个子库逐库复核，用户对 12 类「NEEDS-HUMAN」逐条裁定。同类情形照此办；新情形照「文献—证据—裁定」三段记录到本节。
+
+### 1.1 五条通则
+
+1. **统计结果不入库**：均值±SD、p 值、相关系数、样本量等「对一组病人的汇总」不是患者数据。整列是统计量 → 删列；列里混进统计量 → 该格置 `NULL` 并记 `qc(STAT_NULLED)`。
+2. **PHI 只进家族库**：姓名、院号、身份证、电话、地址出现在业务表即违规。脱敏后写 `id`（`name` / `phone` / `id_card` / `address` / `outpatient_no` …）与 `id_number`，业务列改名 `*_masked` 或整列移走；`person.subject_label` 一律是 uid，不得放姓名。记 `qc(PHI_RELOCATED)`，detail 只写条数，不写姓名。
+3. **同指标双列合并**：同一指标因来源不同拆成两列、且两列互不重叠（无一行同时有值）时，`coalesce` 合并成一列，旧名进 `dict.aliases`，另一列删除。记 `qc(COLS_MERGED)`。
+4. **混合语义列必拆**：一列同时装两种语义（`bmi` 装「身高/体重」、分期码列装整段病理报告）→ 拆到各自语义列，原列删除。真数值进数值列（如 `bmi_value`），长文本进 `*_text`。记 `qc(COLS_SPLIT)` / `qc(CELL_MOVED)`。
+5. **改名不改值**：列名与内容不符（`site` 装皮损描述、`hist_text` 装「4天」）→ 按内容改名，原名进 `aliases`，单位写 `dict.unit`；值只做类型与编码归一，不改语义。记 `qc(COLS_RENAMED)`。
+
+### 1.2 六条具体处理
+
+6. **元组/列表串（错误透视残留）**：取首个非空值——年龄取数字、日期取最早、诊断取最长；列类型改对（`age` → REAL、`first_visit_date` → date、`diagnosis_text` → text）。记 `qc(TUPLE_PARSED)`。
+7. **编码混编归一**：`1/male` → `M`、`0/female` → `F`、`0` → `WBC` 这类按论文口径或值分布归一，映射写 `dict.enum_values` 并记 `qc(ENUM_MAPPED)`。分不清的留 `unknown`，不猜。
+8. **字面 `0` 不擅自置空**：可能是真实取值（如「0 期」）时保留，记 `qc` 待作者确认；只有明确是 Excel 错误值（`#N/A`、`#VALUE!`）才置 `NULL`。
+9. **结局两列错位**：列名与内容互换（`survival_months` 装死亡说明、`died` 装日期）→ 改名 `death_note_text` / `died_date`，并按「手术日（缺则入院日）→ 死亡日」重算 `survival_months`（月精度日期按当月 15 日）。记 `qc(DATE_SEMANTICS)`、`qc(SURVIVAL_RECOMPUTED)`。
+10. **重复读片/重复测量保留**：两位阅片者的独立读数（`*_read_first` / `*_read_second`）是真实测量，不合并；`role='aux'`，`description` 写明是第几位阅片者。
+11. **全空源列**：登记 `dict` 即可，不删不加；若确认无意义（`mriid`/`ctnum` 全空）可删并记 `qc(COLS_DROPPED)`。
+
+### 1.3 每改一库的收尾顺序（硬）
+
+`改数据/dict` → 新 `qc.code` 先登记进 `{code_root}\tools\db-library\db5t\qc_codes.tsv`（D94 认词表） → `PRAGMA wal_checkpoint(TRUNCATE)` → `fix_sha.py <FAM>` → `gates.py <FAM>` 归零 → `preview.py --gates` 重生成叶内预览。缺一步就会出现「sha 旧值」或「门禁读旧 WAL」的假阳性。
+
+### 1.4 作者侧事项（不自行决定）
+
+标签方向与稿件相反（SCHTUM 309/347）、相邻复制行（UGIB 54 对）、同一概念两列键（AKSK 两列病理号）、字面 `0` 的真实含义（LUNG_his stage2）——这四类记 `qc` 并在交付时列成「回告作者」清单，不改数据。
+
+## 2 入表前清洗（`id` 与 `clin` 同规）
+
+- **值先归位、再入库**：入表前逐列过「形态 → 枚举 / 数值 / 空」；形态不合法即 NULL + `qc(VALUE_DIRTY, P2)`，不许原样入库等下游猜。EC 实证脏值：`g分级` 混 `I` / `II` / `III` / `高` / `1` / `0`；`lvsi0` 有 `#VALUE!` 108 个与句子碎片；`诊刮` 有 `/`、`无`、`0` 与自由句。
+- **数值列不带单位**：单位进 `dict.unit`，不得写进列名或值；「值 + 单位」拼接串按 D92 报数。
+- **定性列不留自由文本**：值域须在 `dict.value_map` 有映射；映射不上的不许自造枚举，宁可 NULL 并记 `qc(VALUE_UNMAPPED)`。
+- **空值不挪位**：空就是 NULL，不写 `0` / `无` / `/` / `-`，不把 A 列缺失挪进 B 列（D90 从 `id` 扩到 `clin` 全表）。
+- **同义列先归一**：全库 103 个病理同义列（`figo_raw` / `figo_canon` / `figo_stage` / `FIGO stage`、`mi` / `nmi` / `smi` / `肌层1`、`p53` / `p53_status`、`ki67` / `Ki67` / `ki67_status` …）入表前映射到规范名；`*_raw` 只作溯源列，必须有 `*_canon` 配套。
+- **列名规范**：`^[a-z][a-z0-9_]{1,30}$`；禁中文列名、禁 `_数字` 后缀族（D48）、禁 SQL 保留字（D89）。
+- **`dict` 全覆盖**：每列入全局 `{RAW}\Family\dict.db`，缺行即 D88（与尚未机器化的 D95 同读全局表）。
+
+## 3 建库工程约束
+
+每条都对应一次实测事故，改门禁或写 build 时逐条对照：
+
+1. **改判据必须自带正反 fixture**：改动门禁判据时同批提两张最小库（该报的、不该报的），否则「改完变绿」分不清是修对了还是判据失效。
+2. **门禁只读、先写完库再算 sha**：`mode=ro` 打开，跑完不得写任何东西；`meta` / `sha256` 在最后一次写库之后计算，且连跑两遍结果不变（幂等）。
+3. **计数一律 SQL 现算**：`meta` 与 `ref_project` 的人数/行数不得用「总数 − 已知数」构造（`7,656 − 210` 这类减法在两个库上各错 5 与 1）。
+4. **清值 / 删行先 dry-run**：先把将被改动的行导出 csv 再执行；判据按该 `kind` 的合法形态写，禁「长度 < 4 当垃圾」这种复用 PHI 阈值的规则（曾删掉 8 家 357 条合法短号）。
+5. **`src_row` 只在同一 `src_id` 内唯一**：`UPDATE … WHERE src_row = ?` 会跨表命中，必须带 `src_id`。
+6. **DDL 逐字读时只剥行首注释符**：含 `**` 的散文行曾被整行吃掉，导致 `ref_project` 少一列而门禁全绿。
+7. **`entity` / `feature` 一维一字段**：不许把两个维度拼进一个字符串（`<样本>|<靶标>`）；拼接后的同名重复会被主键 `INSERT OR REPLACE` 静默吃掉（实测 16,586 格塌成 5,436 格）。
+8. **不是身份键的正确落点是「换一张表」**：从 `id_number` 撤下的号码进 `clin` 的 `*_seq_no` / `label_id` 等 `role='aux'` 列并留痕，**不删**——删把已知变未知，而库最贵的是还能查回去。
