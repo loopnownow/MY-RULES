@@ -55,7 +55,7 @@ owns: [Z3, N2]
 活去向夹（harvest 去向类，不新造 fine id；写入仍须「进库」/「放 _Library」或「进skills」）：
 - `ethics\`：伦理耐久条目（`ethics\approvals\`：已批批件 PDF+索引）
 - `glossary\`：写作语料 / 词表条目（无 `vocab` 细 ID 时以此为去向，不自造细 ID）
-- `graduate\`：研究生培养相关耐久条目
+- `authors\`：作者名册（文稿首页信息；含原研究生培养名册）
 - `journals\`：期刊池、投稿 prior
 - `lab-ref-ranges\`：实验室参考范围
 - `lit-bank\`：书目
