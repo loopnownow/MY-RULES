@@ -43,7 +43,7 @@ description: 库分类 L1/L2、文献三库与其它根席分工、批件与期�
 | `{lib_root}\glossary\` | **自有写作语料 + 四层**（与 glossary README 同口径）：`words\` / `sentences\` / `paragraphs\` + `sections\*.md` **指针页**（无正文）+ `index.csv`（**13 列**，含 `sections` 列，**由 md 生成**）；证据层 `banks\`（jsonl + `glossary.db`，gitignore；`GATES.md` 已清）。环境变量 **`GLOSSARY_ROOT`**。判据 SSOT 在 `{SKILLS}\05_manuscript\base\vocab\`（+ 具名 advanced）；此处只放实例 + `rule_ptr` | **他人文献**（不进 `references`/`lit-bank`）、L1/L2 归类、规则/词表本体 |
 | `{lib_root}\lab-ref-ranges\` | 写稿/审稿数值可压性工作簿（`lab-reference-ranges.xlsx` + `schema.yaml`）。不是临床决策支持，不能替代机构 LIS | 含 PHI 的 LIS 导出；实验室区间不要写入 `scanner-registry` |
 | `{lib_root}\scanner-registry\` | 扫描参数：稿件摘录工作簿 `scanner-parameter-registry.xlsx` 与 DICOM 头汇总 `protocol-registry.csv`。二者互补，csv 不是唯一 SSOT | 实验室参考区间；不要把机读行（机构/站点字段）写入技能正文 |
-| `{lib_root}\authors\` | 作者名册（t2724u 由 `graduate\` 改名）：`authors.xlsx` 工作单 `authors` 收文稿首页英文名/单位/地址（省市国家邮编）及邮箱/ORCID；`研究生` 工作单仍为培养名册。gitignore，不进 Harvest watch，不可外发 | 账号、密码、证件号；不要把名册行写入技能或规则 |
+| `{lib_root}\authors\` | 作者名册（由 `graduate\` 改名）：`authors.xlsx` 工作单 `authors` 收文稿首页英文名/单位/地址（省市国家邮编）及邮箱/ORCID；`研究生` 工作单仍为培养名册。gitignore，不进 Harvest watch，不可外发 | 账号、密码、证件号；不要把名册行写入技能或规则 |
 
 子工程侧：`ref\refer\` 只放**文献指针**（`DOI_*.md`，`fulltext:` 指向 `{lib_root}\references`）+ NLM 引用与摘要列表 + 写作参考；
 `ref\citation\` 放**审计台账 + 期刊/候选刊**（见 `project-ref-layout.md`）。
