@@ -116,7 +116,7 @@ owns: [Z1, Z2]
 | 共享统计库 | `{code_modules}`。入口：`PYTHONPATH={code_stats}` 后 `python -m modules.pipeline`。课题只指向该树，不在课题内再放 `modules\`。未获城城本人批准则不改该库；批准前须先列出详细条目。技能正文在 `{SKILLS}\02_data-processing\`；本仓只管代码。 |
 | 02 运维（整理 / 清洗 / 同步） | `{code_root}\tools\`（`{code_root}` + `tools/<group>/`；席位夹名不镜像 `02-…`/`03-…`；例：`tools\db-library\lab-align\`）。统计引擎与建模 CLI 在 `{code_root}`。 |
 | 参考包 / 锁定笔记 | 课题 `ref\`。运行键只在 `ref\settings.ini`。可选 `ref\project-state.yaml` 只记设计与稿件进度。 |
-| 现行分析数字 | `<project>/<endpoint>/`；成对比较再套 `<positive_display>_vs_<negative_display>/`。稿件活数字只来自该处 `Results*.html`（新写 `Results{subproject}.html`）。旧 `{endpoint}-results.html`、`results.html` 仍可读取。与 `.xlsx` 冲突以 HTML 为准（`My rule.md` §3）。**结果 HTML 不提升到子工程根**。子工程正式统计只认该题 `ref/settings.ini`、工程根目录数据，以及 `{code_modules}`（MY-CODES）跑出的结果（该夹 `Results*.html` 及该次表图）。不得以 LLM / agents 手算、手拼，或课题内临时脚本的数字替代正式落盘。核对已落盘结果、审稿（06）或审稿回复（07）时，可按 `{SKILLS}` 对应 base 做 LLM / agents 手算，仅用于核对与评阅；须对照正式 HTML，不得改正式数字，也不得作为新结果写入稿面。`{code_modules}` 增改移须城城本人批准，并先列出详细条目。 |
+| 现行分析数字 | `<project>/<endpoint>/`；成对比较再套 `<positive_display>_vs_<negative_display>/`。稿件活数字只来自该处 `Results*.html`（新写 `Results{subproject}.html`）。旧 `{endpoint}-results.html`、`results.html` 仍可读取。与 `.xlsx` 冲突以 HTML 为准（`My rule.md` §3）。**结果 HTML 不提升到子工程根**。子工程正式统计只认该题 `ref\settings.ini`、工程根目录数据，以及 `{code_modules}`（MY-CODES）跑出的结果（该夹 `Results*.html` 及该次表图）。不得以 LLM / agents 手算、手拼，或课题内临时脚本的数字替代正式落盘。核对已落盘结果、审稿（06）或审稿回复（07）时，可按 `{SKILLS}` 对应 base 做 LLM / agents 手算，仅用于核对与评阅；须对照正式 HTML，不得改正式数字，也不得作为新结果写入稿面。该库增改移见 `My rule.md` 授权表。 |
 | 课题 QC | 主 QC：`<project>/ref\qc.html`。外部 QC：`<project>/ref\qc-ext-*.html`（文件名不用 `qc.html`）。 |
 
 同夹多份稿件：留与当前 HTML 相符的最新一份；其余仅当用户要求才移入 `{DEL}`。
@@ -135,7 +135,7 @@ owns: [Z1, Z2]
 - 写入 `{doc_root}\` 须用户点名「进库」或「放 _Library」。
 - 最终 / 中间 / 临时落点与备忘录查阅入口 → `My rule.md` §3；旧版稿与中间件 → §X2。
 - 可复用脚本 → 统计引擎与建模 CLI 在 `{code_root}`（`modules/` + `model-validation/`），运维/加工脚本在 `{code_root}\tools\<group>\`（壳与索引在 `{DEL}`；例：`tools\db-library\lab-align\`）。长期规则/语料 → `{doc_root}` 相应层。
-- 根不留临时/草稿/一次性中间件（例外：现行在改稿 / 现行 `Vn`）。旧版稿与中间件落点 → §X2。`_GitHub\MY-CODES\modules\`增改移须城城本人批准，并先列出详细条目。
+- 根不留临时/草稿/一次性中间件（例外：现行在改稿 / 现行 `Vn`）。旧版稿与中间件落点 → §X2。`{code_modules}` 增改移见 `My rule.md` 授权表。
 - 数据课题根可留：`rawdata`、`derivatives`、`atlases`、索引/manifest、`ref`。`{doc_root}` 仅当点名「放 _Library」。默认从 `derivatives` 拷出要用的结果，原件留在原处。最终交付与不建 `0result\` → `My rule.md` §3。禁止再建 `0script\`（→ 总图退役禁建表）。
 - 同键终表合并为一张（一段说明，值列加前缀）。把原件移出子工程根须先同意。
 - 移脚本或文档前先搜 `import` / `addpath` / `settings.ini` / README。仍有未改引用则不移。移完后改路径与 `{doc_root}` 示例再测。
