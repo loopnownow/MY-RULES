@@ -52,7 +52,7 @@ owns: [W1, W2, W3, W4, W5, X1, P1, S1, S2]
 | `.docx` / `.pdf` 稿件 | 无稿不造空件（§M4） | 须当轮点名；只许 Track Changes 增量（§M1） | 覆盖禁止；回滚须当轮点名（§M3） | 禁止 |
 | `{RAW}` | 默认只读，`_index.csv` / `_index-nonpaper.csv` 与 `_diseases.csv` 除外；其余须当轮点名 | 须当轮点名 | 须当轮点名 | 禁止 |
 | `{RULES}`、`{SKILLS}` | 只读 | 只读 | 只读 | 只读；变更走 PR（§S1、§S2） |
-| `{code_root}` | 允许写代码；`{code_modules}` 增改移须先同意 | 同左 | 同左 | 禁止 |
+| `{code_root}` | 允许写代码；`{code_modules}` 增改移须城城本人批准，并先列出详细条目 | 同左 | 同左 | 禁止 |
 
 # 3 交付落点
 子工程**没有** `0result\`：最终交付 → 子工程根；中间 → `ref\` 地图（`project-ref-layout.md`）；子工程内临时 / 中间 / 旧版稿，以及无子工程的一次性件，落点 → §X2；把原件放入 Downloads 仍须当轮点名。
