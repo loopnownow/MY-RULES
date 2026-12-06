@@ -34,7 +34,7 @@ description: 项目 ref\ 地图、稿名与文件命名、幂等；落点总则�
 
 | 子文件夹 | 放这里 | 不放这里 |
 |---|---|---|
-| `ref\review/` | 每轮 `changelog.md` / `CHANGELOG_*.md`；审稿交接 YAML；Lee 轮次笔记 | 主 Word 变更 ledger（仍用 `manuscript-revision.md`） |
+| `ref\review/` | 每轮 `changelog.md` / `CHANGELOG_*.md`；**按条审稿意见台账** `comment-ledger.xlsx`（SSOT，见下节）；审稿交接 YAML；Lee 轮次笔记 | 主 Word 变更 ledger（仍用 `manuscript-revision.md`） |
 | `ref\citation/` | **审计台账 + 期刊/候选刊**：`CITATION_AUDIT.json`（或 `.jsonl`）；引用 README / 跳过说明；**期刊/候选刊只用 `journals.csv`（或 `.xlsx`）** + 合并笔记 `_notes.md`；期刊/引用日志（`ref_journal_log.txt`、`CITATION*`） | NLM+摘要列表与文献正文（见 `refer/`）；写作参考草稿；**期刊信息的散装 md/json/html**（合并进 `_notes.md`，被替代原稿进 `ref\tmp/`） |
 | `ref\refer/` | **文献指针 + NLM 引用与摘要列表**：每篇一个 `DOI_*.md`（`fulltext:` 指向 `{lib_root}\references`）；文献清单（原「参考文献」/ `materials/citation` / `materials/refer`）；**亦可**放写作参考 pptx/doc/docx（课题申请书/汇报幻灯/三线表等） | 文献全文实体；审计台账（`CITATION_AUDIT` 等仍在 `citation/`）；**期刊/候选刊**；勿把 locks（hashes/MANIFEST/log）放这里 |
 | `ref\code-gates/` | 脚本/路径说明、补丁指针（无密钥）；`GATE*_report.md`、数字锁定、输入/输出哈希报告 | 现役 `settings.ini`；原始凭据。**`code/` 与 `gates/` 禁止分夹**，统一用本夹 |
@@ -119,6 +119,36 @@ Stem、V/R/P 版本规则、根上两份现行稿与旧版进 `ref\tmp/` → `ma
 - 并注明：「分析错分/临时表 `false_classification*` 与结果 HTML（`Results*.html`）落当次结果夹 `<project>/<endpoint>/`（或 OUT_DIR / `SUBPROJECT_BY_OUTCOME`），不在子工程根，也不在 ref」
 - 课题事实指针：伦理批件行、扫描参数登记表行、涉及的实验室检验项（查找与禁补编 → `project-fact-lookup.md`）；通讯作者邮箱不写进 README。亦可追加到 `manuscript-revision.md`。
 
+## 审稿意见台账（comment-ledger）
+
+按条跟踪审稿/质控意见的 **SSOT** 是各子工程 `{project}\ref\review\comment-ledger.xlsx`（按需创建，不预建空夹）。与根上只追加的 `ref\manuscript-revision.md`（主变更大事记）及 `ref\review\` 轮次 `changelog` **并存，不互相替代**：大事记记版本与交付事实，轮次 changelog 记当轮 Implemented / Not implemented，**按条意见状态以本台账为准**。跨阶段问题台账 `issue-ledger.yaml`（见技能侧 `00_orchestrator/references/issue-ledger.md`）管门控/缺陷跨座，**不是**本文件的审稿意见台账。
+
+### 记账时点与幂等
+
+- **记账时点：** 稿件入库，以及库中改稿。再跑或再质控前必须先读已有台账。
+- **幂等：** 不得覆盖已有裁决，不得另开重复行。同一语义意见只追加「再见轮次」，不新开行。
+- **稳定编号：** 行 ID（如 `DF-C001`）跨轮次稳定，**不跟**会重排的 Word comment id；`paraId` / 摘录可作辅证，不作主键。
+
+### Word 批注与台账状态
+
+- Word 批注只是**工作副本**。稿面批注被清除或打「解决」**不等于**台账关闭。
+- **状态枚举：** `待裁` / `已改` / `不改` / `部分改`。
+- **矛盾：** 只登记为待城城人工核对（台账可标「是否矛盾=是」）。代理**不得**把一边写入正文、把另一边当已关闭，也**不得**擅自裁断。
+
+### 用法（QC / 改稿 / 回复信）
+
+QC、改稿、写回复信前先查本台账：
+
+- 同一条意见不再打第二条同义批注。
+- `待裁` 项不在每次交付反复提出，除非状态有变。
+- 已裁 `不改` 的：未再点名或数据未变，不得再改、不得再提。
+- 已改的：只核有没有回退。
+
+### 禁写与入口
+
+- 伦理批件号、邮箱、证件、密钥**不得**写入台账。
+- 不新开 fine ID；执行仍走既有质控 / 改稿 / 回复入口。
+
 ## 跳过 / 幂等规则（再跑前先读 ledger）
 
 助手在**再次**跑同一门控或层之前，**必须**先读 `ref\manuscript-revision.md` 与引用 ledger。无 ledger 理由的静默跳过禁止（见保证六态：`NOT_APPLICABLE` ≠ 静默跳过）。
@@ -128,6 +158,7 @@ Stem、V/R/P 版本规则、根上两份现行稿与旧版进 `ref\tmp/` → `ma
 | 文献 / 引用 L4 | 同键（`DOI` **或** citekey）+ 同 **layer** + 同 **fine_id**（或技能 id）已在 `ref\citation/CITATION_AUDIT.json`（或 `.jsonl`）记为 PASS/KEEP，且输入哈希未变 | 重跑；追加/更新条目；给出六态 verdict |
 | Word / 抛光 | 段落或区间已在 `ref\manuscript-revision.md` 记为已改或仅审阅 | 追加新行；勿静默再抛光 |
 | 审稿轮次 | `ref\review/changelog.md` 已标完成（Implemented / Not implemented 已关） | 开新轮文件或追加；无主人要求勿改写已关闭轮次 |
+| 审稿意见台账 | `{project}\ref\review\comment-ledger.xlsx` 已有对应语义行 | 只追加「再见轮次」或更新状态；不得覆盖已有裁决、不得另开重复行；矛盾只登待城城核对 |
 | 门控 / 保证 | 同 gate id + 匹配的 `audited_input_hashes` 已在 `ref\code-gates/` 要求保证级别 PASS | 哈希过期或保证升级则重跑（`submission` / `conference-ready` 禁止静默跳过） |
 
 引用 ledger 键形（内部；非对外口号）：`DOI|citekey` + `layer` + `fine_id`。优先 JSON 数组或 `{"entries":[]}` 信封。
@@ -137,6 +168,7 @@ Stem、V/R/P 版本规则、根上两份现行稿与旧版进 `ref\tmp/` → `ma
 - 引用 L4 / 三轴 + 六态 → `{SKILLS}\05_manuscript\qc\citation-audit-gate.md`
 - 保证六态 → `{SKILLS}\06_review\qc\assurance-verdicts.md`
 - Word 追加规则 → `{SKILLS}\06_review\advanced\word-edit.md` + `{SKILLS}\05_manuscript\SKILL.md`
+- 审稿意见台账 → 本文件「审稿意见台账（comment-ledger）」；手续入口见 `{SKILLS}\00_orchestrator\workflows\qc-only.md` / `{SKILLS}\06_review\advanced\word-edit.md` / `{SKILLS}\07_response\advanced\response.md`
 - 子工程交付落点（备忘录查阅、终稿留根）权威页 → `{SKILLS}\00_orchestrator\references\standing-delivery.md`，细则不在本文件展开。
 
 ## 本契约**不做**的事
