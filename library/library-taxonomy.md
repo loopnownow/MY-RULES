@@ -36,7 +36,7 @@ description: 库分类 L1/L2、文献三库与其它根席分工、批件与期�
 
 | 库 | 放 | 不放 |
 |---|---|---|
-| `{lib_root}\references\<L1>\<L2>\` | 文献全文实体（PDF/HTML），一文一文件，文件名用 DOI（`/` -> `_`）；`index.csv` 记 `doi,pmid,l1,l2,rel_path,sha256,source_project,fetched_at,notes` | 书目卡片、批件、稿件、第二份副本 |
+| `{lib_root}\references\<L1>\<L2>\` | 文献全文实体（PDF/HTML），一文一文件；文件名见下「references 命名」；`index.csv` 记 `doi,pmid,l1,l2,rel_path,sha256,source_project,fetched_at,notes` | 书目卡片、批件、稿件、第二份副本 |
 | `{lib_root}\lit-bank\` | 书目 SSOT：`index.csv`（NLM 引用 + 结论 + 主题），**无 PDF** | 全文实体 |
 | `{lib_root}\journals\` | 期刊池 `index.csv`（单表；不再留 xlsx）/ `l1-l2-map.csv` / 选刊侧私有 `whitelist-submitted.csv` + `submission-prior.jsonl`（旧表按年重建时移 `{DEL}`，不留 `archive\`） | 全文、`submission-urls.csv`、名单本体 |
 | `{lib_root}\ethics\` | `approvals\<L1>\<L2>\` 批件 PDF + `approvals-index.xlsx` + `extract\`（briefs/phrases/doc-role/held-out 提取层） + **`sections\`** | 已填申请材料原件、第二份全文副本 |
@@ -44,6 +44,17 @@ description: 库分类 L1/L2、文献三库与其它根席分工、批件与期�
 | `{lib_root}\lab-ref-ranges\` | 写稿/审稿数值可压性工作簿（`lab-reference-ranges.xlsx` + `schema.yaml`）。不是临床决策支持，不能替代机构 LIS | 含 PHI 的 LIS 导出；实验室区间不要写入 `scanner-registry` |
 | `{lib_root}\scanner-registry\` | 扫描参数：稿件摘录工作簿 `scanner-parameter-registry.xlsx` 与 DICOM 头汇总 `protocol-registry.csv`。二者互补，csv 不是唯一 SSOT | 实验室参考区间；不要把机读行（机构/站点字段）写入技能正文 |
 | `{lib_root}\authors\` | 作者名册（由 `graduate\` 改名）：`authors.xlsx` 工作单 `authors` 收文稿首页英文名/单位/地址（省市国家邮编）及邮箱/ORCID；`研究生` 工作单仍为培养名册。gitignore，不进 Harvest watch，不可外发 | 账号、密码、证件号；不要把名册行写入技能或规则 |
+
+
+### references 命名
+
+适用范围：`{lib_root}\references\<L1>\<L2>\` 的文献全文实体（PDF 为主；同库 HTML 全文同一命名）。不是批件 PDF、不是 templates、不是子工程稿件。
+
+- 文件名：`YYYY_<doi-with-slash-as-underscore>.<ext>`，例：`2024_10.1007_s00330-020-06846-1.pdf`。DOI 中 `/` 仍改为 `_`；不要用 Windows 非法字符。
+- `YYYY` 为论文正式发表年（四位）；印出年与在线首发年冲突时，以能核到的正式发表年为准，**不得臆造**。无法确定发表年时用 `NOYEAR`（与本文件 ethics 缺年口径一致），并在 `index.csv` 的 `notes` 标明待补。
+- 无 DOI：仍用既有 `NOID_` 前缀；有年则年在前，如 `YYYY_NOID_...`。
+- 一文一文件；`index.csv` 列保持现有（`doi,pmid,l1,l2,rel_path,sha256,source_project,fetched_at,notes`），`rel_path` 随文件名。
+- **自本条生效起新入库按此命名**。库中已按旧规则（仅 DOI、无年份前缀）保存的文件**不自动改名**；批量重命名并更新 `index.csv` 的 `rel_path` 须当轮点名。
 
 子工程侧：`ref\refer\` 只放**文献指针**（`DOI_*.md`，`fulltext:` 指向 `{lib_root}\references`）+ NLM 引用与摘要列表 + 写作参考；
 `ref\citation\` 放**审计台账 + 期刊/候选刊**（见 `project-ref-layout.md`）。
