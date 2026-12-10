@@ -5,7 +5,7 @@ up: My rule.md §6
 ---
 # 0 定位与边界
 - 管：规则仓与 `{doc_root}` 盘面的判据、频率、失败处置、豁免。
-- 不管：技能树 QC（→ `skills.md` §6）、harvest 纳入门禁（→ `{SKILLS}\00_orchestrator\harvest\`）、库结构门（→ `{doc_root}\test\structure_check.py`）、归并（→ `db-library`）。`{DEL}` 落点、离场条件与新建禁区 → `zone-del.md`；harvest 对象与布局 → `zone-docs.md`。何时清与扫描实现见 §5；永不自动清名单 → `zone-del.md` §6。
+- 不管：技能树 QC（→ `skills.md` §6）、harvest 纳入门禁（→ 席位 `00_orchestrator` 的 harvest）、库结构门（→ `{doc_root}\test\structure_check.py`）、归并（→ `db-library`）。`{DEL}` 落点、离场条件与新建禁区 → `zone-del.md`；harvest 对象与布局 → `zone-docs.md`。何时清与扫描实现见 §5；永不自动清名单 → `zone-del.md` §6。
 - 原则：**fail-loud**；能机器判的不靠人记；不得 ignore / skip / 假绿。
 
 # 1 频率
@@ -46,7 +46,7 @@ up: My rule.md §6
 # 4 豁免
 - `aliases.yaml`（旧名）与 `rules-qc`（本文件）不受 R2 / R3 约束。
 - 「勿再新建」行、已退役夹禁止清单保留原名，不算 R3 的旧名。
-- 技能正文里的英文镜像（如 `{SKILLS}\00_orchestrator\references\project-ref-layout.md`）不参与 R5 副本判定，冲突以 `{RULES}` 为准。
+- 技能正文里的英文镜像页不参与 R5 副本判定，冲突以 `{RULES}` 为准。
 
 # 5 `{doc_root}` 清理（按需）
 - **触发**：用户点名，或季度巡检时一并跑；不再每轮收工自动跑。

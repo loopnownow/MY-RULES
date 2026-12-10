@@ -5,9 +5,10 @@ Usage:
   python -B check_paths.py --check --allow-missing-skills   # portable skip only
 
 When MY-SKILLS is present (sibling clone, or SKILLS_ROOT / MY_SKILLS env), verify
-that seat folders and concrete file cites in skills.md / My rule.md / README.md
-exist, and scan Rules MD for stale path claims that conflict with project-ref /
-DEL SSOT. The scan also covers retired absolute roots (D:\\0Grok, D:\\0del,
+that Rules cites only fine ids / seats (never a concrete Skills file), that every
+seat / route target resolves in the Skills registry, and scan Rules MD for stale
+path claims that conflict with project-ref / DEL SSOT. The scan also covers
+retired absolute roots (D:\\0Grok, D:\\0del,
 D:\\MyProjects\\0doc, ...\\00db, ...\\00ds); lines that mark the old name as
 HISTORIC / renamed (旧名, 旧字面, 已退役, renamed, former) are exempt.
 Exits 0 on success, 1 on missing paths or stale claims.
@@ -131,11 +132,20 @@ SCAN_MD = REQUIRED_RULES_MD + (
 )
 
 RULES_SKILL_PATH_RE = re.compile(
-    r"(?:\{SKILLS\}|\{skills_git\}|\{skills_runtime\}|MY-SKILLS)"
+    r"(?:\{SKILLS\}|MY-SKILLS)"
     r"[\\/]+"
     r"([A-Za-z0-9_.\\/-]+\.(?:md|yaml|yml|txt|mmd))",
 )
 SEAT_RE = re.compile(r"`((?:00|02|03|05|06|07)_[a-z0-9-]+)`")
+ROUTE_ROW_SEAT_RE = re.compile(r"`((?:00|02|03|05|06|07)_[a-z0-9-]+)`")
+ROUTE_TABLE_SECTION_RE = re.compile(r"^# 5 .+$", re.M)
+ROUTE_TABLE_END_RE = re.compile(r"^# 6 .+$", re.M)
+
+# R4 is deliberately downgraded: Rules may cite a fine id / seat, never a
+# concrete Skills file path. The registry is parsed without a YAML dependency.
+FINE_IDS_BLOCK_RE = re.compile(r"^fine_ids:\s*\n(.*?)(?:^local_packs:|\Z)", re.M | re.S)
+TOP_ID_RE = re.compile(r"^-\s+id:\s*([A-Za-z0-9_-]+)\s*$", re.M)
+LOCAL_PACK_IDS_RE = re.compile(r"^-\s+id:\s*([A-Za-z0-9_-]+)\s*$", re.M)
 
 # Live claims that conflict with check_paths / project-ref-layout / My rule SSOT.
 # Lines matching stale_line_allowed are historical / negation and are ignored.
@@ -181,7 +191,7 @@ STALE_RULES = (
             r"_code\\04-analysis\\stats-analysis|_code/04-analysis/stats-analysis",
             re.I,
         ),
-        r"_code\04-analysis\stats-analysis (retired; use {code_stats})",
+        r"_code\04-analysis\stats-analysis (retired; use {CODES})",
         "retired_stats",
     ),
     (
@@ -275,23 +285,66 @@ def resolve_skills() -> Path | None:
     return None
 
 
+def registry_ids(skills: Path) -> tuple[set[str], set[str], set[str]]:
+    """Return (fine ids, coarse/seat ids, local pack ids) from the Skills registry."""
+    registry = skills / "00_orchestrator" / "registry.yaml"
+    if not registry.is_file():
+        return set(), set(), set()
+    text = registry.read_text(encoding="utf-8")
+    block = FINE_IDS_BLOCK_RE.search(text)
+    fine = set(TOP_ID_RE.findall(block.group(1))) if block else set()
+    coarse = set(TOP_ID_RE.findall(text[: block.start()] if block else text))
+    local = set(LOCAL_PACK_IDS_RE.findall(text.split("\nlocal_packs:", 1)[-1]))
+    return fine, coarse, local
+
+
 def check_skill_cites(skills: Path) -> list[str]:
+    """R4 (downgraded): cite a fine id or seat, never a concrete Skills file.
+
+    No Rules markdown may hard-code `{SKILLS}\\...\\file`; a seat directory must
+    exist; every seat / fine id named in the L0 route table must resolve against
+    the Skills registry. Existence of individual Skills files is no longer a
+    Rules gate.
+    """
     missing: list[str] = []
-    for name in REQUIRED_RULES_MD:
-        path = resolve_rule(name, ROOT)
-        if path is None:
-            missing.append(f"required Rules file missing: {name}")
-            continue
+    fine, coarse, local = registry_ids(skills)
+    seat_ids = coarse | {
+        f"00_orchestrator",
+    }
+    for path in iter_live_rule_md(ROOT):
+        name = path.relative_to(ROOT).as_posix()
         text = path.read_text(encoding="utf-8")
         for m in RULES_SKILL_PATH_RE.finditer(text):
             rel = m.group(1).replace("\\", "/")
-            if not (skills / rel).exists():
-                missing.append(f"{name}: {rel}")
-        if name in ("skills.md", "My rule.md"):
-            for m in SEAT_RE.finditer(text):
-                seat = m.group(1)
-                if not (skills / seat).is_dir():
-                    missing.append(f"{name}: seat {seat}")
+            missing.append(
+                f"{name}: concrete Skills file cite {m.group(0)!r} "
+                f"(use a fine id or seat; {rel})"
+            )
+        for m in SEAT_RE.finditer(text):
+            seat = m.group(1)
+            if not (skills / seat).is_dir():
+                missing.append(f"{name}: seat {seat}")
+    router = resolve_rule("My rule.md", ROOT)
+    if router is None:
+        missing.append("required Rules file missing: My rule.md")
+        return missing
+    text = router.read_text(encoding="utf-8")
+    m5 = ROUTE_TABLE_SECTION_RE.search(text)
+    m6 = ROUTE_TABLE_END_RE.search(text)
+    if m5 is None:
+        missing.append("My rule.md: missing # 5 routing table")
+        return missing
+    section = text[m5.start(): m6.start() if m6 else len(text)]
+    for line in section.splitlines():
+        if not line.startswith("|") or re.match(r"^\|\s*-+", line):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) < 3:
+            continue
+        for token in re.findall(r"`([^`]+)`", cells[2]):
+            if token in seat_ids or token in fine or token in local:
+                continue
+            missing.append(f"My rule.md §5: unknown route target {token!r}")
     return missing
 
 
@@ -318,7 +371,8 @@ def check_stale_md_paths() -> list[str]:
 
 
 MIRROR_HEADER_RE = re.compile(
-    r"<!--\s*rules-mirror-of:\s*([A-Za-z0-9_.-]+)\s+src-sha256-8:\s*([0-9a-fA-F]{8})\s*-->"
+    r"<!--\s*rules-mirror-of:\s*([A-Za-z0-9_.-]+)\s+"
+    r"(?:src-sha256-8:\s*([0-9a-fA-F]{8})|pointer)\s*-->"
 )
 REQUIRED_MIRRORS = (
     ("project-ref-layout.md", "00_orchestrator/references/project-ref-layout.md"),
@@ -339,7 +393,7 @@ def check_f15_mirrors(skills: Path, rules_root: Path | None = None) -> list[str]
             continue
         text = path.read_text(encoding="utf-8")
         for m in MIRROR_HEADER_RE.finditer(text):
-            src_name, claimed = m.group(1), m.group(2).lower()
+            src_name, claimed = m.group(1), (m.group(2) or "").lower()
             rel = path.relative_to(skills).as_posix()
             seen.add(rel)
             try:
@@ -349,6 +403,10 @@ def check_f15_mirrors(skills: Path, rules_root: Path | None = None) -> list[str]
                 continue
             if src is None:
                 bad.append(f"F15: {rel} mirrors missing source {src_name}")
+                continue
+            if not claimed:
+                if src_name not in MIRROR_HEADER_RE.sub("", text):
+                    bad.append(f"F15: {rel} pointer mirror does not name {src_name}")
                 continue
             actual = sha256_8(src)
             if actual != claimed:

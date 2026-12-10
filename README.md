@@ -1,22 +1,23 @@
 # MY-RULES
 
-运营规则 SSOT，两层结构：**L0 常驻**（`My rule.md`，每次开工必读）+ **L1 专题**（按需读取）。专业技能正文在 `{SKILLS}`（L2），可运行代码在 `{code_root}`。
+运营规则 SSOT，两层结构：**L0 常驻**（`My rule.md`，每次开工必读）+ **L1 专题**（按需读取）。专业技能正文在 `{SKILLS}`（L2），可运行代码在 `{CODES}`。
 
 入口永远是 `My rule.md` §5 / `routes:` 路由表：先认触发，再读专题。三仓互指只用别名，不复制正文。
 
-## 文件结构（22 个）
+## 文件结构（23 个）
 
-根目录只留 L0、`README.md`、`aliases.yaml` 和两道门脚本（`check_paths.py`、`qc_rules.py`）。L1 / 支撑正文按功能分五个夹；文件名不变，正文反引号引用与 `My rule.md` §5「读」列仍只用文件名。
+根目录只留 L0、`README.md`、`paths.yaml`（活路径别名 SSOT）、`aliases.yaml`（旧名档案）和两道门脚本（`check_paths.py`、`qc_rules.py`）。L1 / 支撑正文按功能分五个夹；文件名不变，正文反引号引用与 `My rule.md` §5「读」列仍只用文件名。
 
 | 夹 | 文件 | 层 | 做什么 | 边界 |
 |---|---|---|---|---|
 | （根） | `My rule.md` | L0 | 裁决顺序、硬闸、授权矩阵、交付落点、路由第一跳、QC | 不写领域细节 / 步骤 / 史 |
 | （根） | `README.md` | 支撑 | 本文件：仓地图与维护入口 | 不承载规则正文 |
+| （根） | `paths.yaml` | 索引 | 活路径别名唯一机器来源（含 `{RAW}` 只读例外） | 旧名映射 → `aliases.yaml` |
 | （根） | `aliases.yaml` | 档案 | 旧名 → 现行名（机器可读） | 不是规则 |
 | `core/` | `workspace-layout.md` | L1 总图 | 根到 zone 对照、`syn.bat`、数据流向 | 退役禁建表 → `retired-paths.md`；各区内部规则 → 各 zone 文件 |
 | `core/` | `retired-paths.md` | L1 | 退役禁建表：禁止再建的旧根 / 旧夹与去向（机器来源 `aliases.yaml`） | 根到 zone 对照 → `workspace-layout.md` |
 | `core/` | `execution.md` | L1 | 席位、执行准则、E1–E6、交接、汇报、备忘录、盘问 | 授权与落点 → `My rule.md`；做法 → `{SKILLS}` |
-| `core/` | `local-overlay.md` | L1 | 本机覆盖层只收紧、路径与授权分工、冲突先报再执行 | 别名表 → `My rule.md` §4 |
+| `core/` | `local-overlay.md` | L1 | 本机覆盖层只收紧、路径与授权分工、冲突先报再执行 | 别名表 → `paths.yaml` |
 | `core/` | `network-security.md` | L1 | 网段红线、敏感外发、代理、留痕 | 不写执行步骤 |
 | `core/` | `skills.md` | L1 | 技能仓读边界、按需加载、演进、MY-SKILLS PR | fine-id 路由在技能仓，不在此 |
 | `core/` | `QC.md` | 支撑 | 规则门 R1–R12、频率、失败处置、豁免 | 技能树 QC → `skills.md` §6 |
@@ -49,7 +50,7 @@
 - 改规则：三仓流程 → §S2（`My rule.md`）。
 - 提交前跑 `python -B check_paths.py --check`；规则门与频率见 `QC.md`。
 - `aliases.yaml` 是旧名唯一来源，正文不写旧名；变更理由写进 PR 正文，仓内不留史。
-- 技能侧英文镜像只作运行期读本，冲突以本仓中文版为准。镜像文件须带 `rules-mirror-of` 头，由 `check_paths.py` 的 F15 比对中文源 sha256 前 8 位。
+- 技能侧英文镜像只作运行期读本，冲突以本仓中文版为准。镜像文件须带 `rules-mirror-of` 头：全文镜像由 `check_paths.py` 的 F15 比对中文源 sha256 前 8 位；指针镜像标 `pointer` 并指向中文源。
 
 ## 开发辅助（`tools/`）
 
@@ -61,9 +62,10 @@
 ## Local check (E3)
 
 ```bash
-python -B check_paths.py --check   # R4：{SKILLS} 席位/文件存在 + 退役路径 live 引用
+python -B check_paths.py --check   # R4：RULES 不写 SKILLS 具体文件；席位 / 细 ID 存在 + 退役路径 live 引用
 python -B qc_rules.py              # R1–R3、R5–R7、R9、R10、R13–R17：路由闭合、正文无史、旧名唯一、无副本、头字段、行长、节号、指针壳、体量、锚点、术语表、路径写法、D 码表
 python -B -m pytest -q tests       # 门的负向用例（改规则时必跑）
+python -B tools/qc/run_three_repo_checks.py --mock-root   # 三仓合并检查（只读；CI 无实盘时用 mock root）
 ```
 
 R4 需要本机同时克隆兄弟仓 MY-SKILLS（默认与本仓同级，或设 `SKILLS_ROOT` / `MY_SKILLS`）。`check_paths.py` 缺技能根默认 fail loud（exit 1），除非 `--allow-missing-skills`；`qc_rules.py` 的判据与豁免见 [QC.md](<core/QC.md>)。GitHub Actions（`.github/workflows/ci.yml`）在每条 push / PR 上跑 `check_paths.py --check`、`qc_rules.py` 与 `tests/`。`qc_rules.py` 的判据与豁免见 [QC.md](<core/QC.md>)。R15 不禁「主人」、R13 对已超目标的文件只报告不失败，均异于计划原文（D-3 / D-8）。

@@ -31,7 +31,7 @@ up: My rule.md §5
 
 ### 1.3 每改一库的收尾顺序（硬）
 
-`改数据/dict` → 新 `qc.code` 先登记进 `{code_root}\tools\db-library\db5t\qc_codes.tsv`（D94 认词表） → `PRAGMA wal_checkpoint(TRUNCATE)` → `fix_sha.py <FAM>` → `gates.py <FAM>` 归零 → `preview.py --gates` 重生成叶内预览。缺一步就会出现「sha 旧值」或「门禁读旧 WAL」的假阳性。
+`改数据/dict` → 新 `qc.code` 先登记进 `{CODES}\tools\db-library\db5t\qc_codes.tsv`（D94 认词表） → `PRAGMA wal_checkpoint(TRUNCATE)` → `fix_sha.py <FAM>` → `gates.py <FAM>` 归零 → `preview.py --gates` 重生成叶内预览。缺一步就会出现「sha 旧值」或「门禁读旧 WAL」的假阳性。
 
 ### 1.4 作者侧事项（不自行决定）
 

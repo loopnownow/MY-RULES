@@ -7,11 +7,11 @@ owns: [M1, M2, M3, M4]
 
 # 稿件硬闸
 - 管：不改原稿版式、新写稿正文默认、Track Changes 增量、城城已改先问、禁止重新打修订标记、回滚授权、无稿不造空件（§M1–§M4）。
-- 不管：`-org` 落点（→ `project-ref-layout.md`「编辑前原件」）；版式细做法（→ `{SKILLS}\05_manuscript`）。写盘总闸仍见 `My rule.md` §2。
+- 不管：`-org` 落点（→ `project-ref-layout.md`「编辑前原件」）；版式细做法（→ 席位 `05_manuscript`）。写盘总闸仍见 `My rule.md` §2。
 
 # 1 版式与先问
 - **不改原稿版式：** 任何写作（含对现行稿的 Track Changes 增量）禁止更改原稿件版式。字体、字号、行距、段前/段后、段落样式、页边距、分栏、页眉页脚与节属性一律保持原样，只改文字。套刊或改版式须当轮点名，且按「目标刊格式版（母本不动，按刊另存）」另存，不得就地改母本。
-- **新写稿正文默认：** 新建通稿的正文使用 Word 正文样式（Normal），Times New Roman、12 号、1.5 倍行距、段前/段后 0；页面为 A4、四边 2.54 cm、两端对齐；不用 Heading 1/2/3。题名、节标题、图题表注的粗斜按既有 house 样式，不把整篇抹成无强调纯正文。细做法 → `{SKILLS}\05_manuscript\advanced\Aitor-format.md` 与 `{SKILLS}\05_manuscript\base\journal-format-compliance\references\house-style-defaults.md`。
+- **新写稿正文默认：** 新建通稿的正文使用 Word 正文样式（Normal）、Times New Roman、12 号、1.5 倍行距、段前/段后 0；页面为 A4、四边 2.54 cm、两端对齐；不用 Heading 1/2/3。题名、节标题、图题表注的粗斜按既有 house 样式，不把整篇抹成无强调纯正文。细做法 → 席位 `05_manuscript` 的 `Aitor-format` 与 `journal-format-compliance` 页。
 - **城城已改先问：** 城城已改的文字禁覆盖或改回；与城城已改文本不同，须先问再改。
 
 ### 城城手改识别

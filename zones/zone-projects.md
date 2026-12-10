@@ -59,7 +59,7 @@ owns: [Z1, Z2]
 
 ### **§Z2** harvest（抽取）≠ closeout（搬盘）
 
-- **harvest：** 抽「怎么做」→ `{DEL}\harvest-park` 草稿；吸收进 MY-SKILLS 须「进skills」，写入 `{doc_root}` 活夹须「进库」或「放 _Library」。`{doc_root}\harvest` 只留台账与标准，不当摘录投放点（extract ≠ promote；流程与纳入门禁见 `{SKILLS}\00_orchestrator\harvest\SKILL.md`，00 只调度/门禁/复核；指针见 `skills.md` §3）。先吸收再抽完即搬，见 `zone-docs.md` §1 / `zone-del.md` §1。
+- **harvest：** 抽「怎么做」→ `{DEL}\harvest-park` 草稿；吸收进 MY-SKILLS 须「进skills」，写入 `{doc_root}` 活夹须「进库」或「放 _Library」。`{doc_root}\harvest` 只留台账与标准，不当摘录投放点（extract ≠ promote；流程与纳入门禁由席位 `00_orchestrator` 的 harvest 技能承担，00 只调度/门禁/复核；指针见 `skills.md` §3）。先吸收再抽完即搬，见 `zone-docs.md` §1 / `zone-del.md` §1。
 - **closeout：** 物理落点与精简；**不是** harvest 的替代步骤。
 - **harvest 也不代替搬盘：** 抽完仍须按 closeout 把字节落到 `_DataBase` / `{doc_root}` / `.Del` / `archived`。
 - **harvest 剩余件 / 先判 H1–H4 / 轮次去留** → `zone-del.md` §1 / §2 与 `zone-docs.md` §1（本文件不复写判据）。
@@ -113,8 +113,8 @@ owns: [Z1, Z2]
 | 种类 | 落点 |
 |---|---|
 | 草稿 / 旧稿 / 一次性脚本 | → §X2。值得长期保留的不放 `{DEL}`。 |
-| 共享统计库 | `{code_modules}`。入口：`PYTHONPATH={code_stats}` 后 `python -m modules.pipeline`。课题只指向该树，不在课题内再放 `modules\`。未获城城本人批准则不改该库；批准前须先列出详细条目。技能正文在 `{SKILLS}\02_data-processing\`；本仓只管代码。 |
-| 02 运维（整理 / 清洗 / 同步） | `{code_root}\tools\`（`{code_root}` + `tools/<group>/`；席位夹名不镜像 `02-…`/`03-…`；例：`tools\db-library\lab-align\`）。统计引擎与建模 CLI 在 `{code_root}`。 |
+| 共享统计库 | `{code_modules}`。入口：`PYTHONPATH={CODES}` 后 `python -m modules.pipeline`。课题只指向该树，不在课题内再放 `modules\`。未获城城本人批准则不改该库；批准前须先列出详细条目。技能正文按细 ID 选型（席位 `02_data-processing`）；本仓只管代码。 |
+| 02 运维（整理 / 清洗 / 同步） | `{CODES}\tools\`（`{CODES}` + `tools/<group>/`；席位夹名不镜像 `02-…`/`03-…`；例：`tools\db-library\lab-align\`）。统计引擎与建模 CLI 在 `{CODES}`。 |
 | 参考包 / 锁定笔记 | 课题 `ref\`。运行键只在 `ref\settings.ini`。可选 `ref\project-state.yaml` 只记设计与稿件进度。 |
 | 现行分析数字 | `<project>/<endpoint>/`；成对比较再套 `<positive_display>_vs_<negative_display>/`。稿件活数字只来自该处 MY-CODES 当次落盘的结果件：agents / MY-CODES 产生的结果默认 PDF；人工从 HTML 界面手动统计时，结果仍默认 `Results*.html`（新写 `Results{subproject}.html`）。HTML 仍为界面 / 人工跑的产物与核对底稿。旧 `{endpoint}-results.html`、`results.html` 仍可读取。与 `.xlsx` 冲突以 HTML 为准（`My rule.md` §3）。**结果 HTML 不提升到子工程根**。agents / LLM 做子工程 / 项目统计、存在主数据时，以及 02 QC / advance，必须使用 MY-CODES：只认该题 `ref\settings.ini`、工程根目录数据，以及 `{code_modules}` 跑出的当次落盘结果件（该夹结果 PDF、`Results*.html` 及该次表图）。不得以 LLM / agents 手算、手拼，或课题内临时脚本的数字替代正式落盘。审稿（06）、核对、QC 文章、审稿回复（07），以及 02 base，可按 `{SKILLS}` 对应 base 做 LLM / agents 手算，仅用于核对与评阅；须对照正式结果，不得改正式数字，也不得作为新结果写入稿面。该库增改移见 `My rule.md` 授权表。 |
 | 课题 QC | 主 QC：`<project>/ref\qc.html`。外部 QC：`<project>/ref\qc-ext-*.html`（文件名不用 `qc.html`）。 |
@@ -140,15 +140,15 @@ owns: [Z1, Z2]
 
 - 写入 `{doc_root}\` 须用户点名「进库」或「放 _Library」。
 - 最终 / 中间 / 临时落点与备忘录查阅入口 → `My rule.md` §3；旧版稿与中间件 → §X2。
-- 可复用脚本 → 统计引擎与建模 CLI 在 `{code_root}`（`modules/` + `model-validation/`），运维/加工脚本在 `{code_root}\tools\<group>\`（壳与索引在 `{DEL}`；例：`tools\db-library\lab-align\`）。长期规则/语料 → `{doc_root}` 相应层。
+- 可复用脚本 → 统计引擎与建模 CLI 在 `{CODES}`（`modules/` + `model-validation/`），运维/加工脚本在 `{CODES}\tools\<group>\`（壳与索引在 `{DEL}`；例：`tools\db-library\lab-align\`）。长期规则/语料 → `{doc_root}` 相应层。
 - 根不留临时/草稿/一次性中间件（例外：现行在改稿 / 现行 `Vn`）。旧版稿与中间件落点 → §X2。`{code_modules}` 增改移见 `My rule.md` 授权表。
 - 数据课题根可留：`rawdata`、`derivatives`、`atlases`、索引/manifest、`ref`。`{doc_root}` 仅当点名「放 _Library」。默认从 `derivatives` 拷出要用的结果，原件留在原处。最终交付与不建 `0result\` → `My rule.md` §3。禁止再建 `0script\`（→ 总图退役禁建表）。
 - 同键终表合并为一张（一段说明，值列加前缀）。把原件移出子工程根须先同意。
 - 移脚本或文档前先搜 `import` / `addpath` / `settings.ini` / README。仍有未改引用则不移。移完后改路径与 `{doc_root}` 示例再测。
 - **改名 / 搬迁后的旧路径门**（与 `QC.md` R11 同方向，范围扩到项目数据件）：先扫描影响面，再定「改引用 / 留史证 / 回滚」，不允许先改目录、引用以后再说。数据件（csv / tsv / ini / py 等）当批改值，改前备份；活文档改指向，不留旧值；史证（交接单 / MOVED 台账 / changelog）可留旧值，但同句必须带标记词（`史证` / `旧布局` / `MOVED` / `已退役`）。通过标准：命中清单里只剩带标记词的史证行。
 - 课题索引用 `.xlsx`，说明用 `.md`。不用 `*.tsv` 当课题索引。
-- 02 整理 / 清洗 / 同步 / 抽取 → `{SKILLS}\02_data-processing\SKILL.md`（根目录 `route.md` 为入口；编码 `advanced\coding.md`，抽取 `advanced\extract.md`）。表先于统计、`exc`、假分类、控制台键位与界面不在本文件展开 → 同层 `advanced\coding.md` / `advanced\extract.md`，以及 `{SKILLS}\02_data-processing\advanced\analysis\pipeline.md`。
-- 子工程根目录标准主数据（源层 / 入口层 / 分析单位 / 标签层 / 配置层；单元格内容用英文）→ `{SKILLS}\02_data-processing\base\clean-data\references\main-workbook-format.md`。
-- **`ref\` 子目录** → 同仓 `project-ref-layout.md`；技能正文 `{SKILLS}\00_orchestrator\references\project-ref-layout.md`。
+- 02 整理 / 清洗 / 同步 / 抽取 → 席位 `02_data-processing`（按 registry 细 ID 选型：`clean-data` 与统计 / 图页）。表先于统计、`exc`、假分类、控制台键位与界面不在本文件展开。
+- 子工程根目录标准主数据（源层 / 入口层 / 分析单位 / 标签层 / 配置层；单元格内容用英文）→ 细 ID `clean-data`。
+- **`ref\` 子目录** → 同仓 `project-ref-layout.md`；技能正文按席位 `00_orchestrator` 读取。
 
 - **工程入口不用 `.bat`**：课题工程根不建、不复制入口 `.bat`；已有的移 `{DEL}` 并留台账。同步入口 `{lab_root}\syn.bat` 不在此列。

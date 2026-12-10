@@ -27,7 +27,7 @@ owns: [W1, W2, W3, W4, W5, X1, P1, S1, S2]
 2. **禁删**：清理只移不删，保相对路径（§X1）；旧稿落点 → §X2。
 3. **新建禁区**：默认只许 `{DEL}`（§N1）。
 4. **网络红线**：禁止网段默认拒绝；敏感外发先说明再获同意（`network-security.md`）。
-5. **§S1** **三仓写边界**：`{RULES}` / `{SKILLS}` 只读，变更走 PR；可写代码只在 `{code_root}`。
+5. **§S1** **三仓写边界**：`{RULES}` / `{SKILLS}` 只读，变更走 PR；可写代码只在 `{CODES}`。
 
 **§P1** 另有 **PII 边界**：姓名 / 电话 / 身份证 / 地址只许落本机 `_DataBase\Family\<family>\_PHI\<family>db` 的 `id` 表（不进 GitHub）；子工程库 `<slug>\<slug>db` 零 PHI；有 PHI 家族跨库引用一律用 `family_uid`，不以姓名为键。身份证与地址一并允许落家族库 `id` 表；PHI 不得写进任何仓、回执或聊天；无 PHI 家族不建身份表，家族级登记与跨库引用改用家族编码（`meta.family_code`），PHI 永不下沉子库。DICOM 来源的 PHI、伪匿名标识与冲突判级 → §P2、§P3（`db-schema.md`）。
 
@@ -52,7 +52,7 @@ owns: [W1, W2, W3, W4, W5, X1, P1, S1, S2]
 | `.docx` / `.pdf` 稿件 | 无稿不造空件（§M4） | 须当轮点名；只许 Track Changes 增量（§M1） | 覆盖禁止；回滚须当轮点名（§M3） | 禁止 |
 | `{RAW}` | 默认只读，`_index.csv` / `_index-nonpaper.csv` 与 `_diseases.csv` 除外；其余须当轮点名 | 须当轮点名 | 须当轮点名 | 禁止 |
 | `{RULES}`、`{SKILLS}` | 只读 | 只读 | 只读 | 只读；变更走 PR（§S1、§S2） |
-| `{code_root}` | 允许写代码；`{code_modules}` 增改移须城城本人批准，并先列出详细条目 | 同左 | 同左 | 禁止 |
+| `{CODES}` | 允许写代码；`{code_modules}` 增改移须城城本人批准，并先列出详细条目 | 同左 | 同左 | 禁止 |
 
 # 3 交付落点
 子工程**没有** `0result\`：最终交付 → 子工程根；中间 → `ref\` 地图（`project-ref-layout.md`）；子工程内临时 / 中间 / 旧版稿，以及无子工程的一次性件，落点 → §X2；把原件放入 Downloads 仍须当轮点名。
@@ -70,24 +70,12 @@ owns: [W1, W2, W3, W4, W5, X1, P1, S1, S2]
 - **单档 ≤1 GiB**；预计超限直接分 900 MiB 字节卷 + `分卷说明.md`，不先造大档再拆（细则 `zone-database.md`）。
 - **稿件硬闸**：未当轮点名禁改 `.docx` / `.pdf` 版式；助手改稿、手改后禁止重标、回滚、无稿不造空件 → §M1–§M4（`manuscript-docx.md`）。
 - 备忘录夹与备忘录正文 → `execution.md`。
-- 同一分析 `Results*.html` 与 `.xlsx` 冲突 → 以 HTML 为准并写明；清理旧稿 → §X2，长表口径见 `{SKILLS}\00_orchestrator\references\standing-delivery.md`。
+- 同一分析 `Results*.html` 与 `.xlsx` 冲突 → 以 HTML 为准并写明；清理旧稿 → §X2，长表口径按席位 `00_orchestrator` 的交付契约执行。
 
 # 4 别名与术语
-| 别名 | 值 |
-|---|---|
-| `{RULES}` | `D:\MyProjects\_GitHub\MY-RULES` |
-| `{SKILLS}` | `D:\MyProjects\_GitHub\MY-SKILLS` |
-| `{code_root}` / `{code_stats}` | `D:\MyProjects\_GitHub\MY-CODES` |
-| `{code_modules}` | `{code_root}\modules` |
-| `{RAW}` | `D:\MyProjects\_DataBase`（除 `_index.csv` / `_index-nonpaper.csv` / `_diseases.csv` 只读） |
-| `{DEL}` | `D:\MyProjects\.Del` |
-| `{lab_root}` | `D:\MyProjects` |
-| `{github_root}` | `D:\MyProjects\_GitHub` |
-| `{doc_root}` / `{lib_root}` | `D:\MyProjects\_Library`（二者同根；旧名 `{doc_root}\_library` 已摊平） |
-| `{mem_root}` | `D:\MyProjects\.Mem` |
-| `{memo_dir}` | `C:\Users\loopn\Downloads\备忘录` |
+活路径别名（含 `{RULES}` / `{SKILLS}` / `{CODES}` / `{RAW}` / `{DEL}` / `{doc_root}` / `{mem_root}` 等）的唯一机器来源是同仓根 `paths.yaml`；正文只写 token，不重复值。`{RAW}` 的只读例外（`_index.csv` / `_index-nonpaper.csv` / `_diseases.csv`）记在该文件 `readonly_exceptions`。
 
-机位差异（`{RULES}` / `{SKILLS}` / `{code_root}` 的实际盘面、`{AITOR}`、盘位与只读口径）由 `local-overlay.md` §1 承接；上表为 SSOT 默认值。
+机位差异（`{RULES}` / `{SKILLS}` / `{CODES}` 的实际盘面、`{AITOR}`、盘位与只读口径）由 `local-overlay.md` §1 承接；`paths.yaml` 为 SSOT 默认值。
 
 中文称呼：`{doc_root}`（`_Library`，旧名 `_Docs`）称**资料库**，`{RAW}`（`_DataBase`）称**数据库**。两区勿混称。
 
@@ -114,12 +102,12 @@ owns: [W1, W2, W3, W4, W5, X1, P1, S1, S2]
 | 通讯作者 / 伦理号 / 扫描序列 / 实验室范围 | `project-fact-lookup.md` | — |
 | 执行准则 / 汇报 / 备忘录 / 盘问 / 长任务交接 | `execution.md` | `00_orchestrator` |
 | 网络 / 敏感外发 / 代理 / 留痕 | `network-security.md` | — |
-| 技能库 / PR 同步 / 演进 | `skills.md` | `skills` |
+| 技能库 / PR 同步 / 演进 | `skills.md` | — |
 | 本机覆盖层 | `local-overlay.md` | — |
 | 规则 QC / 门 | `QC.md` | — |
 | 三仓分工 / 内容该放哪 | `README.md` | — |
-| 派单 / 盯梢 | `{SKILLS}\00_orchestrator\references\ownership-contract.md` / `handoff-monitor.md` | `00_orchestrator` |
-| 稿件禁令 | `{SKILLS}\05_manuscript\qc\manuscript-local-qc.md` | `05_manuscript` |
+| 派单 / 盯梢 | 席位 `00_orchestrator`（派单与盯梢契约） | `00_orchestrator` |
+| 稿件禁令 | 席位 `05_manuscript`（稿件本地 QC） | `05_manuscript` |
 | 文献 / 选刊 / 统计 / 建模 | — | `03_research` / `find-journal` / `02_data-processing` |
 | 库管理 / 座位分层 / 谁管哪一层 | 本文件 §7 | — |
 
@@ -131,7 +119,7 @@ owns: [W1, W2, W3, W4, W5, X1, P1, S1, S2]
 # 7 库管理 / 座位
 管理栈分三层，是管理权划分，不改活树、不搬家。三仓物理上在 `{github_root}\`。治理正文只写本仓，不进任何 bot 的 mem，也不放 `{doc_root}`。
 - 一层：规则与调度归 Aitor。本仓（`{github_root}\MY-RULES`）内容、结构、台账与 QC，以及技能 00 执行，归 Aitor。harvest 仍由 00 调度（`00_orchestrator/harvest`），不新开 fine ID，不整项划给 Bai。`{mem_root}` 不划给专员（§W3 不变）。敏感信息（地址、电话、伦理批件号）只进 Vault（只写标签），不进 mem、不进仓。mem 条数与查阅 → `execution.md`、§W3；记忆不顶 Rules / Skills。
-- 二层：`{SKILLS}` 是全席 SSOT，不整仓划给单一席。Lee 执行 06，并负责整仓 MY-SKILLS 的机械 validate / tests / CI；不改 00 / 02 / 03 / 05 / 07 技能正文。02 执行归 Loopnow，03 归 Victor，05 与 07 归 Aitee。`{code_root}`（`{github_root}\MY-CODES`）内容、结构、台账与 QC 归 Loopnow。`{RAW}` 库结构、台账与 db-library 归 Loopnow（含原 Aitee 的目录说明 / 预览，不再分席）。
+- 二层：`{SKILLS}` 是全席 SSOT，不整仓划给单一席。Lee 执行 06，并负责整仓 MY-SKILLS 的机械 validate / tests / CI；不改 00 / 02 / 03 / 05 / 07 技能正文。02 执行归 Loopnow，03 归 Victor，05 与 07 归 Aitee。`{CODES}`（`{github_root}\MY-CODES`）内容、结构、台账与 QC 归 Loopnow。`{RAW}` 库结构、台账与 db-library 归 Loopnow（含原 Aitee 的目录说明 / 预览，不再分席）。
 - 三层（资料库）：`{doc_root}` / `{lib_root}` 内容、结构、harvest 耐久台账与 QC 归 Victor；检索 / 盘点也归 Victor（Bai 不再做 `{doc_root}` 检索 / 盘点）。耐久抽取落入 `_Library`，由 Victor 接收；SCI 期刊核验（来信）仍交 Victor。fill-protocol 例外不变（正文留 03，执行 Bai）。
 - 三层（课题）：活阶段夹（`drafting` / `pre-submit` / `reviewing` / `accepted`）内容、结构、稿件台账与 QC 归 Aitee；`archived` 不由单席独管（closeout 会碰到 `_Library` 与 `{DEL}`），仅主人点名 closeout 时协同。课题内 `<project>\_Docs\` 是课题约定，不是实验室根。
 - 三层（`{DEL}`）：`{DEL}` 内容、结构与 QC 归 Bai（park / 勿清空 / 仅主人清空）；投稿门户、伦理表与主人邮箱仍归 Bai。不把 harvest 整项划给 Bai。

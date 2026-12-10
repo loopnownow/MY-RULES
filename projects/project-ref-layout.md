@@ -11,7 +11,7 @@ description: 项目 ref\ 地图、稿名与文件命名、幂等；落点总则�
 
 本文是**文件夹地图与跳过/幂等契约**。不编造临床数字。文件名与 ledger 行除课题科学所需（路径、DOI、citekey）外，不含 PII。
 
-**SSOT：** 本文件为**权威中文版**；技能侧英文镜像 `{SKILLS}\00_orchestrator\references\project-ref-layout.md` 只作运行期读本，冲突以本文件为准。旧夹名映射见 `aliases.yaml`。
+**SSOT：** 本文件为**权威中文版**；技能侧同名运行期索引只作读本（席位 `00_orchestrator`），冲突以本文件为准。旧夹名映射见 `aliases.yaml`。
 
 ## 根目录不变量（勿挪位）
 
@@ -20,11 +20,11 @@ description: 项目 ref\ 地图、稿名与文件命名、幂等；落点总则�
 | 路径 | 作用 |
 |---|---|
 | `ref\settings.ini` | 仅 RAD / 流水线配置。勿随意覆盖；勿存密钥。 |
-| `ref\manuscript-revision.md` | 只追加的主变更 ledger（主人要求 + 代码/结果/Word）。05/06 Word 轮次后在此追加（`{SKILLS}\06_review\advanced\word-edit.md`）。**已登记段落勿再抛光**，除非上游数字变了、主人点名、或未解决批注已授权。 |
+| `ref\manuscript-revision.md` | 只追加的主变更 ledger（主人要求 + 代码/结果/Word）。05/06 Word 轮次后在此追加（席位 `06_review`；Word 机械走细 ID `track-changes`）。**已登记段落勿再抛光**，除非上游数字变了、主人点名、或未解决批注已授权。 |
 | `ref\README.md` | 采用本布局时的短地图（见下节）。 |
 | `ref\qc.html` | QC 报告（若已在用）留在**根**，不进子夹。 |
 
-根上可选（若已在用）：`ref\project-state.yaml`（来自 `{SKILLS}\00_orchestrator\templates\project-state.yaml`）。
+根上可选（若已在用）：`ref\project-state.yaml`（模板由席位 `00_orchestrator` 提供）。
 
 另：统计**表图**（原 `analysis/` / 更早 `results/`）落 `ref\tables/` `ref\figures/`；流水线夹 `ref\pipeline/`。**锁定件** `hashes.tsv` `MANIFEST.md` `pipeline_run.log` 必须在 **`ref\pipeline/`**（勿放 ref 根）。**写作参考**（pptx/doc/docx 等用作参照的稿件/幻灯/申请书）可进 **`ref\refer/`**（与文献/NLM 列表同夹；勿再造 `writing-refs/` 或 `materials/`）。未被接受投稿包（`submission-*`）、数据底表可在 `ref\` 根或 `data/` / `submission-<标识>/`；优先扁平，仅撞名时加前缀或子夹。
 
@@ -165,11 +165,11 @@ QC、改稿、写回复信前先查本台账：
 
 交叉链接：
 
-- 引用 L4 / 三轴 + 六态 → `{SKILLS}\05_manuscript\qc\citation-audit-gate.md`
-- 保证六态 → `{SKILLS}\06_review\qc\assurance-verdicts.md`
-- Word 追加规则 → `{SKILLS}\06_review\advanced\word-edit.md` + `{SKILLS}\05_manuscript\SKILL.md`
-- 审稿意见台账 → 本文件「审稿意见台账（comment-ledger）」；手续入口见 `{SKILLS}\00_orchestrator\workflows\qc-only.md` / `{SKILLS}\06_review\advanced\word-edit.md` / `{SKILLS}\07_response\advanced\response.md`
-- 子工程交付落点（备忘录查阅、终稿留根）权威页 → `{SKILLS}\00_orchestrator\references\standing-delivery.md`，细则不在本文件展开。
+- 引用 L4 / 三轴 + 六态 → 席位 `05_manuscript`（引用审计）
+- 保证六态 → 席位 `06_review`（保证判据）
+- Word 追加规则 → 席位 `06_review` + `05_manuscript`
+- 审稿意见台账 → 本文件「审稿意见台账（comment-ledger）」；手续入口见席位 `00_orchestrator` / `06_review` / `07_response`
+- 子工程交付落点（备忘录查阅、终稿留根）由席位 `00_orchestrator` 的交付契约承担，细则不在本文件展开。
 
 ## 本契约**不做**的事
 
