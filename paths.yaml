@@ -1,0 +1,64 @@
+# paths.yaml — live path aliases (single machine source, all three repos).
+#
+# Contract:
+#   1. Live rule / skill text cites `{alias}` or `{alias}\relative`, never a
+#      drive-letter literal (see QC.md R16). Expand values from this file.
+#   2. An alias value may reference another alias in braces; expand recursively.
+#   3. Old names are not live aliases. Their mapping lives in `aliases.yaml`.
+#   4. `{AITOR}` is deliberately NOT here: it is a per-machine override owned by
+#      `core\local-overlay.md` (only tighten, never widen).
+#   5. Read-only exception for `{RAW}`: the three ledger tables below stay
+#      read-only even when a task may write elsewhere under `{RAW}`.
+
+version: 1
+updated: '2026-12-10'
+citation_form: '`{alias}` or `{alias}\relative\path` — expand via this YAML'
+
+aliases:
+  # ── lab / three-repo roots ───────────────────────────────────────────
+  lab_root: D:\MyProjects
+  github_root: D:\MyProjects\_GitHub
+  RULES: D:\MyProjects\_GitHub\MY-RULES
+  SKILLS: D:\MyProjects\_GitHub\MY-SKILLS
+  CODES: D:\MyProjects\_GitHub\MY-CODES
+  mem_root: D:\MyProjects\.Mem
+  DEL: D:\MyProjects\.Del
+  RAW: D:\MyProjects\_DataBase
+  lib_root: D:\MyProjects\_Library
+  doc_root: D:\MyProjects\_Library
+  memo_dir: C:\Users\loopn\Downloads\备忘录
+
+  # ── library / docs (all under {lib_root} unless noted) ──────────────
+  doc_skill_harvest: '{lib_root}\harvest'
+  find_journal_submission: '{lib_root}\journals'
+  doc_library_references: '{lib_root}\references'
+  doc_ethics: '{lib_root}\ethics'
+  doc_ethics_approvals: '{lib_root}\ethics\approvals'
+  doc_ethics_index: '{lib_root}\ethics\approvals-index.xlsx'
+  doc_glossary: '{lib_root}\glossary'
+  doc_grants: '{RAW}\_lab\doc-word\03-research\grants'
+  doc_word_archive: '{RAW}\_lab\doc-word'
+  doc_lab_ste: '{SKILLS}\05_manuscript\advanced\lab-ste'
+
+  # ── MY-CODES subdirectories (relative to {CODES}) ──────────────────
+  code_modules: '{CODES}\modules'
+  code_modules_imaging: '{CODES}\modules\imaging'
+  code_model_validation: '{CODES}\model-validation'
+  code_data_processing: '{CODES}\tools'
+  code_clean_data: '{CODES}\tools\clean-data'
+  code_preprocess_imaging: '{CODES}\tools\preprocess-imaging'
+  code_preprocess_fmri: '{CODES}\tools\preprocess-imaging\fmri'
+  code_fill_protocol: '{CODES}\tools\fill-protocol'
+  code_figures: '{CODES}\tools\draw-flowchart'
+  code_write_paper: '{CODES}\tools\write-paper'
+
+  # ── deliberate off-tree aliases (reported, not silently repointed) ──
+  code_bank_qc: '{lib_root}\test'
+
+# `{RAW}` is read-only by default. These three ledgers are the explicit
+# exception the rules quote: they may be written when a task names them.
+readonly_exceptions:
+  RAW:
+    - _index.csv
+    - _index-nonpaper.csv
+    - _diseases.csv

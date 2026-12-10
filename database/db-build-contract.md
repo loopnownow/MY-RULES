@@ -7,7 +7,7 @@ up: My rule.md §5
 # 建库契约（契 1–10）
 
 - 管：新库从零建的硬约束（契 1–10、律 1–5）、全局 `{RAW}\Family\dict.db`、目录目标态、决策基线。
-- 不管：既有表结构细目与 DICOM 映射（→ `db-schema.md`）；D 码正文（→ `db-gates.md`，D93 / D94 / D97 / D99 尚未机器化 / report-only，D95 / D96 / D98 已入 gates.py）；家族桶与台账落点（→ `zone-database.md`）；做法（→ `{SKILLS}\02_data-processing\base\db-library\references\load-pipeline.md`）。
+- 不管：既有表结构细目与 DICOM 映射（→ `db-schema.md`）；D 码正文（→ `db-gates.md`，D93 / D94 / D97 / D99 尚未机器化 / report-only，D95 / D96 / D98 已入 gates.py）；家族桶与台账落点（→ `zone-database.md`）；建库做法 → 细 ID `db-library`。
 - 分工：本节说必须怎样，门禁说怎么判，流水线说怎么做。D93–D99 只在 `db-gates.md` 写判据，本节只引用编号。
 
 本节约束「新库从零建」。现行盘面的家族树、家族库 `dict` 表与 `_thesis` 夹，在另点名搬迁 / 重建之前可以仍在旧位；本文件不把搬盘或重建写成已执行。
@@ -41,7 +41,7 @@ up: My rule.md §5
 1. **`map.csv`**：源列 → 目标列的逐列契约，13 列固定（见下表）。文件名即 `map.csv`（目录名已含 slug）；开工落 `{RAW}\_lab\db-runtime\db5t\_work\<slug>\`，收口后随库。
 2. **`qc_codes.tsv`**：`qc.code` 受控词表，家族级台账，新增码必须先在词表登记。
 3. **`schema.sql`**：结构唯一真源，由 `schema-v1.md` 反编译生成；手工改库不算建库。生成物落
-   `{code_root}\tools\db-library\db5t\schema.sql`，随 MY-CODES 提交；生成与校验用 `mkschema.py`
+   `{CODES}\tools\db-library\db5t\schema.sql`，随 MY-CODES 提交；生成与校验用 `mkschema.py`
    （`--check` 比 `source_sha256`，schema-v1.md 一改就报过期）。家族库段落已剔除 `dict` 表（契 3）。
 
 | 列 | 必填 | 含义 |
@@ -62,11 +62,11 @@ up: My rule.md §5
 
 `map.csv` 是入库前的台账，不是库内表：中文映射、枚举对照、单位换算系数都写在这里，永不写进 `dict` 或 `qc`（律 1）。台账落点 → `zone-database.md` §8。
 
-`qc_codes.tsv` 口径：以首发 16 码为底（清单见 `{SKILLS}\02_data-processing\base\db-library\references\load-pipeline.md` §1.2），旧 190 码按 `superseded_by` 归一。完整词表文件待另文件落盘，本文件不编造 190 码对照表。
+`qc_codes.tsv` 口径：以首发 16 码为底（清单见细 ID `db-library` 的 load-pipeline 页），旧 190 码按 `superseded_by` 归一。完整词表文件待另文件落盘，本文件不编造 190 码对照表。
 
 ## 契 1b 建库工具（六者都只读盘上现状，产出可复核）
 
-六个脚本落在 `{code_root}\tools\db-library\db5t\`，失败即停、不猜：
+六个脚本落在 `{CODES}\tools\db-library\db5t\`，失败即停、不猜：
 
 | 脚本 | 干什么 | 关键开关 | 何时跑 |
 |---|---|---|---|

@@ -22,6 +22,63 @@ owner: MY-RULES
 
 entries:
   # ── 根 ──────────────────────────────────────────────────────────────
+  # 活别名同值异名合并：现行写法见 `paths.yaml`；旧 token 只用于识别与更正。
+  - old: '{del_root}'
+    tokens: ['del_root']
+    new: '{DEL}'
+    kind: root
+    status: alias
+    since: '2026-12-10'
+    note: '同值异名；现行写法 {DEL}。'
+
+  - old: '{raw_root}'
+    tokens: ['raw_root']
+    new: '{RAW}'
+    kind: root
+    status: alias
+    since: '2026-12-10'
+    note: '同值异名；现行写法 {RAW}。'
+
+  - old: '{rules_git}'
+    tokens: ['rules_git']
+    new: '{RULES}'
+    kind: root
+    status: alias
+    since: '2026-12-10'
+    note: '同值异名；现行写法 {RULES}。'
+
+  - old: '{skills_git}'
+    tokens: ['skills_git']
+    new: '{SKILLS}'
+    kind: root
+    status: alias
+    since: '2026-12-10'
+    note: '同值异名；现行写法 {SKILLS}。'
+
+  - old: '{skills_runtime}'
+    tokens: ['skills_runtime']
+    new: '{SKILLS}'
+    kind: root
+    status: alias
+    since: '2026-12-10'
+    note: '同值异名；现行写法 {SKILLS}。'
+
+  - old: '{code_root}'
+    tokens: ['code_root']
+    new: '{CODES}'
+    kind: root
+    status: alias
+    since: '2026-12-10'
+    note: '同值异名；现行写法 {CODES}。'
+
+  - old: '{code_stats}'
+    tokens: ['code_stats']
+    new: '{CODES}'
+    kind: root
+    status: alias
+    since: '2026-12-10'
+    note: '同值异名；现行写法 {CODES}。'
+
   - old: 'D:\0Grok'
     new: 'D:\MyProjects'
     kind: root
@@ -98,7 +155,7 @@ entries:
 
   - old: 'D:\0script'
     tokens: ['0script']
-    new: '{code_root}\tools\<group>\'
+    new: '{CODES}\tools\<group>\'
     kind: dir
     status: retired
     ref: 'workspace-layout.md 文件落点'
@@ -131,7 +188,7 @@ entries:
 
   - old: 'D:\MyProjects\_Docs\_code'
     tokens: ['_code']
-    new: '{code_stats}'
+    new: '{CODES}'
     kind: dir
     status: retired
     since: '2026-11-01'
@@ -163,14 +220,14 @@ entries:
 
   - old: 'D:\MyProjects\_Docs\GitHub\stats-analysis'
     tokens: ['GitHub\stats-analysis', 'stats-analysis']
-    new: '{code_stats}'
+    new: '{CODES}'
     kind: repo
     status: renamed
     since: '2026-11-01'
     ref: 'check_paths.py renamed_codes_repo'
 
   - old: 'D:\MyProjects\_Docs\_code\04-analysis\stats-analysis'
-    new: '{code_stats}'
+    new: '{CODES}'
     kind: dir
     status: retired
     ref: 'check_paths.py retired_stats'

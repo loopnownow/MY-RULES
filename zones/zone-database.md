@@ -160,6 +160,6 @@ up: My rule.md §5
 | `qc_codes.tsv` | `{RAW}\_lab\db-runtime\db5t\_work\<family>\qc_codes.tsv` | 建库人 | D94 |
 | `REVIEW-QUEUE.csv` | `{RAW}\_lab\db-runtime\db5t\_work\<family>\REVIEW-QUEUE.csv` | 停列时自动追加 | 用户 / D94 |
 | `dict.db` | `{RAW}\Family\dict.db`（全局唯一） | 建库人 | 所有门禁与脚本 |
-| `schema.sql` | `{code_root}\tools\db-library\db5t\schema.sql`（由 `schema-v1.md` 反编译，随代码仓提交） | `mkschema.py` | `newdb.py` |
+| `schema.sql` | `{CODES}\tools\db-library\db5t\schema.sql`（由 `schema-v1.md` 反编译，随代码仓提交） | `mkschema.py` | `newdb.py` |
 
-规则：中文映射、单位换算系数、枚举对照只许出现在 `map.csv` 与 `qc_codes.tsv`，不得写进 `dict` / `qc`（`db-build-contract.md` 律 1）。`qc_codes.tsv` 已落盘 `{code_root}\tools\db-library\db5t\qc_codes.tsv`（189 码），退役库 190 个历史码的去向记同目录 `qc_codes_retired.tsv`（`superseded_by` / `retired`）；新增码先登记再写库 → `db-adjudication.md` §1.3。
+规则：中文映射、单位换算系数、枚举对照只许出现在 `map.csv` 与 `qc_codes.tsv`，不得写进 `dict` / `qc`（`db-build-contract.md` 律 1）。`qc_codes.tsv` 已落盘 `{CODES}\tools\db-library\db5t\qc_codes.tsv`（189 码），退役库 190 个历史码的去向记同目录 `qc_codes_retired.tsv`（`superseded_by` / `retired`）；新增码先登记再写库 → `db-adjudication.md` §1.3。
