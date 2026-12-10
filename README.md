@@ -4,7 +4,7 @@
 
 入口永远是 `My rule.md` §5 / `routes:` 路由表：先认触发，再读专题。三仓互指只用别名，不复制正文。
 
-## 文件结构（23 个）
+## 文件结构（25 个）
 
 根目录只留 L0、`README.md`、`paths.yaml`（活路径别名 SSOT）、`aliases.yaml`（旧名档案）和两道门脚本（`check_paths.py`、`qc_rules.py`）。L1 / 支撑正文按功能分五个夹；文件名不变，正文反引号引用与 `My rule.md` §5「读」列仍只用文件名。
 
@@ -21,12 +21,14 @@
 | `core/` | `network-security.md` | L1 | 网段红线、敏感外发、代理、留痕 | 不写执行步骤 |
 | `core/` | `skills.md` | L1 | 技能仓读边界、按需加载、演进、MY-SKILLS PR | fine-id 路由在技能仓，不在此 |
 | `core/` | `QC.md` | 支撑 | 规则门 R1–R12、频率、失败处置、豁免 | 技能树 QC → `skills.md` §6 |
+| `core/` | `run-receipt.md` | L1 | 统一运行回执字段（任务 / 细 ID / 代码版本 / 配置哈希 / 种子 / 输入版本 / 产物清单）；第一阶段只记录 | 不加门禁 |
 | `zones/` | `zone-docs.md` | L1 | harvest 对象与布局、H1–H4、harvest 授权（§Z3）、`{doc_root}` 分桶、目录命名（§N2） | 批件 / 期刊池 → `library-taxonomy.md` |
-| `zones/` | `zone-database.md` | L1 | `{RAW}` 落点、家族分桶、`_PHI` / `__zip`（学位改挂 `__zip\thesis`）、`Family` 目标树、散表归并、`_grants` / `_reviews` | 表结构 → `db-schema.md`；D 码 → `db-gates.md`；建库契约 → `db-build-contract.md` |
+| `zones/` | `zone-database.md` | L1 | `{RAW}` 落点、家族分桶、`_` 非课题分支、`_grants` / `_reviews` | 家族桶 / 家族库 / 散表归并 / 台账 → `db-library-layout.md` |
 | `zones/` | `zone-projects.md` | L1 | 阶段夹、closeout、accepted 收工、archived 冷库、项目内落点、子工程约定 | `ref\` 地图 → `project-ref-layout.md`；稿件硬闸 → `manuscript-docx.md` |
 | `zones/` | `zone-del.md` | L1 | `{DEL}` 三档、三查、活依赖、新建禁区（§N1）、旧稿落点（§X2） | harvest 方法 → `zone-docs.md` |
+| `database/` | `db-library-layout.md` | L1 | 家族桶 `_PHI` / `__zip`、家族库与子库 1+N、散表归并、台账落点 | 表结构 → `db-schema.md`；建库契约 → `db-build-contract.md` |
 | `database/` | `db-schema.md` | L1 | 家族库 / 子库表结构、`id` v2、`clin` v2、病理段、DICOM 映射（§P2、§P3） | PII 总闸 → `My rule.md` §P1；D 码 → `db-gates.md`；建库契约 → `db-build-contract.md` |
-| `database/` | `db-build-contract.md` | L1 | 建库契约（契 1–10、律 1–5）、全局 dict、目录目标态 | 表结构 → `db-schema.md`；D 码 → `db-gates.md`；落点 → `zone-database.md` |
+| `database/` | `db-build-contract.md` | L1 | 建库契约（契 1–10、律 1–5）、全局 dict、目录目标态 | 表结构 → `db-schema.md`；D 码 → `db-gates.md`；落点 → `zone-database.md` / `db-library-layout.md` |
 | `database/` | `db-gates.md` | L1 | 库门禁码表 D1–D99（手写口径；D93–D99 尚未机器化 / report-only） | 表结构 → `db-schema.md` |
 | `database/` | `db-adjudication.md` | L1 | 入库判据（数据清洗裁定）、入表前清洗、建库工程约束 | 建库契约 → `db-build-contract.md`；表结构 → `db-schema.md`；D 码 → `db-gates.md` |
 | `projects/` | `project-ref-layout.md` | L1 | 项目 `ref\` 地图、幂等 | 落点总则 → `My rule.md` §3；稿名 / 投稿包 / 目标刊格式版 → `manuscript-docx.md`；稿件硬闸 / 手改识别 → `manuscript-docx.md` |

@@ -116,11 +116,13 @@ REQUIRED_RULES_MD = (
     "manuscript-docx.md",
     "db-schema.md",
     "db-build-contract.md",
+    "db-library-layout.md",
     "zone-del.md",
     "zone-database.md",
     "db-gates.md",
     "zone-docs.md",
     "zone-projects.md",
+    "run-receipt.md",
 )
 # Also scan these for stale path claims (N14).
 SCAN_MD = REQUIRED_RULES_MD + (

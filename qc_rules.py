@@ -53,6 +53,7 @@ CONTENT = [
     "manuscript-docx.md",
     "db-schema.md",
     "db-build-contract.md",
+    "db-library-layout.md",
     "zone-del.md",
     "zone-database.md",
     "db-gates.md",
@@ -60,6 +61,7 @@ CONTENT = [
     "retired-paths.md",
     "zone-docs.md",
     "zone-projects.md",
+    "run-receipt.md",
 ]
 ROUTED = CONTENT + ["README.md", "QC.md"]
 ARCHIVE = {"aliases.yaml", "QC.md"}
@@ -327,7 +329,7 @@ L0_TARGET = 6000
 L1_TARGET = 12000
 OVERVIEW_TARGET = 3000
 # D-8: files already over target at C8. Measured and printed; do not fail. Pending owner confirmation.
-R13_GRANDFATHER = frozenset({"My rule.md", "zone-database.md"})
+R13_GRANDFATHER = frozenset({"My rule.md"})
 SUPPORT_FILES = frozenset({"README.md", "QC.md"})
 
 LETTER_ID_RE = re.compile(r"§\s*([A-Z]\d+)")

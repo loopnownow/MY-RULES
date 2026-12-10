@@ -7,7 +7,7 @@ up: My rule.md §5
 # 建库契约（契 1–10）
 
 - 管：新库从零建的硬约束（契 1–10、律 1–5）、全局 `{RAW}\Family\dict.db`、目录目标态、决策基线。
-- 不管：既有表结构细目与 DICOM 映射（→ `db-schema.md`）；D 码正文（→ `db-gates.md`，D93 / D94 / D97 / D99 尚未机器化 / report-only，D95 / D96 / D98 已入 gates.py）；家族桶与台账落点（→ `zone-database.md`）；建库做法 → 细 ID `db-library`。
+- 不管：既有表结构细目与 DICOM 映射（→ `db-schema.md`）；D 码正文（→ `db-gates.md`，D93 / D94 / D97 / D99 尚未机器化 / report-only，D95 / D96 / D98 已入 gates.py）；家族桶与台账落点（→ `db-library-layout.md`）；建库做法 → 细 ID `db-library`。
 - 分工：本节说必须怎样，门禁说怎么判，流水线说怎么做。D93–D99 只在 `db-gates.md` 写判据，本节只引用编号。
 
 本节约束「新库从零建」。现行盘面的家族树、家族库 `dict` 表与 `_thesis` 夹，在另点名搬迁 / 重建之前可以仍在旧位；本文件不把搬盘或重建写成已执行。
@@ -23,7 +23,7 @@ up: My rule.md §5
 | 3 | 不设同月多次检查；随访按「间隔 ≥6 个月一次」；术前 / 术后按实际时间。 |
 | 4 | `dict` / `qc` 不放映射（中文）；映射在入库前解决（`map.csv` 台账）。 |
 | 5 | 「列名与值语义不符」算停列第 6 类。 |
-| 6 | **已落地**：`dict` 是全局单表 `{RAW}\Family\dict.db`（20,753 行）；31 个家族夹已进 `{RAW}\Family\`，旧家族树不再作活路径。差额原因未查，不编造。桶级盘面（无活叶 / 有叶无 `__zip` / 仅 `_PHI` 各是哪些）→ `zone-database.md` §4。 |
+| 6 | **已落地**：`dict` 是全局单表 `{RAW}\Family\dict.db`（20,753 行）；31 个家族夹已进 `{RAW}\Family\`，旧家族树不再作活路径。差额原因未查，不编造。桶级盘面（无活叶 / 有叶无 `__zip` / 仅 `_PHI` 各是哪些）→ `db-library-layout.md` §4。 |
 | 7 | 试点重建现库、开工前备份（不用影子库）是待另点名的操作口径；本批未备份、未重建、未改现行家族 `.db`。 |
 | 8 | DB 数据按实际填写，参考区间只是软门（D93 基线数字只报数，不是失败阈值）。 |
 | 9 | `NLR` / `PLR` 要有 `canonical_id`（`lab.nlr` / `lab.plr`，`role=derived`，`unit=ratio`）。 |
@@ -60,7 +60,7 @@ up: My rule.md §5
 | `transform` | 否 | 声明式变换，见契 2；无变换写 `-` |
 | `expect_rows` | 是 | 该源列期望落库的非空行数，收口时对账用（契 6） |
 
-`map.csv` 是入库前的台账，不是库内表：中文映射、枚举对照、单位换算系数都写在这里，永不写进 `dict` 或 `qc`（律 1）。台账落点 → `zone-database.md` §8。
+`map.csv` 是入库前的台账，不是库内表：中文映射、枚举对照、单位换算系数都写在这里，永不写进 `dict` 或 `qc`（律 1）。台账落点 → `db-library-layout.md` §8。
 
 `qc_codes.tsv` 口径：以首发 16 码为底（清单见细 ID `db-library` 的 load-pipeline 页），旧 190 码按 `superseded_by` 归一。完整词表文件待另文件落盘，本文件不编造 190 码对照表。
 
