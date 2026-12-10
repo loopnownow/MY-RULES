@@ -8,7 +8,7 @@ up: My rule.md §5
 - 中文称**数据库**；活根仍是 `{RAW}`，不改路径、不另造活根。与 `{doc_root}`（资料库）分区，勿混称。
 - 管：`{RAW}` 落点、家族分桶、`_PHI` / `__zip`（学位目标落点 `__zip\thesis`）、`Family` 目标树、家族库与子库 1+N、散表归并、`_DataBase` 可收、`_grants` / `_reviews`。
 - 不管：表结构与 DICOM 映射（→ `db-schema.md`）；D 码（→ `db-gates.md`）；伦理材料留存（→ `library-taxonomy.md` §3）。
-- 管理权：`{RAW}` 归 Loopnow，不再与 Aitee 分席。→ `My rule.md` §7。
+- 管理权：`{RAW}` 归 Loopnow，不再与 Aitee 分席。→ `execution.md`「库管理 / 座位分层」。
 
 ## 1 `{RAW}`
 
@@ -98,6 +98,5 @@ up: My rule.md §5
 - **课题申请包** → `_DataBase\_grants\<year>\`
 - **评阅他人稿**（peer / grants / thesis）→ `_DataBase\_reviews\{peer,grants,thesis}\<year>\`
 二者不是稿件流水线阶段：不要写入 `drafting` / `pre-submit` / `reviewing` / `accepted` 阶段表，也不进 `study_folder_stage_aliases`。本组期刊草稿 / R&R / 校样仍走四阶段夹（→ `zone-projects.md`）。`R&P` 活兄弟根禁止再建（→ 总图退役禁建表）。
-
 
 

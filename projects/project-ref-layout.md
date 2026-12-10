@@ -1,6 +1,6 @@
 ---
 name: project-ref-layout
-description: 项目 ref\ 地图、稿名与文件命名、幂等；落点总则见 My rule.md §3；稿件硬闸与手改识别见 manuscript-docx.md。
+description: 项目 ref\ 地图、稿名与文件命名、幂等；落点总则见 zone-projects.md「文件落点」；稿件硬闸与手改识别见 manuscript-docx.md。
 ---
 
 # 项目 `ref\` 布局（ledger + 产物）
@@ -51,7 +51,7 @@ description: 项目 ref\ 地图、稿名与文件命名、幂等；落点总则�
 - **正文图：** 修过且已写入稿件正文的图，独立终图必须落 `ref\figures/`（可编辑原件落 `ref\figures-orig/`），不得只嵌在 docx 或只留下载夹/临时目录；细则见 `manuscript-docx.md`。
 - **分析错分/临时表**：`false_classification*` 与同类 ASL 分析临时表落**当次结果夹** `<project>/<endpoint>/`（或解析出的 OUT_DIR / `SUBPROJECT_BY_OUTCOME` 夹），**不在子工程根**，也**不进 `ref\`**。结果 HTML 同落该结果夹为 `Results*.html`（见 `workspace-layout.md`）；**不**把 `{slug}_results.html` 或旧结果 HTML 提升到子工程根——根上已有的旧副本属错位。
 - **文献全文：** PDF/HTML 实体一律进 `{lib_root}\references\<L1>\<L2>\`（命名、索引、指针契约见该库 `README.md`）；子工程 `ref\refer/` 只写 `DOI_*.md` 指针，`ref\citation/` 不放全文，`{lib_root}\lit-bank` 只存书目。
-- **终稿 / 控制台终表**留在子工程根。查阅入口用备忘录 HTML 的 `file:///` 链接（`My rule.md` §3）；`{memo_dir}` 不放快捷方式。不另存一份。
+- **终稿 / 控制台终表**留在子工程根。查阅入口用备忘录 HTML 的 `file:///` 链接（`zone-projects.md`「文件落点」）；`{memo_dir}` 不放快捷方式。不另存一份。
 - **已接受**的最终通稿（无刊名短码）留在子工程根；按刊格式化的再投稿不放根上，进 `ref\submission-*`（见 `manuscript-docx.md`「投稿包」「目标刊格式版」）。主人点名时，中间 xlsx 也可留在子工程根，勿擅自挪走。
 
 ### 投稿包（未被接受 vs 已接受）
