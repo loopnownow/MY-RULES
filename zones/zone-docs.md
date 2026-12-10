@@ -8,7 +8,7 @@ owns: [Z3, N2]
 # `{doc_root}` 区（资料库）
 - 中文称**资料库**；活根是 `{doc_root}` / `{lib_root}`（`_Library`，旧名 `_Docs`；原 `_library` 已摊平进本根）。三仓在 `{github_root}`，mem 在 `{mem_root}`。与 `{RAW}`（数据库）分区，勿混称。
 - 管：`{lib_root}` 各席、glossary 入口、资料库分桶、harvest 对象与布局、H1–H4、harvest 授权（§Z3）、ASCII 目录命名（§N2）。mem 查阅 → `My rule.md` §W3。
-- 管理权：内容、结构、harvest 耐久台账与 QC、检索 / 盘点归 Victor；harvest 仍由 00 调度，耐久抽取落入本根由 Victor 接收。→ `My rule.md` §7。
+- 管理权：内容、结构、harvest 耐久台账与 QC、检索 / 盘点归 Victor；harvest 仍由 00 调度，耐久抽取落入本根由 Victor 接收。→ `execution.md`「库管理 / 座位分层」。
 - 不管：批件与期刊池契约（→ `library-taxonomy.md`）；`{DEL}` 三档与新建禁区（→ `zone-del.md`）。
 
 # 1 先判 harvest 再定落点（H1–H4）
@@ -24,7 +24,7 @@ owns: [Z3, N2]
 - **抽完即搬（先吸收再搬）：** 迁夹机制、待定件处理与 `_keep-do-not-purge` 禁区 → `zone-del.md` §1。
 
 # 2 耐久层 vs 瞬态
-- **耐久**：成品稿、批件、索引、可复用数据 → 按 `My rule.md` §3 落点表，不进 `{DEL}`。
+- **耐久**：成品稿、批件、索引、可复用数据 → 按 `zone-projects.md`「文件落点」，不进 `{DEL}`。
 - **瞬态**：日志、截图、构建产物、缓存、仅用一次的一次性脚本 → 直接 `harvested`。功能相近且多次使用过的一次性脚本先按 §1 / §3 作 harvest 对象，抽完剩余件再进 `harvested`。
 - **指针壳（stub / redirect）属瞬态**：移动后若无活引用（脚本 / 配置 / 技能正文 / 外部 README 按旧路径打开），直接 absent，不留 stub，也不在 `{DEL}` 留副本；`MOVED.md` 只是惯例不是命名契约；确需保留时 ≤3 行，只写「旧路径 → 新位置」，并接受 `QC.md` §5 的 C11 扫描。
 - 判据：能否用现有材料 30 分钟内重建；能否用一段文字复述。二者皆可 → 瞬态。

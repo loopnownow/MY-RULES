@@ -7,7 +7,7 @@ owns: [Z1, Z2]
 
 # 子工程区
 - 管：阶段夹与课题名、阶段库管理、closeout、accepted 收工、archived 冷库（仍是冷库，不进阶段别名）、项目内文件落点、子工程约定、`settings.ini` 与 codes / skills 的调用口径。
-- 管理权：活阶段夹归 Aitee；`archived` 不独管。细则 → `My rule.md` §7。
+- 管理权：活阶段夹归 Aitee；`archived` 不独管。细则 → `execution.md`「库管理 / 座位分层」。
 - 不管：`ref\` 地图（→ `project-ref-layout.md`）；稿件硬闸（→ `manuscript-docx.md`）。
 
 ## 阶段夹与课题名
@@ -108,7 +108,22 @@ owns: [Z1, Z2]
 - 不预建空夹；同一 `<prefix_suffix>` 不重复。
 
 ## 文件落点
-交付表权威 → `My rule.md` §3。`ref\` 子目录 → 同仓 `project-ref-layout.md`。本表只补项目内差异，不复写 L0 落点表。
+本表是交付落点权威。`ref\` 子目录 → 同仓 `project-ref-layout.md`；下表为交付总表，其后只补项目内差异。
+
+| 产物 | 落点 |
+|---|---|
+| 最终交付（稿件 / 终表 / 报告） | 子工程根；无子工程且点名下载 → Downloads；否则 `{DEL}` |
+| 需查看件 / 在做项目的查阅入口 | `{memo_dir}` 不放 `.lnk`；查阅入口与原件不搬家、不另存 → `execution.md` |
+| 报告 / QC（HTML，中间） | 子工程 `ref\` 或阶段夹；否则 `{DEL}` |
+| DOCX 稿件 / XLSX 终表 | 子工程根；稿名见 `manuscript-docx.md`「SCI 稿件文件名」 |
+| 文献全文（PDF / HTML） | `{lib_root}\references\<L1>\<L2>\`（文件名见 `library-taxonomy.md`）；子工程 `ref\refer\` 只留 `DOI_*.md` 指针 |
+| 期刊池 / 批件 | `{lib_root}\journals\index.csv`；`{lib_root}\ethics\approvals\<L1>\<L2>\`（口径 `library-taxonomy.md`） |
+| 扫描参数 / 实验室参考范围 | `{lib_root}\scanner-registry\`；`{lib_root}\lab-ref-ranges\`（查找口径 `project-fact-lookup.md`） |
+
+- **单档 ≤1 GiB**；预计超限直接分 900 MiB 字节卷 + `分卷说明.md`，不先造大档再拆（细则 `zone-database.md`）。
+- 同一分析 `Results*.html` 与 `.xlsx` 冲突 → 以 HTML 为准并写明；清理旧稿 → §X2，长表口径按席位 `00_orchestrator` 的交付契约执行。
+
+项目内差异：
 
 | 种类 | 落点 |
 |---|---|
@@ -116,7 +131,7 @@ owns: [Z1, Z2]
 | 共享统计库 | `{code_modules}`。入口：`PYTHONPATH={CODES}` 后 `python -m modules.pipeline`。课题只指向该树，不在课题内再放 `modules\`。未获城城本人批准则不改该库；批准前须先列出详细条目。技能正文按细 ID 选型（席位 `02_data-processing`）；本仓只管代码。 |
 | 02 运维（整理 / 清洗 / 同步） | `{CODES}\tools\`（`{CODES}` + `tools/<group>/`；席位夹名不镜像 `02-…`/`03-…`；例：`tools\db-library\lab-align\`）。统计引擎与建模 CLI 在 `{CODES}`。 |
 | 参考包 / 锁定笔记 | 课题 `ref\`。运行键只在 `ref\settings.ini`。可选 `ref\project-state.yaml` 只记设计与稿件进度。 |
-| 现行分析数字 | `<project>/<endpoint>/`；成对比较再套 `<positive_display>_vs_<negative_display>/`。稿件活数字只来自该处 MY-CODES 当次落盘的结果件：agents / MY-CODES 产生的结果默认 PDF；人工从 HTML 界面手动统计时，结果仍默认 `Results*.html`（新写 `Results{subproject}.html`）。HTML 仍为界面 / 人工跑的产物与核对底稿。旧 `{endpoint}-results.html`、`results.html` 仍可读取。与 `.xlsx` 冲突以 HTML 为准（`My rule.md` §3）。**结果 HTML 不提升到子工程根**。agents / LLM 做子工程 / 项目统计、存在主数据时，以及 02 QC / advance，必须使用 MY-CODES：只认该题 `ref\settings.ini`、工程根目录数据，以及 `{code_modules}` 跑出的当次落盘结果件（该夹结果 PDF、`Results*.html` 及该次表图）。不得以 LLM / agents 手算、手拼，或课题内临时脚本的数字替代正式落盘。审稿（06）、核对、QC 文章、审稿回复（07），以及 02 base，可按 `{SKILLS}` 对应 base 做 LLM / agents 手算，仅用于核对与评阅；须对照正式结果，不得改正式数字，也不得作为新结果写入稿面。该库增改移见 `My rule.md` 授权表。 |
+| 现行分析数字 | `<project>/<endpoint>/`；成对比较再套 `<positive_display>_vs_<negative_display>/`。稿件活数字只来自该处 MY-CODES 当次落盘的结果件：agents / MY-CODES 产生的结果默认 PDF；人工从 HTML 界面手动统计时，结果仍默认 `Results*.html`（新写 `Results{subproject}.html`）。HTML 仍为界面 / 人工跑的产物与核对底稿。旧 `{endpoint}-results.html`、`results.html` 仍可读取。与 `.xlsx` 冲突以 HTML 为准。**结果 HTML 不提升到子工程根**。agents / LLM 做子工程 / 项目统计、存在主数据时，以及 02 QC / advance，必须使用 MY-CODES：只认该题 `ref\settings.ini`、工程根目录数据，以及 `{code_modules}` 跑出的当次落盘结果件（该夹结果 PDF、`Results*.html` 及该次表图）。不得以 LLM / agents 手算、手拼，或课题内临时脚本的数字替代正式落盘。审稿（06）、核对、QC 文章、审稿回复（07），以及 02 base，可按 `{SKILLS}` 对应 base 做 LLM / agents 手算，仅用于核对与评阅；须对照正式结果，不得改正式数字，也不得作为新结果写入稿面。该库增改移见 `zone-del.md`「位置授权矩阵」。 |
 | 课题 QC | 主 QC：`<project>/ref\qc.html`。外部 QC：`<project>/ref\qc-ext-*.html`（文件名不用 `qc.html`）。 |
 
 同夹多份稿件：留与当前 HTML 相符的最新一份；其余仅当用户要求才移入 `{DEL}`。
@@ -139,10 +154,10 @@ owns: [Z1, Z2]
 ## 子工程约定
 
 - 写入 `{doc_root}\` 须用户点名「进库」或「放 _Library」。
-- 最终 / 中间 / 临时落点与备忘录查阅入口 → `My rule.md` §3；旧版稿与中间件 → §X2。
+- 最终 / 中间 / 临时落点与备忘录查阅入口 → 本文件「文件落点」；旧版稿与中间件 → §X2。
 - 可复用脚本 → 统计引擎与建模 CLI 在 `{CODES}`（`modules/` + `model-validation/`），运维/加工脚本在 `{CODES}\tools\<group>\`（壳与索引在 `{DEL}`；例：`tools\db-library\lab-align\`）。长期规则/语料 → `{doc_root}` 相应层。
-- 根不留临时/草稿/一次性中间件（例外：现行在改稿 / 现行 `Vn`）。旧版稿与中间件落点 → §X2。`{code_modules}` 增改移见 `My rule.md` 授权表。
-- 数据课题根可留：`rawdata`、`derivatives`、`atlases`、索引/manifest、`ref`。`{doc_root}` 仅当点名「放 _Library」。默认从 `derivatives` 拷出要用的结果，原件留在原处。最终交付与不建 `0result\` → `My rule.md` §3。禁止再建 `0script\`（→ 总图退役禁建表）。
+- 根不留临时/草稿/一次性中间件（例外：现行在改稿 / 现行 `Vn`）。旧版稿与中间件落点 → §X2。`{code_modules}` 增改移见 `zone-del.md`「位置授权矩阵」。
+- 数据课题根可留：`rawdata`、`derivatives`、`atlases`、索引/manifest、`ref`。`{doc_root}` 仅当点名「放 _Library」。默认从 `derivatives` 拷出要用的结果，原件留在原处。最终交付与不建 `0result\` → 本文件「文件落点」。禁止再建 `0script\`（→ 总图退役禁建表）。
 - 同键终表合并为一张（一段说明，值列加前缀）。把原件移出子工程根须先同意。
 - 移脚本或文档前先搜 `import` / `addpath` / `settings.ini` / README。仍有未改引用则不移。移完后改路径与 `{doc_root}` 示例再测。
 - **改名 / 搬迁后的旧路径门**（与 `QC.md` R11 同方向，范围扩到项目数据件）：先扫描影响面，再定「改引用 / 留史证 / 回滚」，不允许先改目录、引用以后再说。数据件（csv / tsv / ini / py 等）当批改值，改前备份；活文档改指向，不留旧值；史证（交接单 / MOVED 台账 / changelog）可留旧值，但同句必须带标记词（`史证` / `旧布局` / `MOVED` / `已退役`）。通过标准：命中清单里只剩带标记词的史证行。

@@ -17,7 +17,7 @@ description: 技能库契约、按需加载、演进门、PR 与合并后部署�
 
 ## 2 按需使用
 
-先读 `<skill>/SKILL.md` 再只读其引用；路由 `00` → `02` → `03` → `05` → `06` → `07` → `00` QC（粗 ID = 执行座位）。细则→`00` 席。**索引边界**：技能正文一律按 `paths.yaml` 的 `{SKILLS}` 展开后的绝对路径直读；三仓在 `{github_root}`，不在 `{doc_root}` 下；勿依赖 Cursor 索引去「找」技能。管理权与 Lee 的整仓机械 CI 边界 → `My rule.md` §7。
+先读 `<skill>/SKILL.md` 再只读其引用；路由 `00` → `02` → `03` → `05` → `06` → `07` → `00` QC（粗 ID = 执行座位）。细则→`00` 席。**索引边界**：技能正文一律按 `paths.yaml` 的 `{SKILLS}` 展开后的绝对路径直读；三仓在 `{github_root}`，不在 `{doc_root}` 下；勿依赖 Cursor 索引去「找」技能。管理权与 Lee 的整仓机械 CI 边界 → `execution.md`「库管理 / 座位分层」。
 
 运行时只按 fine id（如 clean-data）选型；path 与 slug 仅用于定位实体；入口文件名固定为 SKILL.md；不得把目录名或展示名当作第二套运行时键。
 

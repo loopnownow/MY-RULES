@@ -30,7 +30,7 @@ up: My rule.md §6
 | R10 指针壳 | live 文件正文（去 frontmatter 与标题）非空行 ≤5 且只含 move/pointer 线索，或正文为空 → 立刻删；不接受 stub 长期存在 | `qc_rules.py` | 已机器 |
 | R11 活文档不陈旧 | `_DataBase` / `{doc_root}` 的 `目录说明.md` 与 README 里作为现行指令的绝对路径必须可解析（无停用根、无失效阶段指针）；计数与日期主张须与实盘一致；史证须同句带标记词 | `{doc_root}\test\structure_check.py` S30 + `audit_readme_counts.py` | 已机器（`{doc_root}` 侧）+ H2 人门 |
 | R12 备份垃圾不进阶段工程 | `*.bak` / `*.bk` / `~$*` / `- copy` / `副本` 不得留在阶段工程；旧配置与旧稿移 `ref\tmp\` 或 `{DEL}`，移动留台账 | `{doc_root}\test\structure_check.py` S32 | 已机器 |
-| R13 体量计量 | 计量 L0 ≤6000、其余 L1 ≤12000、总图 `workspace-layout.md` ≤3000（python `len`，全文）。`generated: true` 与 `aliases.yaml` 不计。输出始终打印字数表。现行已超目标的文件（C8 基线：`My rule.md`）只报告、不令门变红（D-8：体量是目标，略超不删实质、不假标 `generated: true`、不扩 ignore、不擅自抬高硬限）。新的非豁免超限仍失败。 | `qc_rules.py` | 已机器 |
+| R13 体量计量 | 计量 L0 ≤6000、其余 L1 ≤12000、总图 `workspace-layout.md` ≤3000（python `len`，全文）。`generated: true` 与 `aliases.yaml` 不计。输出始终打印字数表。体量是目标：略超不删实质、不假标 `generated: true`、不扩 ignore、不擅自抬高硬限；豁免名单为空（D-8）。非豁免超限即失败。 | `qc_rules.py` | 已机器 |
 | R14 锚点闭合 | 字母节号 `§W1` 等须有唯一 `**§ID**` 定义且与该文件 `owns:` 一致；形如某 md 加书名号标题、或「本文件」加书名号标题，须为对端标题；`up:` 可解析（文件名可含空格）；`routes:` 与 L0 §5 表「读」列本地 md 一致 | `qc_rules.py` | 已机器 |
 | R15 术语表 | L0 §4 必须有术语表（含「术语」及 `A` / `Adm` / `00`）。**不设「主人」失败门，不整词替换「主人」**（D-3，异于计划原文）。`aliases.yaml` 的 `terms:` 是词表不是禁用表。 | `qc_rules.py` | 已机器 |
 | R16 路径写法 | 代码块、URL、`file:///` 之外不得写正斜杠形式的 ref 路径（应写反斜杠）；盘符字面量仅出现在 L0 §4、`local-overlay.md`、`aliases.yaml` | `qc_rules.py` | 已机器 |

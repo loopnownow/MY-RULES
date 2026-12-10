@@ -329,7 +329,7 @@ L0_TARGET = 6000
 L1_TARGET = 12000
 OVERVIEW_TARGET = 3000
 # D-8: files already over target at C8. Measured and printed; do not fail. Pending owner confirmation.
-R13_GRANDFATHER = frozenset({"My rule.md"})
+R13_GRANDFATHER = frozenset()
 SUPPORT_FILES = frozenset({"README.md", "QC.md"})
 
 LETTER_ID_RE = re.compile(r"§\s*([A-Z]\d+)")

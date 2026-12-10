@@ -255,12 +255,12 @@ def test_r13_generated_exempt():
         assert not gates(run(tmp), "R13")
 
 
-def test_r13_grandfathered_l0_does_not_fail():
+def test_r13_oversize_l0_fails():
     with tempfile.TemporaryDirectory() as d:
         tmp = Path(d); build(tmp)
         write_my_rule(tmp, extra_body=("填充。" * 2500) + "\n")
         assert len((tmp / "My rule.md").read_text(encoding="utf-8")) > qc.L0_TARGET
-        assert not gates(run(tmp), "R13")
+        assert gates(run(tmp), "R13")
 
 
 def test_r14_broken_title_pointer():

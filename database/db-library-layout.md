@@ -45,6 +45,13 @@ up: zone-database.md
 - **门禁**：`_PHI` 是 `_` 前缀桶，不参与 S23 桶/叶后缀校验。`structure_check.py` **S25** 校验家族库/子库落点与库文件（`<family>db` / `<slug>db` / 冻结 `<family>db_6t`、库头 SQLite、按 `meta.kind` + `schema_version` 分派 5t 家族表 / 子库六类表、根级 `_DataBase` 下不得出现库桶（目标态不留 `dict`，机器门待另批））；**S26** 允许叶内 `<slug>db`；**S27** 确认 `__zip` 不收库文件。`verify_db.py` 先按 `schema_version` 分派：旧 core-6t 仍跑 D1–D22，5t 跑 D23–D45（含跨库 ATTACH）。建库 / 迁移前后仍须全门 PASS。
 - 细则（去重层级、5t/6t schema、`family_uid` 分配、QA 清单、重建命令、旧库对账）→ skill `db-library`。
 
+### PII 边界
+- 姓名 / 电话 / 身份证 / 地址的唯一合法落点是本机家族库 `_PHI\<family>db` 的 `id` 表；身份证与地址一并落该表也允许，但只限本机。
+- PHI 不进任何仓（`{RULES}` / `{SKILLS}` / `{CODES}` / 子工程库）、不进回执、不进聊天与备忘录；子工程库 `<slug>db` 恒为零 PHI。
+- 有 PHI 家族的跨库引用一律用 `family_uid`，不以姓名为键；SQLite 无跨库外键，父子一致性由 `verify_db` 的 ATTACH 检查承担。
+- 无 PHI 家族不建 `id` / `id_number`，家族级登记改用家族编码，子库在 `meta.family_code` 记所属家族；PHI 永不下沉子库。
+- DICOM 来源的 PHI、伪匿名标识与冲突判级 → `db-schema.md` §P2、§P3；字段清单见本文件 §5，D 码见 `db-gates.md`。
+
 ### 散表归并与表格入库
 
 - **触发**：家族根 / 叶根散落表格（同项目多份、`(n)` 版本、一簿多 sheet）需要「去重 → 对齐 → 合并成一个 Excel」或「入 `_PHI`」时。
