@@ -7,7 +7,7 @@ owns: [P2, P3]
 
 # 库表结构与 DICOM 映射
 - 管：项目业务表、`id` v2、`clin` v2、病理段、DICOM 来源的 PHI 映射（§P2）、伪匿名标识（§P3）。
-- 不管：PII 总闸（→ `My rule.md` §P1）；D 码与门禁码表（→ `db-gates.md`）；入表前清洗（→ `db-adjudication.md`）；家族桶与 `_PHI` 落点（→ `zone-database.md`）。
+- 不管：PII 总闸（→ `My rule.md` §P1）；D 码与门禁码表（→ `db-gates.md`）；入表前清洗（→ `db-adjudication.md`）；家族桶与 `_PHI` 落点（→ `db-library-layout.md`）。
 
 ### 项目业务表（`clin` + `_modules_<mod>` + `qc`；不再按长/宽各一限表）
 
@@ -124,4 +124,3 @@ D87 标准指纹 / D88 `dict` 覆盖 / D89 缩写合规 / D90 空值不挪位 / 
 - **§P3** 伪匿名标识（`ANON*` / `XXX` / `TEST` / 纯数字 / 单字符重复）不得当真名、不得据此合并身份；一头多姓名或一姓名多头各建身份并记 qc，不合并。
 - 像素内烧入的文字属无法自动剥离的 PHI，外发前须人工复核。
 - DICOM 头与院内名单冲突时以头为准并记 `qc(DICOM_NAME_CONFLICT)`。判级见 `db-gates.md` D56–D58。
-

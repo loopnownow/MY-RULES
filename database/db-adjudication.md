@@ -6,7 +6,7 @@ up: My rule.md §5
 
 # 入库判据与工程约束
 - 管：入库判据（数据清洗裁定）、入表前清洗口径、建库工程约束（改门禁 / 写 build 时逐条对照）。
-- 不管：建库契约与全局 `dict`（→ `db-build-contract.md`）；表结构与 `id` v2 / `clin` v2 / 病理段（→ `db-schema.md`）；D 码表（→ `db-gates.md`）；家族桶与台账（→ `zone-database.md`）。
+- 不管：建库契约与全局 `dict`（→ `db-build-contract.md`）；表结构与 `id` v2 / `clin` v2 / 病理段（→ `db-schema.md`）；D 码表（→ `db-gates.md`）；家族桶与台账（→ `db-library-layout.md`）。
 
 ## 1 入库判据（数据清洗裁定）
 
