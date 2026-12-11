@@ -43,7 +43,7 @@ aliases:
   # ── MY-CODES subdirectories (relative to {CODES}) ──────────────────
   code_modules: '{CODES}\modules'
   code_modules_imaging: '{CODES}\modules\imaging'
-  code_model_validation: '{CODES}\model-validation'
+  code_model_validation: '{CODES}\modules\validation'
   code_data_processing: '{CODES}\tools'
   code_clean_data: '{CODES}\tools\clean-data'
   code_preprocess_imaging: '{CODES}\tools\preprocess-imaging'
