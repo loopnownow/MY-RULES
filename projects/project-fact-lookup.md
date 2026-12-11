@@ -15,7 +15,7 @@ description: 开工、改稿、内审必查的课题事实：通讯作者、伦�
 |---|---|---|
 | 通讯作者邮箱 | Vault 条目「通讯作者 corresponding」 | 只取用；禁止写入 mem、本仓、技能、课题文件或聊天 |
 | 伦理号 | `{lib_root}\ethics\approvals-index.xlsx`（批件 PDF：`{lib_root}\ethics\approvals\<L1>\<L2>\`；申请原件随家族退役进 `{DEL}`，留存口径 `library-taxonomy.md` §3） | 以索引为准；与稿面不一致先报，禁止臆造或未授权改号 |
-| 伦理采集窗口 | 批件 PDF（`{lib_root}\ethics\approvals\<L1>\<L2>\`）上的批准日与载明采集起止（只印有效期 / 伦理期则用该有效期作批件窗口）；稿面含流程图。核对口径 `05_manuscript/base/write-paper/SKILL.md` § 伦理采集窗口核对 | 缺日期则报缺，不编造、不从稿面回填批件日期。与稿面不一致先报，不擅自改稿面时间；城城当轮裁定后按其书写 |
+| 伦理采集窗口 | 批件 PDF（`{lib_root}\ethics\approvals\<L1>\<L2>\`）上的批准日与载明采集起止（只印有效期 / 伦理期则用该有效期作批件窗口）；稿面含流程图。核对口径 `05_manuscript/base/write-paper/SKILL.md` § Ethics collection-window check | 缺日期则报缺，不编造、不从稿面回填批件日期。与稿面不一致先报，不擅自改稿面时间；城城当轮裁定后按其书写 |
 | 扫描序列参数 | `{lib_root}\scanner-registry\scanner-parameter-registry.xlsx` | 缺项（如翻转角、TI）标缺；查原始 DICOM 或机房协议；禁止跨课题移植 |
 | 实验室检查范围 | `{lib_root}\lab-ref-ranges\lab-reference-ranges.xlsx`（别名 `alias-map.tsv`） | 禁止用表 1 均数或 IQR 倒推正常值；国内与欧美区间分行；禁止编造上下限 |
 
