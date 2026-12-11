@@ -48,4 +48,4 @@ up: My rule.md §5
 
 ## 5 影像流程落点
 
-算法在 `{code_modules_imaging}`，入口在 `{code_preprocess_imaging}`；主链为 Python（ANTsPy 分割/配准，`antspyx` 见 MY-CODES 的 imaging extra）。旧 CAT12 / MATLAB 的 `.m` 脚本已退役至 `{DEL}\_by-function\`（preprocess-imaging 批），仓内不再保留。一例一配置（TR、丢卷、平滑、FD、协变量、推断、种子、GSR、滤波、回归列），路径只走别名，研究定义不改；fMRIPrep 为另开可选链。
+算法在 `{code_modules_fmri}`，入口在 `{code_preprocess_imaging}`；主链为 Python（ANTsPy 分割/配准，`antspyx` 见 MY-CODES 的 imaging extra）。旧 CAT12 / MATLAB 的 `.m` 脚本已退役至 `{DEL}\_by-function\`（preprocess-imaging 批），仓内不再保留。一例一配置（TR、丢卷、平滑、FD、协变量、推断、种子、GSR、滤波、回归列），路径只走别名，研究定义不改；fMRIPrep 为另开可选链。
