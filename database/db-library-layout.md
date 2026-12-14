@@ -28,8 +28,8 @@ up: zone-database.md
 - **构建收尾与边车**：缺 `目录说明.md` = 构建未完成，不是可选项；build 脚本收尾按模板写骨架（家族库写管什么 / 身份与登记表且不留 dict，无 PHI 家族写 `meta` / `ref_project` 且不留 dict / PHI 只在此处；子库写零 PHI / 时点口径 / 可选模态）。SQLite 边车 `<库>db-wal` 与 `-shm` 同在 = 库正被打开 / 未 checkpoint（构建中，放行）；只有 `-wal` 无 `-shm`、跨一次构建仍在 = 上次写坏残留，记 **P1**（S25/S26）。
 - **1+N：一库一工程**：每家族恰一个家族库 `<family>db`；每个子工程恰一个子库 `<slug>db`。短码 = 子工程 slug，靠 `ref_project` 与子库 `src` 区分，只表示项目归属，不是个体主索引；家族拆分时整树随 `<family>` 走。
 - **可独立处理**：家族库与子库可分别备份 / VACUUM；子库在 D28「零 PHI」通过后可单独外发，家族库含 PHI 一律不得外发。
-- **跨库唯一引用（有 PHI 家族）**：只靠 `family_uid`（形如 `ACN-000137`）。SQLite 无跨库外键，父子一致性由 `verify_db` 的 ATTACH 检查（D27/D34）承担。
-- **现役骨架（5t，有 PHI 家族，目标态）**：家族库实表 `meta` / `id` / `id_number` / `ref_project`（及既有 `ref_study` / `ref_batch` 若已建）；**不留 `dict` 表**，格式真源改读 `{RAW}\Family\dict.db`。子库实表 `meta` / `src` / `person` / `clin` / `_modules_<mod>`（有模态数据则 ≥1 张）/ `qc`（六类）不变。`id` / `id_number` 是唯一 PHI 落点；`person` 是**无 PHI 占位表**（`family_uid` / `subject_label` / `id_status`），不存姓名 / 身份证 / 电话 / 地址。
+- **跨库唯一引用（有 PHI 家族）**：只靠 `family_uid`（已发号形如 `ACN-000137`；本机此后新发形如 `AITOR_ACN-000137`，见 D24）。SQLite 无跨库外键，父子一致性由 `verify_db` 的 ATTACH 检查（D27/D34）承担。
+- **现役骨架（5t，有 PHI 家族，目标态）**：家族库实表 `meta` / `id` / `id_number` / `ref_project`（及既有 `ref_study` / `ref_batch` 若已建）；**不留 `dict` 表**，格式真源改读 `{RAW}\Family\dict.db`。子库实表 `meta` / `src` / `person` / `clin` / `_modules_<mod>`（有模态数据则 ≥1 张）/ `qc`（六类）不变。`id` / `id_number` 是库侧唯一 PHI 落点（项目 `PHI` 工作单见 §P1）；`person` 是**无 PHI 占位表**（`family_uid` / `subject_label` / `id_status`），不存姓名 / 身份证 / 电话 / 地址。
 - **机器门仍待另批**：现行 D23 / S25 仍按旧五表（含家族 `dict`）校验，本批不改 `gates.py` / `structure_check`。
 - **家族库表口径**：`id` 存姓名 / 电话 / 身份证 / 地址 / `family_uid`（`^[A-Z0-9_]+-\d{6}$`）；各类号走 `id_number(kind, value)`（住院号 / 门诊号 / 影像号 / 病理号 / 样本号）；变量词典改挂全局 `{RAW}\Family\dict.db`（`role='phi'` 只许 `scope='family'`，细则 `db-build-contract.md`）；`ref_project` 登记子库清单与 `db_rel_path` / `built_at` / `sha256`。
 - **无 PHI 家族用家族编码：** 家族库无 PHI 不建 `id` / `id_number` 身份表，家族库只留 `meta` / `ref_project`（不留 `dict`）；家族级登记改用家族编码（family code）+ `ref_project` 映射，子库在 `meta.family_code` 记所属家族编码，跨库引用用家族编码而非 `family_uid`；PHI 永不下沉子库。`id` / `id_number` / `family_uid` 及依赖它们的 D24 / D27 / D54 / D63 / D75 只约束有 PHI 家族。
@@ -46,8 +46,9 @@ up: zone-database.md
 - 细则（去重层级、5t/6t schema、`family_uid` 分配、QA 清单、重建命令、旧库对账）→ skill `db-library`。
 
 ### PII 边界
-- 姓名 / 电话 / 身份证 / 地址的唯一合法落点是本机家族库 `_PHI\<family>db` 的 `id` 表；身份证与地址一并落该表也允许，但只限本机。
+- 姓名 / 电话 / 身份证 / 地址在库侧的唯一合法落点是本机家族库 `_PHI\<family>db` 的 `id` 表；身份证与地址一并落该表也允许，但只限本机。项目侧例外见下条 `PHI` 工作单。
 - PHI 不进任何仓（`{RULES}` / `{SKILLS}` / `{CODES}` / 子工程库）、不进回执、不进聊天与备忘录；子工程库 `<slug>db` 恒为零 PHI。
+- **项目 `PHI` 工作单（§P1 例外）**：子工程根目录标准主数据 `{短码}.xlsx` 可另设一张不进统计的工作单 `PHI`，只存放该题患者的姓名、电话、身份证、地址。该工作单只留本机，不外发，不进任何仓、回执、聊天或备忘录。家族库 `_PHI` 仍是库侧身份落点。住院号、门诊号不因本条例外强制搬入 `PHI`。已有工程不自动增表或搬列，除非当轮点名。整本锁定后的快照若含 `PHI`，按同样口径只留本机。
 - 有 PHI 家族的跨库引用一律用 `family_uid`，不以姓名为键；SQLite 无跨库外键，父子一致性由 `verify_db` 的 ATTACH 检查承担。
 - 无 PHI 家族不建 `id` / `id_number`，家族级登记改用家族编码，子库在 `meta.family_code` 记所属家族；PHI 永不下沉子库。
 - DICOM 来源的 PHI、伪匿名标识与冲突判级 → `db-schema.md` §P2、§P3；字段清单见本文件 §5，D 码见 `db-gates.md`。
