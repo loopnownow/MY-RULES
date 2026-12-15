@@ -12,6 +12,7 @@
 | 脚本 | 用途 | 用法 |
 |---|---|---|
 | `run_three_repo_checks.py` | 依次跑 RULES / SKILLS / MY-CODES 各自检查并输出合并结果；只读 | `python -B tools/qc/run_three_repo_checks.py [--mock-root [dir]] [--with-golden] [--skip-rules\|--skip-skills\|--skip-codes] [--allow-missing-siblings]` |
+| `check_dsh_junctions.py` | 只读校验本机 DSH skill junction 是否覆盖 registry 的 LIVE fine ids / local_packs 及既有四类入口，并核对目标；需 PyYAML | `python -B tools/qc/check_dsh_junctions.py [--skills-root <dir>] [--dsh-skills <dir>] [--allow-extra]` |
 | `grepfile.py` | 按正则递归 grep 文件（本机 grep 偶发吞输出时用它） | `python -B tools/qc/grepfile.py <dir> <regex> [ext...]`；正则里不要写交替符（PowerShell 传参会出问题），分开跑 |
 | `scope_check.py` | AST 作用域自查：找「用了 `pd.`/`np.` 但该作用域没 import」这类 `NameError` 隐患 | `python -B tools/qc/scope_check.py <dir> [别名…]`（默认 `pd np plt os sys json re`） |
 | `check_html.py` | 标签配平检查（返回 `OK [] []` 或缺失/多余列表） | `python -B tools/qc/check_html.py <file.html>` |
