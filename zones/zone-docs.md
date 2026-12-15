@@ -34,9 +34,9 @@ owns: [Z3, N2]
 - **城城标记：** Word 中作者标记 **A** 下的订正和批注是重要 harvest 对象（只抽标记，不抽全文）。各席展示名与 `DSH` / `Cline` 不是城城本人，不当作业主标记来抽。不得新写 **Adm**。既有稿面的 `w:author` 一律不回改。
 - **多次使用的一次性脚本：** 功能相近、已被多次使用的一次性脚本是重要 harvest 对象（抽可复用做法、接口与陷阱，提案进 MY-CODES，不把整树脚本写入技能）。仅用一次、无复用价值的修补脚本不当对象。
 - **三桶**：规则候选、技能候选、不抽（→ `harvested`）。
-- 轨道可以是现行 fine id、去向类（规则 / `{doc_root}` 活夹 / 代码）或待定，不预先定技能；不新造 fine id。细 ID 仍是执行座位；库夹是去向类。待定 ≠ H2：有可复用做法但无现行 fine id、也无现成去向类的，记待定，不因缺细 ID 判 H2 丢掉。没有 `vocab` 细 ID 的 glossary 条目以 `glossary` 为去向，不自造细 ID。一份材料可同时进细 ID（做法）和库夹（可复用条目）。抽与 promote 分离，promote 走 `skills.md` §5。
+- 轨道可以是现行 fine id、去向类（规则 / `{doc_root}` 活夹 / 代码）或待定，不预先定技能；不新造 fine id。细 ID 仍是执行座位；库夹是去向类。待定 ≠ H2：有可复用做法但无现行 fine id、也无现成去向类的，记待定，不因缺细 ID 判 H2 丢掉。glossary 条目以 `glossary` 为去向，不自造细 ID（`vocab` 是 local pack，不是 fine id）。一份材料可同时进细 ID（做法）和库夹（可复用条目）。抽与 promote 分离，promote 走 `skills.md` §5。
 - **快照不保留**：只收正文 + `MANIFEST.tsv` + `evidence\` + `tools\`；实体镜像不进 `{doc_root}`。
-- **轮次工作目录**落 `{DEL}\harvest-park\rounds\<YYYYMMDD><letter>-<slug>\`（必含 `HARVEST-*.md` / `INDEX.md` / `MANIFEST.tsv` / `evidence\`；`tools\` 可选）。不在 `{doc_root}\harvest\` 下建 `rounds\` 或 lane 活层，也不把 `harvest\rounds` + `by-fine-id` 写成活 SSOT。一次 harvest 可有多条轨道；轨道为现行 fine id（`registry.yaml`，今日 22 个，只作分类列与文件名，不建目录）、去向类、或待定。
+- **轮次工作目录**落 `{DEL}\harvest-park\rounds\<YYYYMMDD><letter>-<slug>\`（必含 `HARVEST-*.md` / `INDEX.md` / `MANIFEST.tsv` / `evidence\`；`tools\` 可选）。不在 `{doc_root}\harvest\` 下建 `rounds\` 或 lane 活层，也不把 `harvest\rounds` + `by-fine-id` 写成活 SSOT。一次 harvest 可有多条轨道；轨道为现行 fine id（`registry.yaml`，只作分类列与文件名，不建目录）、去向类、或待定。
 - 收集标准 → `skills.md` §3；轮次台账 `{doc_root}\harvest\LEDGER.tsv`（一行一轮，属耐久层，不进 `{DEL}`）。`by-fine-id` 笔记只落 `{DEL}`（§N1）。内容吸收进规则 / 技能 / 资料库后再抽完即搬，其后轮次目录可由主人删除。
 
 # 4 **§Z3** harvest 授权范围
@@ -54,7 +54,7 @@ owns: [Z3, N2]
 须当轮点名「进库」或「放 _Library」才写；默认禁 mkdir。mem 已不在本根下（`{mem_root}`；`My rule.md` §2）。
 活去向夹（harvest 去向类，不新造 fine id；写入仍须「进库」/「放 _Library」或「进skills」）：
 - `ethics\`：伦理耐久条目（`ethics\approvals\`：已批批件 PDF+索引）
-- `glossary\`：写作语料 / 词表条目（无 `vocab` 细 ID 时以此为去向，不自造细 ID）
+- `glossary\`：写作语料 / 词表条目（以此为去向，不自造细 ID；`vocab` 是 local pack）
 - `authors\`：作者名册（文稿首页信息；含原研究生培养名册）
 - `journals\`：期刊池、投稿 prior
 - `lab-ref-ranges\`：实验室参考范围
