@@ -57,7 +57,7 @@
 
 ## 开发辅助（`tools/`）
 
-- **只读检查器**（`tools/qc/`）：不联网、不写盘、不进交付物。`grepfile.py`、`scope_check.py`、`check_html.py`、`smoke_page.js`。
+- **只读检查器**（`tools/qc/`）：不联网、不写盘、不进交付物。`grepfile.py`、`scope_check.py`、`check_html.py`、`smoke_page.js`、`check_dsh_junctions.py`。
 - **生成器**（`tools/gen/`）：写盘，受 §W1 约束，须当轮点名。`extract_inline.py`、`fill_start_placeholders.py`、`sync_project_page.py`。
 
 用哪个、何时跑，以及改 `project.html` 的固定步骤 → `tools/README.md`。
@@ -69,6 +69,9 @@ python -B check_paths.py --check   # R4：RULES 不写 SKILLS 具体文件；席
 python -B qc_rules.py              # R1–R3、R5–R7、R9、R10、R13–R17：路由闭合、正文无史、旧名唯一、无副本、头字段、行长、节号、指针壳、体量、锚点、术语表、路径写法、D 码表
 python -B -m pytest -q tests       # 门的负向用例（改规则时必跑）
 python -B tools/qc/run_three_repo_checks.py --mock-root   # 三仓合并检查（只读；CI 无实盘时用 mock root）
+python -B tools/qc/check_dsh_junctions.py   # 本机 DSH junction vs registry（需 PyYAML）
 ```
 
-R4 需要本机同时克隆兄弟仓 MY-SKILLS（默认与本仓同级，或设 `SKILLS_ROOT` / `MY_SKILLS`）。`check_paths.py` 缺技能根默认 fail loud（exit 1），除非 `--allow-missing-skills`；`qc_rules.py` 的判据与豁免见 [QC.md](<core/QC.md>)。GitHub Actions（`.github/workflows/ci.yml`）在每条 push / PR 上跑 `check_paths.py --check`、`qc_rules.py` 与 `tests/`。R15 不禁「主人」、R13 对已超目标的文件只报告不失败，均异于计划原文（D-3 / D-8）。
+R4 需要本机同时克隆兄弟仓 MY-SKILLS（默认与本仓同级，或设 `SKILLS_ROOT` / `MY_SKILLS`）。`check_paths.py` 缺技能根默认 fail loud（exit 1），除非 `--allow-missing-skills`；`qc_rules.py` 的判据与豁免见 [QC.md](<core/QC.md>)。
+
+GitHub Actions（`.github/workflows/ci.yml`）在每条 push / PR 上跑 `check_paths.py --check`、`qc_rules.py` 与 `tests/`；`.github/workflows/three-repo.yml` 每周及手动跑完整三仓 runner（含 MY-CODES pytest）。R15 不禁「主人」、R13 对已超目标的文件只报告不失败，均异于计划原文（D-3 / D-8）。
