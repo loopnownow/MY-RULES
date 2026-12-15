@@ -15,7 +15,6 @@ jobs:
     env:
       PYTHONUTF8: "1"
       PYTHONIOENCODING: utf-8
-      MY_CODES: ${{ runner.workspace }}/MY-CODES
     steps:
       - uses: actions/checkout@v5
       - name: checkout sibling repos
@@ -38,4 +37,6 @@ jobs:
           Set-Location "$env:RUNNER_WORKSPACE\MY-CODES"
           python -m pip install "scikit-learn<1.8" -e ".[test]"
       - name: three-repo checks
+        env:
+          MY_CODES: ${{ runner.workspace }}/MY-CODES
         run: python -B tools/qc/run_three_repo_checks.py --mock-root
