@@ -37,7 +37,7 @@ description: 技能库契约、按需加载、演进门、PR 与合并后部署�
 Live bodies SSOT = MY-SKILLS in-repo `NN_slug/base/`。不得在别处再建第二棵技能树、挂载缓存树或整树副本。外挂挂载（MOUNTED / PROPOSED / REFERENCE 与包缓存溯源）已正式废除；全部细 id 均在仓内（source: my-skills）。禁止对任何旧缓存路径 `robocopy /MIR` 或重建包字节。
 
 
-**写作语料席位（证据，非判据）**：`GLOSSARY_ROOT` = `{lib_root}\glossary`。口径与 glossary README 对齐为 **四层**（`words` / `sentences` / `paragraphs` + `sections` 指针页）+ `index.csv`；`banks\` 只作证据。语料判据归细 ID `vocab`（席位 `05_manuscript`，含具名 advanced），Rules 只留短指针。
+**写作语料席位（证据，非判据）**：`GLOSSARY_ROOT` = `{lib_root}\glossary`。口径与 glossary README 对齐为 **四层**（`words` / `sentences` / `paragraphs` + `sections` 指针页）+ `index.csv`；`banks\` 只作证据。语料判据归 local pack `vocab`（席位 `05_manuscript`，含具名 advanced），Rules 只留短指针。
 
 ## 5 MY-SKILLS 仓流程
 
