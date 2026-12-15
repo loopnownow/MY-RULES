@@ -155,7 +155,7 @@ owns: [Z1, Z2]
 
 - 写入 `{doc_root}\` 须用户点名「进库」或「放 _Library」。
 - 最终 / 中间 / 临时落点与备忘录查阅入口 → 本文件「文件落点」；旧版稿与中间件 → §X2。
-- 可复用脚本 → 统计引擎与建模 CLI 在 `{CODES}`（`modules/` + `model-validation/`），运维/加工脚本在 `{CODES}\tools\<group>\`（壳与索引在 `{DEL}`；例：`tools\db-library\lab-align\`）。长期规则/语料 → `{doc_root}` 相应层。
+- 可复用脚本 → 统计引擎与建模 CLI 在 `{CODES}`（`modules/` + `modules/validation/`），运维/加工脚本在 `{CODES}\tools\<group>\`（壳与索引在 `{DEL}`；例：`tools\db-library\lab-align\`）。长期规则/语料 → `{doc_root}` 相应层。
 - 根不留临时/草稿/一次性中间件（例外：现行在改稿 / 现行 `Vn`）。旧版稿与中间件落点 → §X2。`{code_modules}` 增改移见 `zone-del.md`「位置授权矩阵」。
 - 数据课题根可留：`rawdata`、`derivatives`、`atlases`、索引/manifest、`ref`。`{doc_root}` 仅当点名「放 _Library」。默认从 `derivatives` 拷出要用的结果，原件留在原处。最终交付与不建 `0result\` → 本文件「文件落点」。禁止再建 `0script\`（→ 总图退役禁建表）。
 - 同键终表合并为一张（一段说明，值列加前缀）。把原件移出子工程根须先同意。
