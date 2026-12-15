@@ -4,7 +4,7 @@
 
 入口永远是 `My rule.md` §5 / `routes:` 路由表：先认触发，再读专题。三仓互指只用别名，不复制正文。
 
-## 文件结构（25 个）
+## 文件结构
 
 根目录只留 L0、`README.md`、`paths.yaml`（活路径别名 SSOT）、`aliases.yaml`（旧名档案）和两道门脚本（`check_paths.py`、`qc_rules.py`）。L1 / 支撑正文按功能分五个夹；文件名不变，正文反引号引用与 `My rule.md` §5「读」列仍只用文件名。
 
@@ -20,8 +20,8 @@
 | `core/` | `local-overlay.md` | L1 | 本机覆盖层只收紧、路径与授权分工、冲突先报再执行 | 别名表 → `paths.yaml` |
 | `core/` | `network-security.md` | L1 | 网段红线、敏感外发、代理、留痕 | 不写执行步骤 |
 | `core/` | `skills.md` | L1 | 技能仓读边界、按需加载、演进、MY-SKILLS PR | fine-id 路由在技能仓，不在此 |
-| `core/` | `QC.md` | 支撑 | 规则门 R1–R12、频率、失败处置、豁免 | 技能树 QC → `skills.md` §6 |
-| `core/` | `run-receipt.md` | L1 | 统一运行回执字段（任务 / 细 ID / 代码版本 / 配置哈希 / 种子 / 输入版本 / 产物清单）；第一阶段只记录 | 不加门禁 |
+| `core/` | `QC.md` | 支撑 | 规则门 R1–R17、频率、失败处置、豁免 | 技能树 QC → `skills.md` §6 |
+| `core/` | `run-receipt.md` | L1 | 统一运行回执字段（任务 / 细 ID / 代码版本 / 配置哈希 / 种子 / 输入版本 / 产物清单）与 v0.2 运行时门禁 | 判据/失败语义 → `run-receipt.md`；规则仓静态门 → `QC.md` |
 | `zones/` | `zone-docs.md` | L1 | harvest 对象与布局、H1–H4、harvest 授权（§Z3）、`{doc_root}` 分桶、目录命名（§N2） | 批件 / 期刊池 → `library-taxonomy.md` |
 | `zones/` | `zone-database.md` | L1 | `{RAW}` 落点、家族分桶、`_` 非课题分支、`_grants` / `_reviews` | 家族桶 / 家族库 / 散表归并 / 台账 → `db-library-layout.md` |
 | `zones/` | `zone-projects.md` | L1 | 阶段夹、closeout、accepted 收工、archived 冷库、项目内落点、子工程约定 | `ref\` 地图 → `project-ref-layout.md`；稿件硬闸 → `manuscript-docx.md` |
@@ -41,18 +41,19 @@
 | 仓 | 放什么 | 不放什么 |
 |---|---|---|
 | **MY-RULES**（本仓） | 运营政策：布局、落点、新建禁区、网络红线、技能库契约、`ref\` 地图 | 专业技能正文、可运行代码 |
-| **MY-SKILLS** | 专业技能：`NN_slug/base/` + `advanced/` + `qc/`（正文 SSOT） | 重分析 / 清洗 / 建模代码；患者数据 |
-| **MY-CODES** | 可运行代码：`modules/` + `model-validation/` + `tools/` | 技能正文；课题配置；患者数据 |
+| **MY-SKILLS** | 专业技能：`NN_slug/base/` + `advanced/` + `qc/`（正文 SSOT） | 可运行代码；患者数据 |
+| **MY-CODES** | 可运行代码（全席位）：`modules/` + `modules/validation/` + `tools/` | 技能正文；课题配置；患者数据 |
 
 判据：**经常用的运营规则进 RULES，专业技能进 SKILLS，能跑的脚本进 MY-CODES。**
 一句话以上、每次开工都要看的写 RULES；只在特定席位上展开的写法写 SKILLS；要 `python` 跑起来的进 MY-CODES。
+代码归属：`{CODES}` 内容、结构与 QC 归 Loopnow（02 为默认编码席位）；席位分工 → `core\execution.md` §6。
 
 ## 维护
 
 - 改规则：三仓流程 → §S2（`My rule.md`）。
 - 提交前跑 `python -B check_paths.py --check`；规则门与频率见 `QC.md`。
 - `aliases.yaml` 是旧名唯一来源，正文不写旧名；变更理由写进 PR 正文，仓内不留史。
-- 技能侧英文镜像只作运行期读本，冲突以本仓中文版为准。镜像文件须带 `rules-mirror-of` 头：全文镜像由 `check_paths.py` 的 F15 比对中文源 sha256 前 8 位；指针镜像标 `pointer` 并指向中文源。
+- 技能侧只保留运行期索引镜像（`rules-mirror-of` 头，必需的清单见 `check_paths.py` 的 `REQUIRED_MIRRORS`）；F15 校验源文件存在，并核对哈希或 pointer 指向。技能正文以 `{SKILLS}` 英文版为准，规则正文以本仓中文版为准。
 
 ## 开发辅助（`tools/`）
 
@@ -70,4 +71,4 @@ python -B -m pytest -q tests       # 门的负向用例（改规则时必跑）
 python -B tools/qc/run_three_repo_checks.py --mock-root   # 三仓合并检查（只读；CI 无实盘时用 mock root）
 ```
 
-R4 需要本机同时克隆兄弟仓 MY-SKILLS（默认与本仓同级，或设 `SKILLS_ROOT` / `MY_SKILLS`）。`check_paths.py` 缺技能根默认 fail loud（exit 1），除非 `--allow-missing-skills`；`qc_rules.py` 的判据与豁免见 [QC.md](<core/QC.md>)。GitHub Actions（`.github/workflows/ci.yml`）在每条 push / PR 上跑 `check_paths.py --check`、`qc_rules.py` 与 `tests/`。`qc_rules.py` 的判据与豁免见 [QC.md](<core/QC.md>)。R15 不禁「主人」、R13 对已超目标的文件只报告不失败，均异于计划原文（D-3 / D-8）。
+R4 需要本机同时克隆兄弟仓 MY-SKILLS（默认与本仓同级，或设 `SKILLS_ROOT` / `MY_SKILLS`）。`check_paths.py` 缺技能根默认 fail loud（exit 1），除非 `--allow-missing-skills`；`qc_rules.py` 的判据与豁免见 [QC.md](<core/QC.md>)。GitHub Actions（`.github/workflows/ci.yml`）在每条 push / PR 上跑 `check_paths.py --check`、`qc_rules.py` 与 `tests/`。R15 不禁「主人」、R13 对已超目标的文件只报告不失败，均异于计划原文（D-3 / D-8）。
