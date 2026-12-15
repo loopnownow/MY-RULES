@@ -38,6 +38,10 @@ up: My rule.md §6
 
 项目数据件（csv / tsv / ini / py 等）的旧路径门与 R11 同方向，范围见 `zone-projects.md` 子工程约定中的旧路径门；R11 机器点仍只覆盖 `_DataBase` / `{doc_root}` 的说明与 README。
 
+**R2 三仓口径：** MY-RULES、MY-SKILLS、MY-CODES 的 live 指令正文均不记录变更史。历史只留在 CHANGELOG、审计日志、tests、INTAKE / THIRD_PARTY / NOTICE / 许可证、证据与数据记录。当前流程动词（harvest 的 absorb / promote、id lifecycle 的 absorption）不按历史词处理；六本 verify-refs 手册保留原样。
+
+SKILLS / CODES 的 live 历史词与变更号由各自 `test_history_policy.py` 守。
+
 # 3 失败处置
 - 先修到过门；不能过门就改规则，但**须用户点头**。
 - 不得用 skip / archived 绕过，不得把未跑说成通过；报绿必须附命令与输出。
