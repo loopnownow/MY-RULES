@@ -56,8 +56,18 @@ description: 库分类 L1/L2、文献三库与其它根席分工、批件与期�
 - 一文一文件；`index.csv` 列保持现有（`doi,pmid,l1,l2,rel_path,sha256,source_project,fetched_at,notes`），`rel_path` 随文件名。
 - **自本条生效起新入库按此命名**。库中已按旧规则（仅 DOI、无年份前缀）保存的文件**不自动改名**；批量重命名并更新 `index.csv` 的 `rel_path` 须当轮点名。
 
-子工程侧：`ref\refer\` 只放**文献指针**（`DOI_*.md`，`fulltext:` 指向 `{lib_root}\references`）+ NLM 引用与摘要列表 + 写作参考；
+子工程侧：`ref\refer\` 只放**文献指针**（`DOI_*.md` / `NOID_*.md`，`fulltext:` 指向 `{lib_root}\references`）+ NLM 引用与摘要列表 + 写作参考；核对痕迹与替换状态见 `project-ref-layout.md`「核对过的文献痕迹」。
 `ref\citation\` 放**审计台账 + 期刊/候选刊**（见 `project-ref-layout.md`）。
+
+### references 全文保留
+
+下列三类核对过的文献保留 PDF 全文在 `{lib_root}\references`（一文一份）：
+
+- 最新诊断标准 / 国际指南：`references\guidelines\<L1|other>\`
+- 近 5 年相关研究：按临床专科 `references\<L1>\<L2>\`；近 5 年按核对当日往前推
+- 本课题组研究（金山医院）：按临床专科 `references\<L1>\<L2>\`，不另建课题组夹；书目可记在 `lit-bank\index.csv`，层标 `fsk`
+
+被替换或从文献表拿掉，不构成从库里拿掉 PDF 的理由。其他只核对过、但不属于这三类的文献，子工程留指针即可，不要求为此补 PDF。
 
 ## 3 ethics 批件契约
 
