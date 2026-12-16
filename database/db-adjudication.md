@@ -65,12 +65,14 @@ up: My rule.md §5
 - **入口层值域**：`Sex` = `Male` / `Female` / `Missing`；`Split` = `train` / `test`；二分类 = `Positive` / `Negative` / `Missing`；`Smoking` = `Never` / `Former` / `Current` / `Missing`；DB 存量 `M` / `F` / `U`、`0` / `1`、`training` 继续接受，映射记 `meta`；新入口值只用 v1。
 - **IHC 与 reader**：IHC 任一 `+`（含 1+ / 2+ / 3+）记 `Positive`，`-` / 阴性 / 未见记 `Negative`，未查 / 未做 / 空记 `Missing`；空白 IHC 不得当 `Negative`。人工读值在 `meta.reader` 记 `doctor`，仪器读记 `instrument`，未知留空。
 - **缺值**：定性列写 `Missing`、数值列留空 / NULL，一列一域；插补前先把字面 `Missing` 当缺值，不当类别；缺失 20–50% 仍须问主人，禁静默插补。
-- **`>50%` 弃列**：只在分析入口层对严格 `>50%` 缺失的列弃用；有 `Split` 按 `train` 算，否则全分析队列；`Patient_ID` / `Split` / `Group` / 结局 / 时间列永不弃；弃列回执为流水线 `ref\qc_missingness_drop.json`（列名 + 缺失率），流水线不得改写输入工作簿，release / QC 步骤把弃列与缺失率镜像进工作簿 `meta` / `qc`，`cox_source` 源框同口径弃列；源文件与子库保留，`clean-data` 底座不删列；历史项目不批量改，除非当轮点名迁移。
+- **`>50%` 弃列**：只在分析入口层对严格 `>50%` 缺失的列弃用；有 `Split` 按 `train` 算，否则全分析队列；`Patient_ID` / `Split` / `Group` / 结局 / 时间列永不弃；弃列回执为流水线 `ref/qc_missingness_drop.json`（列名 + 缺失率），流水线不得改写输入工作簿，release / QC 步骤把弃列与缺失率镜像进工作簿 `meta` / `qc`，`cox_source` 源框同口径弃列；源文件与子库保留，`clean-data` 底座不删列；历史项目不批量改，除非当轮点名迁移。
 - **单位与小数位**：值以 SI 存；试剂依赖换算（D-dimer FEU/DDU、troponin 等）停列送审，禁静默换算；小数位 0–2 按项设定，整数项目 / 量表 0。
 - **派生列**：库保留原始输入；派生列记 `role=derived` 与公式，不双存；源只有派生值时按原值保留，不造输入；统计量 / 分析产物不入库（`NLR` / `PLR` = `lab.nlr` / `lab.plr`，`unit=ratio`）。
 - **库压缩删列**：只删可证无用列：全空 / 恒值 / 纯重复或别名 / 统计量或汇总 / 纯标识（已移 `phi` 或 id）/ 可由现有输入重算；逐列记 `qc`，确认无用才删，禁批量删（D42）。
-- **抽取规则**：正则规则只存全局 `dict` 的 `extract_rule`，每题 `meta` 只记 run id / snapshot sha / conversions / overrides applied；每条规则至少 1 个正例 + 1 个负例 fixture。
-- **抽取流水线**：docx / txt / pdf → 归一（先上标、NFKC、µ / μ / u、全半角、空白）→ 标签锚定 regex（命名组 value / unit / op / qualifier）→ 数值解析（千分位、比较符、区间、±）→ 单位换算 → 按 dict.decimals 取整 → 枚举映射 → 合理性检查 → 暂存（`extract_run` / `extract_hit` / `extract_review`）→ 复核 → `extract_apply` 写入 `cln`；不得直写 `cln`。
+- **规范定义层**：全局 `dict` 的 `canonical_item` 按 `canonical_id` 给标准名、`unit_si`、`decimals`、`enum_id`、簇、状态、版本与来源；抽取配置先聚合项目 / 家族 / stage 的 `dict` 行，缺处回退该定义层，标准元数据不再写进代码；活跃规则的 `canonical_id` 须有定义，数值规则须有单位与小数位，枚举规则须有 `enum_set`，每个定义须有至少一条活跃规则与 fixture。
+- **抽取规则**：正则规则只存全局 `dict` 的 `extract_rule`，每题 `meta` 只记 run id / snapshot sha / conversions / overrides applied；每条规则至少 1 个正例 + 1 个负例 fixture；旧规则 v2 支持 HIS 的 `label` / 项目代码 / 值三行版式，病案首页模板字段带上下文 guard。
+- **抽取流水线**：docx / txt / pdf → 归一（先上标、NFKC、µ / μ / u、全半角、空白）→ 标签锚定 regex（命名组 value / unit / op / qualifier）→ 数值解析（千分位、比较符、区间、±）→ 单位换算 → 按 dict.decimals 取整 → 枚举映射 → 合理性检查 → 暂存（`extract_run` / `extract_hit` / `extract_review`）→ 复核 → `extract_apply` 写入 `cln`；不得直写 `cln`；暂存模块另见 `db-schema.md`。
+- **别名歧义**：`item_alias` 一处多指向不自动回填；eGFR（肾）与 EGFR（病理 / 分子）按上下文标签区分，NLR / PLR 只作派生项（`lab.nlr` / `lab.plr`，`role=derived`，`unit=ratio`），错误旧别名移除或降优先级；项目列裁决记 `dict.status` / `description`。
 - **抽取边界**：排除参考区间、mean±SD / CI、Table 1 汇总；`未查 / 未做 / not reported` 不作测量值抽取（IHC 仍记 `Missing`）；`<` / 删失值默认禁写，`allow_censored` 才可用；`未见` = `Negative`，`未查 / 未做` = `Missing`。
 - **CJK 例外**：库内业务值仍 ASCII；仅 extract 相关表（`item_alias` 别名、`extract_rule` 正则、`enum_map` 枚举源值、`extract_fixture` 文本、`extract_override` 覆写）许 CJK。
 
@@ -98,7 +100,7 @@ up: My rule.md §5
 
 ## 契 12 数据标准 v1（库侧）
 
-- **v1 库侧**：分析入口层弃严格 `>50%` 缺失列（有 `Split` 按 `train`，否则全队列），保护 `Patient_ID` / `Split` / `Group` / 结局 / 时间列；弃列回执 `ref\qc_missingness_drop.json`，流水线不改输入工作簿，release / QC 步骤镜像进工作簿 `meta` / `qc`，`cox_source` 同口径弃列；源与库保留；库压缩只删可证无用列（全空 / 恒值 / 纯重复 / 统计量 / 纯标识 / 可重算），逐列记 `qc`，D42 记录 + 确认后删
+- **v1 库侧**：分析入口层弃严格 `>50%` 缺失列（有 `Split` 按 `train`，否则全队列），保护 `Patient_ID` / `Split` / `Group` / 结局 / 时间列；弃列回执 `ref/qc_missingness_drop.json`，流水线不改输入工作簿，release / QC 步骤镜像进工作簿 `meta` / `qc`，`cox_source` 同口径弃列；源与库保留；库压缩只删可证无用列（全空 / 恒值 / 纯重复 / 统计量 / 纯标识 / 可重算），逐列记 `qc`，D42 记录 + 确认后删
 - **续**：库留输入的派生列 `role=derived` 不双存，`NLR`/`PLR` = `lab.nlr`/`lab.plr`（`unit=ratio`），统计 / 分析产物不入库；SI 存值，`meta` 记换算审计，`dict` 记规范，`decimals` 0–2；多结局用 `meta.outcome_candidate` + `OUTCOME_COLS` 运行时选择且所选须标记、不作预测变量；`LABEL_COL` 退役，ID 即标签列。
 
 ## D93–D99 实测基线

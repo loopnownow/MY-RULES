@@ -31,7 +31,7 @@
 | `database/` | `db-schema-identity.md` | L1 | `id` v2、`clin` v2 头部、病理段、D87–D92 门禁 | PII 总闸 → `My rule.md` §P1；入表清洗 → `db-adjudication.md`；D 码 → `db-gates-data.md` |
 | `database/` | `db-build-contract.md` | L1 | 建库契约（契 1–10、律 1–5）、全局 dict、目录目标态 | 表结构 → `db-schema.md` / `db-schema-identity.md`；D 码 → `db-gates.md` / `db-gates-data.md`；落点 → `zone-database.md` / `db-library-layout.md` |
 | `database/` | `db-gates.md` | L1 | 库门禁码表 D1–D75（手写口径） | D87–D105 → `db-gates-data.md`；表结构 → `db-schema.md` |
-| `database/` | `db-gates-data.md` | L1 | 库门禁码表 D87–D105（含数据标准 v1 的 D100–D105；D93–D105 多为 report-only） | D1–D75 → `db-gates.md`；表结构 → `db-schema.md` / `db-schema-identity.md` |
+| `database/` | `db-gates-data.md` | L1 | 库门禁码表 D87–D106（含数据标准 v1 的 D100–D106；D93–D105 多为 report-only） | D1–D75 → `db-gates.md`；表结构 → `db-schema.md` / `db-schema-identity.md` |
 | `database/` | `db-adjudication.md` | L1 | 入库判据（数据清洗裁定）、入表前清洗、建库工程约束、决策基线、契 12、D93–D99 实测基线 | 建库契约 → `db-build-contract.md`；表结构 → `db-schema.md` / `db-schema-identity.md`；D 码 → `db-gates.md` / `db-gates-data.md` |
 | `projects/` | `project-ref-layout.md` | L1 | 项目 `ref\` 地图、幂等 | 落点总则 → `zone-projects.md`「文件落点」；稿名 / 投稿包 / 目标刊格式版 → `manuscript-docx.md`；稿件硬闸 / 手改识别 → `manuscript-docx.md` |
 | `projects/` | `project-fact-lookup.md` | L1 | 开工、改稿、内审必查：通讯作者、伦理号、扫描序列、实验室范围 | 批件分类 → `library-taxonomy.md`；指针落点 → `project-ref-layout.md` |

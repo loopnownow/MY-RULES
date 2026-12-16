@@ -16,7 +16,8 @@ Gates (see QC.md §2):
   R13 size report      L0/L1/overview targets; currently-over files report only (D-8)
   R14 anchors          letter §IDs unique, owns: match, title pointers, up:, routes:
   R15 glossary         L0 §4 terminology table must exist (does not ban 主人; D-3)
-  R16 path writing     no ref/ outside code/URL; drive letters only in §4 / overlay / aliases
+  R16 path writing     no ref/ outside code/URL except canonical machine output paths;
+                       drive letters only in §4 / overlay / aliases
   R17 D-code table     db-gates.md codes unique and complete vs header exclusions
 
 The alias registry and this file itself are exempt.
@@ -342,6 +343,11 @@ TITLE_PTR_RE = re.compile(
 )
 DRIVE_RE = re.compile(r"(?<![A-Za-z0-9./])([A-Za-z]):(?:\\|/)")
 REF_SLASH_RE = re.compile(r"(?<![A-Za-z0-9_])ref/")
+# Machine output paths are canonical in forward-slash form across rules,
+# skills and code; this exact receipt path is the single exception to R16.
+CANONICAL_SLASH_RE = re.compile(
+    r"(?<![A-Za-z0-9_])ref/qc_missingness_drop\.json(?![A-Za-z0-9_./-])"
+)
 D_CODE_ROW_RE = re.compile(r"^\|\s*(D\d+)\s*\|", re.M)
 D_RANGE_RE = re.compile(r"D(\d+)\s*[–—-]\s*D?(\d+)")
 
@@ -584,7 +590,10 @@ def check_r16() -> list[dict]:
         raw_lines = raw.splitlines()
         mask_lines = masked.splitlines()
         for i, (oline, mline) in enumerate(zip(raw_lines, mask_lines), 1):
-            if REF_SLASH_RE.search(mline):
+            line_for_r16 = CANONICAL_SLASH_RE.sub(
+                lambda m: " " * len(m.group(0)), mline
+            )
+            if REF_SLASH_RE.search(line_for_r16):
                 hits.append(fail("R16", f"{name}:{i}: ref/ outside code/URL (use ref\\)"))
             for m in DRIVE_RE.finditer(mline):
                 if name in allowed_drive_files or _in_l0_section4(name, i, raw):

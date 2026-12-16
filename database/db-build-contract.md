@@ -145,7 +145,9 @@ CREATE TABLE dict (
 
 - `scope` 三级，解析优先级 `proj:<slug>` → `family` → `stage`。
 - `stage` 放所有子库共有的骨架列（`clin` 11 个头列 + 15 个 `path_*`、`person` / `qc` / `src` 全列）。
-- **扩展表与 CJK**：新增 item_alias / enum_set / enum_map / unit_conversion / extract_rule / extract_fixture / extract_override / ref_range；`enum_set` 至少含 sex=Male|Female|Missing、split=train|test、binary=Positive|Negative|Missing、smoking=Never|Former|Current|Missing；CJK 仅 extract 相关表，业务值仍 ASCII（律 1）。
+- **扩展表与 CJK**：新增 canonical_item / item_alias / enum_set / enum_map / unit_conversion / extract_rule / extract_fixture / extract_override / ref_range；CJK 仅 extract 相关表，业务值仍 ASCII（律 1）；canonical_item 的口径见 `db-adjudication.md` §4。
+- **enum_set 最少项**：sex=Male|Female|Missing、split=train|test、binary=Positive|Negative|Missing、smoking=Never|Former|Current|Missing。
+- **可选暂存模块**：子库可另带提取暂存四表；建表与迁移口径见 `db-schema.md` 的「可选提取暂存模块」条，本文件不重复。
 - 家族库不再有 `dict` 表；D88 / D89 / D95 与脚本读全局表（`DB5T_DICT`）；D88 仍 report-only。
 
 ## 契 4 每格可回溯
