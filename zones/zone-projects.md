@@ -144,6 +144,7 @@ owns: [Z1, Z2]
 - 算法只来自 `{code_modules}`。不留课题内 `modules\`，不留长期 `config\settings.py`。
 - `MODULES_DIR` 必须指向已存在的目录。空或不是目录时，console 与 `import modules` 明确报错，不回退到默认或旧路径。
 - `{project}.html` 当次可覆盖 ini；写回更新 `ref\settings.ini`。无覆盖的命令行只读 ini。
+- 标签列即 ID 列；新文档与新 ini 不写 `LABEL_COL`，代码只保留兼容读取。
 
 - 影响正式统计数字的随机过程（划分训练/测试、LASSO，及其他需种子的模块）必须固定种子，以便同一份 `ref\settings.ini` + 工程根数据 + `{code_modules}` 可复现。
 - 实验室默认 `SEED = 66666`。该值须写入该题 `ref\settings.ini` 的 `[repro]` 段；不得只靠 MY-CODES 模块缺省。

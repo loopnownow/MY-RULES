@@ -29,7 +29,7 @@ up: zone-database.md
 - **1+N：一库一工程**：每家族恰一个家族库 `<family>db`；每个子工程恰一个子库 `<slug>db`。短码 = 子工程 slug，靠 `ref_project` 与子库 `src` 区分，只表示项目归属，不是个体主索引；家族拆分时整树随 `<family>` 走。
 - **可独立处理**：家族库与子库可分别备份 / VACUUM；子库在 D28「零 PHI」通过后可单独外发，家族库含 PHI 一律不得外发。
 - **跨库唯一引用（有 PHI 家族）**：只靠 `family_uid`（已发号形如 `ACN-000137`；本机此后新发形如 `AITOR_ACN-000137`，见 D24）。SQLite 无跨库外键，父子一致性由 `verify_db` 的 ATTACH 检查（D27/D34）承担。
-- **现役骨架（5t，有 PHI 家族，目标态）**：家族库实表 `meta` / `id` / `id_number` / `ref_project`（及既有 `ref_study` / `ref_batch` 若已建）；**不留 `dict` 表**，格式真源改读 `{RAW}\Family\dict.db`。子库实表 `meta` / `src` / `person` / `clin` / `_modules_<mod>`（有模态数据则 ≥1 张）/ `qc`（六类）不变。`id` / `id_number` 是库侧唯一 PHI 落点（项目 `PHI` 工作单见 §P1）；`person` 是**无 PHI 占位表**（`family_uid` / `subject_label` / `id_status`），不存姓名 / 身份证 / 电话 / 地址。
+- **现役骨架（5t，有 PHI 家族，目标态）**：家族库实表 `meta` / `id` / `id_number` / `ref_project`（及既有 `ref_study` / `ref_batch` 若已建）；**不留 `dict` 表**，格式真源改读 `{RAW}\Family\dict.db`。子库实表 `meta` / `src` / `person` / `clin` / `_modules_<mod>`（有模态数据则 ≥1 张）/ `qc`（六类）不变。`id` / `id_number` 是库侧唯一 PHI 落点（项目 `phi` 工作单见 §P1）；`person` 是**无 PHI 占位表**（`family_uid` / `subject_label` / `id_status`），不存姓名 / 身份证 / 电话 / 地址。
 - **机器门仍待另批**：现行 D23 / S25 仍按旧五表（含家族 `dict`）校验，本批不改 `gates.py` / `structure_check`。
 - **家族库表口径**：`id` 存姓名 / 电话 / 身份证 / 地址 / `family_uid`（`^[A-Z0-9_]+-\d{6}$`）；各类号走 `id_number(kind, value)`（住院号 / 门诊号 / 影像号 / 病理号 / 样本号）；变量词典改挂全局 `{RAW}\Family\dict.db`（`role='phi'` 只许 `scope='family'`，细则 `db-build-contract.md`）；`ref_project` 登记子库清单与 `db_rel_path` / `built_at` / `sha256`。
 - **无 PHI 家族用家族编码：** 家族库无 PHI 不建 `id` / `id_number` 身份表，家族库只留 `meta` / `ref_project`（不留 `dict`）；家族级登记改用家族编码（family code）+ `ref_project` 映射，子库在 `meta.family_code` 记所属家族编码，跨库引用用家族编码而非 `family_uid`；PHI 永不下沉子库。`id` / `id_number` / `family_uid` 及依赖它们的 D24 / D27 / D54 / D63 / D75 只约束有 PHI 家族。
@@ -46,9 +46,15 @@ up: zone-database.md
 - 细则（去重层级、5t/6t schema、`family_uid` 分配、QA 清单、重建命令、旧库对账）→ skill `db-library`。
 
 ### PII 边界
-- 姓名 / 电话 / 身份证 / 地址在库侧的唯一合法落点是本机家族库 `_PHI\<family>db` 的 `id` 表；身份证与地址一并落该表也允许，但只限本机。项目侧例外见下条 `PHI` 工作单。
+- 姓名 / 电话 / 身份证 / 地址在库侧的唯一合法落点是本机家族库 `_PHI\<family>db` 的 `id` 表；身份证与地址一并落该表也允许，但只限本机。项目侧例外见下条 `phi` 工作单。
 - PHI 不进任何仓（`{RULES}` / `{SKILLS}` / `{CODES}` / 子工程库）、不进回执、不进聊天与备忘录；子工程库 `<slug>db` 恒为零 PHI。
-- **项目 `PHI` 工作单（§P1 例外）**：子工程根目录标准主数据 `{短码}.xlsx` 可另设一张不进统计的工作单 `PHI`，只存放该题患者的姓名、电话、身份证、地址。该工作单只留本机，不外发，不进任何仓、回执、聊天或备忘录。家族库 `_PHI` 仍是库侧身份落点。住院号、门诊号不因本条例外强制搬入 `PHI`。已有工程不自动增表或搬列，除非当轮点名。整本锁定后的快照若含 `PHI`，按同样口径只留本机。
+- **项目 `phi` 工作单（§P1 例外）**：`phi` 小写固定名；含同一 `Patient_ID` 键 + `uid`（fuid 或伪匿名）+ Name / Name_Suffix / BirthDate / StudyDate / Phone / ID_Card / Address + 身份号（门诊 / 住院 / 病理 / 影像 / 样本 / 体检 / MRN）。该工作单只留本机，不进任何仓、回执、聊天或备忘录；住院号 / 门诊号现有落点不因本条例外强制搬入，已有工程不自动增表或搬列，除非当轮点名；整本快照若含 `phi` 按同口径只留本机。
+- **`phi` 固定非统计**：不写 `settings.ini`、console / 预览不读、不导出、不列为可选工作单；`_PHI` 家族库仍是库侧身份落点。P1 不放宽：姓名 / 证件 / 电话 / 地址不进 `cln` / `rad` / `qc` / `icc` 任何分析工作单或子库。
+- **`Patient_ID` 与 `StudyDate`**：仅当 `phi` 存在且 fuid 与 phi 的 id 匹配时用 fuid 作 `Patient_ID`，否则用项目伪匿名 `P001…`；`Patient_ID` 不得为姓名，不写 `Pateint_ID`。`StudyDate` 只留 `phi`，`cln` 用派生区间 / 时长。
+- **入口层工作单**：题目主数据 / 分析入口工作簿的工作单名固定小写七张：`cln` / `rad` / `qc` / `icc` / `meta` / `phi` / `changelog`；不增任意工作单，crosswalk / 合并记录 / 台账 / 子集清单进 `ref\`；新项目用七张，历史项目不批量迁移，除非当轮点名。
+- **`meta` 工作单**：每题数据说明，替代旧题目级 `dict` 工作单；`dict` 只指全局 `{RAW}\Family\dict.db`，不是工作单。逐列 cluster / standard_name / full_name / dtype / unit_si / unit_old / conversion_factor / conversion_offset / conversion_source / enum_values / decimals / plausible_low / plausible_high / role / outcome_candidate / derivation / reader / source / note。
+- **`meta` / `changelog` 定位**：`meta` 仅描述，`OUTCOME_COLS` 仍是运行时真源；所选结局须全被 `meta` 标 `outcome_candidate`，闸 / 一致性检查须核；`meta` / `changelog` 不作统计入口，不写进 `settings.ini` 数据表键；全称 / 单位 / 小数位 / 换算以全局 `dict` 为权威，`meta` 记项目应用。
+- **`meta` 工作簿级键与 `changelog`**：工作簿级 release_date / clin_asof / imaging_asof / qc_asof / period_unit / standard_version / unit_system / id_policy；`changelog` 收 release_date / sheets_changed / n / reason / snapshot，现行 as-of 日期写在 `meta`。
 - 有 PHI 家族的跨库引用一律用 `family_uid`，不以姓名为键；SQLite 无跨库外键，父子一致性由 `verify_db` 的 ATTACH 检查承担。
 - 无 PHI 家族不建 `id` / `id_number`，家族级登记改用家族编码，子库在 `meta.family_code` 记所属家族；PHI 永不下沉子库。
 - DICOM 来源的 PHI、伪匿名标识与冲突判级 → `db-schema.md` §P2、§P3；字段清单见本文件 §5，D 码见 `db-gates.md`。
@@ -78,4 +84,5 @@ up: zone-database.md
 | `dict.db` | `{RAW}\Family\dict.db`（全局唯一） | 建库人 | 所有门禁与脚本 |
 | `schema.sql` | `{CODES}\tools\db-library\db5t\schema.sql`（由 `schema-v1.md` 反编译，随代码仓提交） | `mkschema.py` | `newdb.py` |
 
-规则：中文映射、单位换算系数、枚举对照只许出现在 `map.csv` 与 `qc_codes.tsv`，不得写进 `dict` / `qc`（`db-build-contract.md` 律 1）。`qc_codes.tsv` 已落盘 `{CODES}\tools\db-library\db5t\qc_codes.tsv`（189 码），退役库 190 个历史码的去向记同目录 `qc_codes_retired.tsv`（`superseded_by` / `retired`）；新增码先登记再写库 → `db-adjudication.md` §1.3。
+规则：中文映射、枚举对照只许出现在 `map.csv` 与 `qc_codes.tsv`，不得写进 `dict` / `qc`；单位分三层：`map.csv` 记源→目标映射，`meta` 记每题换算审计（unit_old / factor / offset / source），全局 `dict` 记规范 SI（unit_si / unit_old / conversion / conversion_source）。CJK 例外仅 extract 相关表，见 `db-adjudication.md`。（`db-build-contract.md` 律 1）
+`qc_codes.tsv` 已落盘 `{CODES}\tools\db-library\db5t\qc_codes.tsv`（189 码），退役库 190 个历史码的去向记同目录 `qc_codes_retired.tsv`（`superseded_by` / `retired`）；新增码先登记再写库 → `db-adjudication.md` §1.3。

@@ -23,11 +23,11 @@ up: My rule.md §5
 ### 1.2 六条具体处理
 
 6. **元组/列表串（错误透视残留）**：取首个非空值——年龄取数字、日期取最早、诊断取最长；列类型改对（`age` → REAL、`first_visit_date` → date、`diagnosis_text` → text）。记 `qc(TUPLE_PARSED)`。
-7. **编码混编归一**：`1/male` → `M`、`0/female` → `F`、`0` → `WBC` 这类按论文口径或值分布归一，映射写 `dict.enum_values` 并记 `qc(ENUM_MAPPED)`。分不清的留 `unknown`，不猜。
+7. **编码混编归一**：`1/male` → `Male`、`0/female` → `Female`、`0` → `WBC` 这类按论文口径或值分布归一，映射写 `dict.enum_values` 并记 `qc(ENUM_MAPPED)`；分不清的留 `Missing`，不猜。
 8. **字面 `0` 不擅自置空**：可能是真实取值（如「0 期」）时保留，记 `qc` 待作者确认；只有明确是 Excel 错误值（`#N/A`、`#VALUE!`）才置 `NULL`。
 9. **结局两列错位**：列名与内容互换（`survival_months` 装死亡说明、`died` 装日期）→ 改名 `death_note_text` / `died_date`，并按「手术日（缺则入院日）→ 死亡日」重算 `survival_months`（月精度日期按当月 15 日）。记 `qc(DATE_SEMANTICS)`、`qc(SURVIVAL_RECOMPUTED)`。
 10. **重复读片/重复测量保留**：两位阅片者的独立读数（`*_read_first` / `*_read_second`）是真实测量，不合并；`role='aux'`，`description` 写明是第几位阅片者。
-11. **全空源列**：登记 `dict` 即可，不删不加；若确认无意义（`mriid`/`ctnum` 全空）可删并记 `qc(COLS_DROPPED)`。
+11. **全空源列**：登记 `dict` 并逐列记 `qc(COLUMN_EMPTY)`；只有确认无用才删并记 `qc(COLS_DROPPED)`，与库压缩同口径（§4）。
 
 ### 1.3 每改一库的收尾顺序（硬）
 
@@ -42,7 +42,7 @@ up: My rule.md §5
 - **值先归位、再入库**：入表前逐列过「形态 → 枚举 / 数值 / 空」；形态不合法即 NULL + `qc(VALUE_DIRTY, P2)`，不许原样入库等下游猜。EC 实证脏值：`g分级` 混 `I` / `II` / `III` / `高` / `1` / `0`；`lvsi0` 有 `#VALUE!` 108 个与句子碎片；`诊刮` 有 `/`、`无`、`0` 与自由句。
 - **数值列不带单位**：单位进 `dict.unit`，不得写进列名或值；「值 + 单位」拼接串按 D92 报数。
 - **定性列不留自由文本**：值域须在 `dict.value_map` 有映射；映射不上的不许自造枚举，宁可 NULL 并记 `qc(VALUE_UNMAPPED)`。
-- **空值不挪位**：空就是 NULL，不写 `0` / `无` / `/` / `-`，不把 A 列缺失挪进 B 列（D90 从 `id` 扩到 `clin` 全表）。
+- **空值不挪位**：空就是 NULL，不写 `0` / `无` / `/` / `-`，不把 A 列缺失挪进 B 列（D90 从 `id` 扩到 `clin` 全表）；入口层定性缺值写字面 `Missing`（v1），数值仍留空 / NULL。
 - **同义列先归一**：全库 103 个病理同义列（`figo_raw` / `figo_canon` / `figo_stage` / `FIGO stage`、`mi` / `nmi` / `smi` / `肌层1`、`p53` / `p53_status`、`ki67` / `Ki67` / `ki67_status` …）入表前映射到规范名；`*_raw` 只作溯源列，必须有 `*_canon` 配套。
 - **列名规范**：`^[a-z][a-z0-9_]{1,30}$`；禁中文列名、禁 `_数字` 后缀族（D48）、禁 SQL 保留字（D89）。
 - **`dict` 全覆盖**：每列入全局 `{RAW}\Family\dict.db`，缺行即 D88（与尚未机器化的 D95 同读全局表）。
@@ -59,3 +59,17 @@ up: My rule.md §5
 6. **DDL 逐字读时只剥行首注释符**：含 `**` 的散文行曾被整行吃掉，导致 `ref_project` 少一列而门禁全绿。
 7. **`entity` / `feature` 一维一字段**：不许把两个维度拼进一个字符串（`<样本>|<靶标>`）；拼接后的同名重复会被主键 `INSERT OR REPLACE` 静默吃掉（实测 16,586 格塌成 5,436 格）。
 8. **不是身份键的正确落点是「换一张表」**：从 `id_number` 撤下的号码进 `clin` 的 `*_seq_no` / `label_id` 等 `role='aux'` 列并留痕，**不删**——删把已知变未知，而库最贵的是还能查回去。
+
+## 4 数据标准 v1（入口层与库压缩）
+
+- **入口层值域**：`Sex` = `Male` / `Female` / `Missing`；`Split` = `train` / `test`；二分类 = `Positive` / `Negative` / `Missing`；`Smoking` = `Never` / `Former` / `Current` / `Missing`；DB 存量 `M` / `F` / `U`、`0` / `1`、`training` 继续接受，映射记 `meta`；新入口值只用 v1。
+- **IHC 与 reader**：IHC 任一 `+`（含 1+ / 2+ / 3+）记 `Positive`，`-` / 阴性 / 未见记 `Negative`，未查 / 未做 / 空记 `Missing`；空白 IHC 不得当 `Negative`。人工读值在 `meta.reader` 记 `doctor`，仪器读记 `instrument`，未知留空。
+- **缺值**：定性列写 `Missing`、数值列留空 / NULL，一列一域；插补前先把字面 `Missing` 当缺值，不当类别；缺失 20–50% 仍须问主人，禁静默插补。
+- **`>50%` 弃列**：只在分析入口层对严格 `>50%` 缺失的列弃用；有 `Split` 按 `train` 算，否则全分析队列；`Patient_ID` / `Split` / `Group` / 结局 / 时间列永不弃；弃列与缺失率记 `meta` / `qc`；源文件与子库保留，`clean-data` 底座不删列；历史项目不批量改，除非当轮点名迁移。
+- **单位与小数位**：值以 SI 存；试剂依赖换算（D-dimer FEU/DDU、troponin 等）停列送审，禁静默换算；小数位 0–2 按项设定，整数项目 / 量表 0。
+- **派生列**：库保留原始输入；派生列记 `role=derived` 与公式，不双存；源只有派生值时按原值保留，不造输入；统计量 / 分析产物不入库（`NLR` / `PLR` = `lab.nlr` / `lab.plr`，`unit=ratio`）。
+- **库压缩删列**：只删可证无用列：全空 / 恒值 / 纯重复或别名 / 统计量或汇总 / 纯标识（已移 `phi` 或 id）/ 可由现有输入重算；逐列记 `qc`，确认无用才删，禁批量删（D42）。
+- **抽取规则**：正则规则只存全局 `dict` 的 `extract_rule`，每题 `meta` 只记 run id / snapshot sha / conversions / overrides applied；每条规则至少 1 个正例 + 1 个负例 fixture。
+- **抽取流水线**：docx / txt / pdf → 归一（先上标、NFKC、µ / μ / u、全半角、空白）→ 标签锚定 regex（命名组 value / unit / op / qualifier）→ 数值解析（千分位、比较符、区间、±）→ 单位换算 → 按 dict.decimals 取整 → 枚举映射 → 合理性检查 → 暂存（`extract_run` / `extract_hit` / `extract_review`）→ 复核 → `extract_apply` 写入 `cln`；不得直写 `cln`。
+- **抽取边界**：排除参考区间、mean±SD / CI、Table 1 汇总；`未查 / 未做 / not reported` 不作测量值抽取（IHC 仍记 `Missing`）；`<` / 删失值默认禁写，`allow_censored` 才可用；`未见` = `Negative`，`未查 / 未做` = `Missing`。
+- **CJK 例外**：库内业务值仍 ASCII；仅 extract 相关表（`item_alias` 别名、`extract_rule` 正则、`enum_map` 枚举源值、`extract_fixture` 文本、`extract_override` 覆写）许 CJK。
