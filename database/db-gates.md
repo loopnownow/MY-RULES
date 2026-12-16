@@ -1,20 +1,20 @@
 ---
 name: db-gates
-description: L1 子页：库门禁码表 D1–D99（手写口径；D95 / D96 / D98 已入 gates.py；D93 / D94 / D97 / D99 仍 report-only）。
+description: L1 子页：库门禁码表 D1–D75（手写口径；D76–D86 判级以 gates.py 为准，D87–D105 见 db-gates-data.md）。
 up: My rule.md §5
 generated: false
 ---
 
 # 库门禁码表
-- 管：D 码表（D1–D99）的口径记录。
-- 不管：表结构与入表清洗（→ `db-schema.md` / `db-adjudication.md`）；机器实现（`verify_db.py` / `gates.py`，判级以脚本为准）。
+- 管：D1–D75 码表的口径记录。
+- 不管：表结构与入表清洗（→ `db-schema.md` / `db-schema-identity.md` / `db-adjudication.md`）；D87–D105 码表（→ `db-gates-data.md`）；机器实现（`verify_db.py` / `gates.py`，判级以脚本为准）。
 
-### 库门禁码表（D1–D99；D76–D86 判级以 `gates.py` 为准）
+### 库门禁码表（D1–D75；D76–D86 判级以 `gates.py` 为准）
 
 - **现行码（core-6t）**：`verify_db.py` 实有 `D1`–`D9`、`D19`–`D22`；判级细节以脚本为准，本表只记口径。
 - **`D10`–`D18` 不存在**：总览里的 `D10` / `D12` / `D13` / `D14` 是人工注记码，脚本无实现；新码从 `D23` 起编，**不回填**旧号。
 - **`D21` 为 P0**：明文 PHI **只许出现在家族库**，子库任何位置命中即 P0（`D28` / `D44`）。
-- **分派**：旧 core-6t 库跑 `D1`–`D9`、`D19`–`D22`；5t 库按 `meta.schema_version` 跑 `D23`–`D99`（其中 D95 / D96 / D98 已机器化；D93 / D94 / D97 / D99 仍 report-only）。同一库不得混跑两套。
+- **分派**：旧 core-6t 库跑 `D1`–`D9`、`D19`–`D22`；5t 库按 `meta.schema_version` 跑 `D23`–`D105`（D87+ 见 `db-gates-data.md`；其中 D95 / D96 / D98 已机器化；D93 / D94 / D97 / D99 仍 report-only）。同一库不得混跑两套。
 
 | 码 | 名称 | 判级 | 判据摘要 |
 |---|---|---|---|
@@ -84,23 +84,8 @@ generated: false
 | D73 | `id.name` 不得是合成标签 | 只报数 | 姓名格出现 `subject/sub/case/sample/patient/pt/p/s/mice/rat/no` + 数字（`Subject1`、`Sample_03`）即提示：**有人名 ≠ 有身份**，把工具标签写进姓名字段，报告里会出现「患者 Subject1」这种假人。只报数不判级——标签本身可以合法存在，只是不该叫 `name` |
 | D74 | 家族库 `meta` 必备键 | 只报数 | 家族库 `meta` 须有 `schema_version` / `family` / `built_at`；缺则列名。三键是「这个库按哪版 SCHEMA、属于哪家、什么时候建的」的唯一答案，缺了只能靠文件名猜 |
 | D75 | 号码三元唯一性 | P0 | `id_number` 按 `(kind, issuer, value)` 三元判唯一：同一三元被 ≥2 个 `family_uid` 持有 ⇒ 号码冲突。`issuer` 是**命名空间**（`lxj_ACN\|体检编号`），同号在不同命名空间是不同号；`issuer` 为空的号码单独计数（裸号 join 的前置风险）。占位段（`9xxxxx`）共享号码只报数 |
-| D87 | `id` / `clin` 结构指纹 | P1（先 report-only） | 指纹是**列名 + 列序**，不是行数：`id` 24 列、`clin` 头 11 列按名按序逐字比对（`SELECT name FROM pragma_table_info`），`clin.schema_block` 须为 `clin-v2`。列序不符即「物理序没重建」，靠 `ADD COLUMN` 加出来的库一律中招 |
-| D88 | `dict` 覆盖与登记完整 | P1 | `id` / `clin` / `_modules_*` 每列须有全局 `dict` 行且 `full_name_en` 非空（入口层 `meta.full_name`）；定性列须有 `value_map`，数值列须有 `unit`。`clin` 一个 176 列的库只登记 30 行是常态，判据按「列 − 已登记」报数，不按比例 |
-| D89 | 列名缩写合规 | P1 | 正则 `^[a-z][a-z0-9_]{1,30}$`；命中中文 / 大写 / `_\d+$` 后缀族 / SQL 保留字即报；`*_raw` 无 `*_canon` 配套只报数。缩写须在 `dict.full_name_en` 给全称（入口层 `meta.full_name`），不靠猜 |
-| D90 | 空值不挪位 | P2（`subject_label` 越界升 P1） | 统计占位词（`无` / `/` / `-` / `NA` / `?` / `0` 填充）与真 NULL 并存即报；`id.subject_label` 出现迁移后新写的号码或姓名升 P1。**空与「填了个占位词」在库里同形**，与 D44 / D52 同一类陷阱 |
-| D91 | 病理长文本不得入 `clin` | P2 | 除 `path_dx` / `path_other` / `ihc_panel_raw` 外，`clin` 任一 TEXT 列 max 长度 >200 即报；`path_dx` >1000 字须有 `qc(PATH_DX_LONG)`。只报数：先把长列点出来，再决定拆哪一列 |
-| D92 | 入表清洗残留 | P2 | 值内嵌单位（`\d+\s*(mm|cm|%)`）、`值+单位` 与 `号+名` 拼接串、全角数字、`#VALUE!` / `#N/A` 公式残值、行内换行、首尾空白；逐列报数。实测 `lvsi0` 里 108 个 `#VALUE!` 与 `g分级` 的 `I/高/1/0` 混装都属此类 |
-| D93 | 参考区间软门 | 只报数（尚未机器化） | 对 `ri_normal` 软判：`OUT_OF_RI` / `UNIT_SUSPECT` / `IMPLAUSIBLE`。单侧区间不得判单位。基线不是失败阈值：121 列 pass 27 / OUT_OF_RI 61 / IMPLAUSIBLE 5 列 71 值。 |
-| D94 | qc.code 受控 | report-only | `qc.code` 须在 `{CODES}\tools\db-library\db5t\qc_codes.tsv`（code/severity/meaning/since）登记。词表落地 **189 码**（首版 42 基础上，从退役库 190 个历史码里挑入 147）；另 `qc_codes_retired.tsv` 记 11 个被新码取代（`superseded_by`）与 16 个一次性历史码（`status=retired`，样例保留）。未登记码只报数、不判级（翻 P1 前先把码补齐）；新增码先登记再写库 → `db-adjudication.md` §1.3。 |
-| D95 | dict 覆盖契约 | P1（默认 report-only，`--strict` 转 P1） | 物理列（除 `meta` / `dict`）须在 `{RAW}\Family\dict.db` 有行；`dtype` 与存储域不矛盾；scope 解析顺序见 `db-build-contract.md` 契 3。 |
-| D96 | 计数守恒 | P1（默认 report-only，`--strict` 转 P1） | `Σ clin.merged_n = Σ src.rows`（`src.status='active'`）。 |
-| D97 | 列格式纯度 | 尚未机器化 / report-only | 按域判混合；禁 `typeof` 四类占比（曾误报 32 列）。基线：真混合 0 列。 |
-| D98 | 命名与外置单位 | P1（默认 report-only，`--strict` 转 P1） | 标识与业务字符串须 ASCII（律 1）；列名不得内嵌单位。基线：中文列名 379、大写 124、单位内嵌 194、值内糊单位 4 处（见契约）。 |
-| D99 | 枚举值域 | 尚未机器化 / report-only | 取值须落在 dict `enum_values`；入口层 Sex=Male/Female/Missing，DB 存量 M/F/U 接受并映射记 `meta`。基线：`id.sex` 41,060 NULL 且 8 种写法混装，入库时归一。 |
 
-- **机器点**：`D1`–`D22` 在 `verify_db.py`（`{CODES}\tools\db-library\verify_db.py`）；`D23`–`D99` 的 5t 实现落 `{CODES}\tools\db-library\db5t\gates.py`（跨库项用只读 `ATTACH` / `file:?mode=ro` 打开家族库），判据用的 SCHEMA / 全局 dict 由 `db5t\paths.py` 解析（`DB5T_BATCH` / `DB5T_ROOT` / `DB5T_SCHEMA` / `DB5T_DICT`）。**文档编号与代码输出必须逐条对应**（已入 `gates.py` 的码）。
-  `D95` / `D96` / `D98` 代码已入，判级为 P1 但**默认 report-only**（输出 `· 待修(report-only)`，`--strict` 或 `DB5T_GATES_STRICT=1` 才写 `!! P1`），过渡期与翻级条件见 `db-build-contract.md`「过渡期口径」；`D93` / `D94` / `D97` / `D99` 恒 report-only，不是已生效 P1。
-- **`D76`–`D86` 未入表**：`D76`–`D79`（模块派生句 / 旧库迁移句）、`D80`（PHI 拼接串）、`D81`、`D82`（`dict.source` 债）已在 `gates.py` 实现并出报告，本表只记到这里；新码从 `D87` 起编，**不回填** `D76`–`D86` 行，免得文档与脚本各写一套口径。
+- **机器点**：`D1`–`D22` 在 `verify_db.py`（`{CODES}\tools\db-library\verify_db.py`）；`D23`–`D75` 的 5t 实现落 `{CODES}\tools\db-library\db5t\gates.py`（跨库项用只读 `ATTACH` / `file:?mode=ro` 打开家族库）；`D87`–`D105` 的实现与 report-only 状态见 `db-gates-data.md`。**文档编号与代码输出必须逐条对应**（已入 `gates.py` 的码）。
 - **判级**：P0 阻断（退出码 1），P1 应修，P2 提示；同一问题按最高级只报一次。
 
 - **建库工程约束**（改门禁或写 build 时逐条对照）→ `db-adjudication.md`。

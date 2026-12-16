@@ -52,11 +52,13 @@ CONTENT = [
     "execution.md",
     "manuscript-docx.md",
     "db-schema.md",
+    "db-schema-identity.md",
     "db-build-contract.md",
     "db-library-layout.md",
     "zone-del.md",
     "zone-database.md",
     "db-gates.md",
+    "db-gates-data.md",
     "db-adjudication.md",
     "retired-paths.md",
     "zone-docs.md",
@@ -607,35 +609,52 @@ def _parse_declared_d_exclusions(text: str) -> set[int]:
     return excluded
 
 
+def _gate_range(text: str) -> re.Match[str] | None:
+    """D-range from the gate-table heading, else the first range in the file."""
+    for line in text.splitlines():
+        if "库门禁码表" in line:
+            m = D_RANGE_RE.search(line)
+            if m:
+                return m
+    return D_RANGE_RE.search(text)
+
+
 def check_r17() -> list[dict]:
-    """Intra-table D-code uniqueness and completeness vs header (D-6). No bind to gates.py."""
+    """D-code uniqueness and completeness per gate table (D-6). No bind to gates.py."""
     hits = []
-    text = load("db-gates.md")
-    rows = D_CODE_ROW_RE.findall(text)
-    seen = {}
-    nums = []
-    for i, code in enumerate(rows, 1):
-        n = int(code[1:])
-        nums.append(n)
-        if code in seen:
-            hits.append(fail("R17", f"db-gates.md: duplicate {code}"))
-        seen[code] = i
-    header = re.search(r"D(\d+)\s*[–—-]\s*D?(\d+)", text)
-    if not header:
-        hits.append(fail("R17", "db-gates.md: header missing D-range declaration"))
-        return hits
-    lo, hi = int(header.group(1)), int(header.group(2))
-    excluded = _parse_declared_d_exclusions(text)
-    for n in nums:
-        if n < lo or n > hi:
-            hits.append(fail("R17", f"db-gates.md: {f'D{n}'} outside declared D{lo}–D{hi}"))
-        if n in excluded:
-            hits.append(fail("R17", f"db-gates.md: {f'D{n}'} is declared excluded but appears in the table"))
-    missing = [n for n in range(lo, hi + 1) if n not in nums and n not in excluded]
-    if missing:
-        sample = ", ".join(f"D{n}" for n in missing[:12])
-        more = f" (+{len(missing)-12})" if len(missing) > 12 else ""
-        hits.append(fail("R17", f"db-gates.md: missing codes vs header (not excluded): {sample}{more}"))
+    seen: dict[str, str] = {}
+    for fname in ("db-gates.md", "db-gates-data.md"):
+        text = load(fname)
+        rows = D_CODE_ROW_RE.findall(text)
+        nums = []
+        local = set()
+        for code in rows:
+            n = int(code[1:])
+            nums.append(n)
+            if code in local:
+                hits.append(fail("R17", f"{fname}: duplicate {code}"))
+            elif code in seen:
+                hits.append(fail("R17", f"{fname}: duplicate {code} (also in {seen[code]})"))
+            local.add(code)
+            seen[code] = fname
+        header = _gate_range(text)
+        if not header:
+            hits.append(fail("R17", f"{fname}: header missing D-range declaration"))
+            continue
+        lo, hi = int(header.group(1)), int(header.group(2))
+        excluded = _parse_declared_d_exclusions(text)
+        for n in nums:
+            if n < lo or n > hi:
+                hits.append(fail("R17", f"{fname}: {f'D{n}'} outside declared D{lo}–D{hi}"))
+            if n in excluded:
+                hits.append(fail("R17", f"{fname}: {f'D{n}'} is declared excluded but appears in the table"))
+        missing = [n for n in range(lo, hi + 1) if n not in nums and n not in excluded]
+        if missing:
+            sample = ", ".join(f"D{n}" for n in missing[:12])
+            more = f" (+{len(missing)-12})" if len(missing) > 12 else ""
+            hits.append(
+                fail("R17", f"{fname}: missing codes vs header (not excluded): {sample}{more}")
+            )
     return hits
 
 
