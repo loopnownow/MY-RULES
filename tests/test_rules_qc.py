@@ -337,6 +337,17 @@ def test_r16_ref_slash_fails():
         assert gates(run(tmp), "R16")
 
 
+def test_r16_canonical_machine_receipt_slash_passes():
+    with tempfile.TemporaryDirectory() as d:
+        tmp = Path(d); build(tmp)
+        (tmp / "skills.md").write_text(
+            "---\nname: skills\ndescription: d\n---\n# 0\n"
+            "弃列回执 ref/qc_missingness_drop.json。再写一行充实正文。\n",
+            encoding="utf-8",
+        )
+        assert not gates(run(tmp), "R16")
+
+
 def test_r16_ref_backslash_and_fence_pass():
     with tempfile.TemporaryDirectory() as d:
         tmp = Path(d); build(tmp)

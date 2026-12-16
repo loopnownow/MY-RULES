@@ -33,7 +33,7 @@ up: My rule.md §6
 | R13 体量计量 | 计量 L0 ≤6000、其余 L1 ≤12000、总图 `workspace-layout.md` ≤3000（python `len`，全文）。`generated: true` 与 `aliases.yaml` 不计。输出始终打印字数表。体量是目标：略超不删实质、不假标 `generated: true`、不扩 ignore、不擅自抬高硬限；豁免名单为空（D-8）。非豁免超限即失败。 | `qc_rules.py` | 已机器 |
 | R14 锚点闭合 | 字母节号 `§W1` 等须有唯一 `**§ID**` 定义且与该文件 `owns:` 一致；形如某 md 加书名号标题、或「本文件」加书名号标题，须为对端标题；`up:` 可解析（文件名可含空格）；`routes:` 与 L0 §5 表「读」列本地 md 一致 | `qc_rules.py` | 已机器 |
 | R15 术语表 | L0 §4 必须有术语表（含「术语」及 `A` / `Adm` / `00`）。**不设「主人」失败门，不整词替换「主人」**（D-3，异于计划原文）。`aliases.yaml` 的 `terms:` 是词表不是禁用表。 | `qc_rules.py` | 已机器 |
-| R16 路径写法 | 代码块、URL、`file:///` 之外不得写正斜杠形式的 ref 路径（应写反斜杠）；盘符字面量仅出现在 L0 §4、`local-overlay.md`、`aliases.yaml` | `qc_rules.py` | 已机器 |
+| R16 路径写法 | 代码块、URL、`file:///` 之外不得写正斜杠形式的 ref 路径（应写反斜杠）；唯一规范例外是机器回执 `ref/qc_missingness_drop.json`（规则 / 技能 / 代码同一写法）；盘符字面量仅出现在 L0 §4、`local-overlay.md`、`aliases.yaml` | `qc_rules.py` | 已机器 |
 | R17 D 码表自洽 | `db-gates.md` 手写（`generated: false`）。表内 D 码唯一、完整、与表头声明的覆盖范围及排除项一致。不绑定未提交或跨仓的 `gates.py`（D-6）；跨仓集合差异不在本门失败。 | `qc_rules.py` | 已机器 |
 
 项目数据件（csv / tsv / ini / py 等）的旧路径门与 R11 同方向，范围见 `zone-projects.md` 子工程约定中的旧路径门；R11 机器点仍只覆盖 `_DataBase` / `{doc_root}` 的说明与 README。
