@@ -21,18 +21,18 @@ up: My rule.md §5
 | 1 | 多时点白名单只有 `SCH/js_SCH`、`PAH/lxf_PAH`；`zjl_RDL` 数据不动，另加 meta 例外位。不得由任意库自行设 `multi_visit_exempt=1`。 |
 | 2 | `ybc_BONETUMOR` 与 `ybc_STWZ` 零交集（3,422 vs 590 人），不是同一队列；改名归档 `ybc_BONETUMOR_screen`，标 `kind=screen_pool`，不删。 |
 | 3 | 不设同月多次检查；随访按「间隔 ≥6 个月一次」；术前 / 术后按实际时间。 |
-| 4 | `dict` / `qc` 不放映射（中文）；映射在入库前解决（`map.csv` 台账）。 |
+| 4 | `dict` / `qc` 不放中文映射；映射在入库前由 `map.csv` 台账解决；CJK 例外仅 extract 相关表（契 3）。 |
 | 5 | 「列名与值语义不符」算停列第 6 类。 |
-| 6 | **已落地**：`dict` 是全局单表 `{RAW}\Family\dict.db`（20,753 行）；31 个家族夹已进 `{RAW}\Family\`，旧家族树不再作活路径。差额原因未查，不编造。桶级盘面（无活叶 / 有叶无 `__zip` / 仅 `_PHI` 各是哪些）→ `db-library-layout.md` §4。 |
+| 6 | **已落地**：`dict` 是全局单表 `{RAW}\Family\dict.db`；31 个家族夹已进 `{RAW}\Family\`，旧家族树不再作活路径。桶级盘面 → `db-library-layout.md` §4。 |
 | 7 | 试点重建现库、开工前备份（不用影子库）是待另点名的操作口径；本批未备份、未重建、未改现行家族 `.db`。 |
-| 8 | DB 数据按实际填写，参考区间只是软门（D93 基线数字只报数，不是失败阈值）。 |
+| 8 | DB 数据按实际填写，参考区间只作软门。 |
 | 9 | `NLR` / `PLR` 要有 `canonical_id`（`lab.nlr` / `lab.plr`，`role=derived`，`unit=ratio`）。 |
-| 10 | `dict` 重构，新增 `canonical_id` / `unit_si` / `enum_values` 三列。 |
+| 10 | `dict` 按 v1 扩展并新增扩展表（契 3）；回填 `canonical_id`（当前全 NULL）。 |
 | 11 | `id_number.kind` 增加 `accession` 为单独一批，本文件与本批不改 kind 白名单。 |
-| 12 | `sex` 值域在入库时处理。 |
+| 12 | `sex` 值域与存量映射见契 5 / D99。 |
 | 13 | 枚举值域门禁单开 D99（尚未机器化，report-only）。 |
-| 14 | 家族库不留 `dict` 表；目录保持双下划线 `__zip`；勿再新建 `_thesis`，论文目标落点 `__zip\thesis\<slug>\`。实体改挂待另点名。 |
-| 15 | `_PHI` 只放身份；`clin` / `_modules_*` / `qc` 零 PHI，用 `family_uid` 引用。 |
+| 14 | 家族库不留 `dict`；`__zip` 双下划线；勿建 `_thesis`，论文落 `__zip\thesis\<slug>\`；实体改挂待另点名。 |
+| 15 | `_PHI` 只放身份；`clin` / `_modules_*` / `qc` 零 PHI。 |
 
 ## 契 1 三份契约先于第一个字节
 
@@ -49,18 +49,18 @@ up: My rule.md §5
 | `src_file` | 是 | 源文件名（不含路径） |
 | `src_sheet` | 是 | sheet 名或 `-` |
 | `src_header_row` | 是 | 表头所在行号（1 起）；多行表头写起始行 |
-| `src_header` | 是 | 源列名原文（允许中文，**这是唯一允许中文的地方**） |
+| `src_header` | 是 | 源列名原文（允许中文；CJK 例外见律 1） |
 | `src_column` | 否 | 多行表头拼接后的子列定位，如 `行1\|行2` |
 | `target_table` | 是 | `clin` / `person` / `_modules_<mod>` / `<mod>_value` |
 | `target_column` | 是 | 目标列名，ASCII snake_case |
 | `dtype` | 是 | `REAL` / `INTEGER` / `TEXT` / `DATE` / `enum` |
 | `unit` | 否 | 目标单位代码（外置，不写进列名）；无单位写 `-` |
-| `enum_values` | 否 | 英文枚举，竖线分隔（如 `M\|F\|U`）；非枚举写 `-` |
-| `missing_rule` | 是 | **源侧缺值标记**（`NA\|NR\|.`，竖线分隔）：命中即写 `NULL`。留空=只把空串当缺；`keep`=不判缺、原文照写；`stop`=空就停（契 6，整组不写）。与 `dict.missing_rule` 的**语义**三值（`null`/`na`/`pending`，契 8）不是同一个东西 |
+| `enum_values` | 否 | 英文枚举，竖线分隔（如 `Male\|Female\|Missing`；存量 `M\|F\|U` 在 `meta` 映射）；非枚举写 `-` |
+| `missing_rule` | 是 | **源侧缺值标记**（`NA\|NR\|.`，竖线分隔）：命中写 `NULL`；留空只判空串；`keep` 不判缺；`stop` 空就停（整组不写）。与 `dict.missing_rule` 三值（`null`/`na`/`pending`）不同 |
 | `transform` | 否 | 声明式变换，见契 2；无变换写 `-` |
 | `expect_rows` | 是 | 该源列期望落库的非空行数，收口时对账用（契 6） |
 
-`map.csv` 是入库前的台账，不是库内表：中文映射、枚举对照、单位换算系数都写在这里，永不写进 `dict` 或 `qc`（律 1）。台账落点 → `db-library-layout.md` §8。
+`map.csv` 是入库前台账：中文映射与枚举对照只写这里（及 `qc_codes.tsv`），不写进 `dict` / `qc`；单位换算分三层——`map.csv` 记源→目标映射，`meta` 记每题换算审计，全局 `dict` 记规范 SI（律 1）。台账落点 → `db-library-layout.md` §8。
 
 `qc_codes.tsv` 口径：以首发 16 码为底（清单见细 ID `db-library` 的 load-pipeline 页），旧 190 码按 `superseded_by` 归一。完整词表文件待另文件落盘，本文件不编造 190 码对照表。
 
@@ -70,12 +70,12 @@ up: My rule.md §5
 
 | 脚本 | 干什么 | 关键开关 | 何时跑 |
 |---|---|---|---|
-| `mkschema.py` | `schema-v1.md` → `schema.sql`：只认两段 ```sql 围栏，7 个模态展开，家族库剔 `dict`，首行记 `source_sha256` | `--check`（只比对，过期 rc=1） | 改 schema 后；建库前 |
+| `mkschema.py` | `schema-v1.md` → `schema.sql`（两段 ```sql 围栏、7 个模态、家族库剔 `dict`、记 `source_sha256`） | `--check`（过期 rc=1） | 改 schema 后；建库前 |
 | `newdb.py` | 按 `schema.sql` 建空库：家族库 + 子库 + `meta` 六键 + `目录说明.md`；目标已存在就跳过，绝不覆盖 | `--family/--slug/--root/--period-unit/--dry-run` | 每次新建子库 |
-| `mkdict.py` | 旧家族 `dict`（11 列）→ 全局 14 列 `dict.db`，补 `scope='stage'` 骨架行，同键异写进冲突报告 | `--dry-run/--out/--report` | dict 真源变更后；新家族入库前 |
-| `mkid.py` | 阶段 3：从退役家族库搬 `id`/`id_number`，现算 `longitudinal_n`/`multi_record_n`，写 `ref_project` 与两库 `meta`（`subject_types`/`identity_grain`） | `--from-family-db/--family/--slug/--identity-grain` | 建空库后、回填前 |
-| `fill.py` | 阶段 5：读 13 列 `map.csv` 按依赖序 src→person→clin→`_modules_*`→`*_value` 回填；源 `.xlsx/.xls` 按 sheet+header_row、`.db` 按表名；`transform` 支持 `const:<值>` 与 `mint:<茎>`（发顺序号，同一源值跨 sheet 复用）；`missing_rule` 按源侧标记判缺（`NA` → `NULL`，D97 的修法）；无 dict 行不 ALTER；重跑先清本 src 旧行 | `--map/--root/--family/--slug/--src-root/--dry-run` | 每个列组一批，先 dry-run |
-| `preview.py` | 阶段 7：给刚建好的库出一张只读 HTML 预览（KPI / src 登记 / 表清单 / clin 逐列 dict+NULL+样例 / 抽样 / 门禁摘要），放根目录先给人看；`--gates` 才就地跑门禁 | `--root/--family/--slug/--out/--gates/--sample` | 每个库建完、汇报前 |
+| `mkdict.py` | 旧家族 `dict` → 全局 `dict.db`（列见契 3），补 `stage` 骨架行，同键异写进报告 | `--dry-run/--out/--report` | dict 真源变更后；新家族入库前 |
+| `mkid.py` | 阶段 3：搬 `id`/`id_number`，算 `longitudinal_n`/`multi_record_n`，写 `ref_project` 与两库 `meta` | `--from-family-db/--family/--slug/--identity-grain` | 建空库后、回填前 |
+| `fill.py` | 阶段 5：按依赖序回填 src→person→clin→`_modules_*`→`*_value`；按 sheet + header_row 或表名读源；`transform` 支持 `const:` / `mint:`；`missing_rule` 判缺；无 dict 行不 ALTER；重跑先清旧行 | `--map/--root/--family/--slug/--src-root/--dry-run` | 每个列组一批，先 dry-run |
+| `preview.py` | 阶段 7：只读 HTML 预览（KPI / src / 表清单 / clin 逐列 dict + NULL + 样例 / 门禁摘要）；`--gates` 就地跑门禁 | `--root/--family/--slug/--out/--gates/--sample` | 每个库建完、汇报前 |
 
 `--dry-run` 是默认姿势：先看它要写哪些路径、几行，再跑。除 `preview.py` 只读、`mkdict.py` 写 `{RAW}\Family\dict.db` 外，其余都不写 `_DataBase` 以外的地方
 （`newdb.py` 默认写 stage，`--root` 显式指真库时才写真库）。
@@ -88,7 +88,7 @@ up: My rule.md §5
 
 - 表名、列名、枚举值、单位代码、`qc.code`、`meta` 的键与值、文件名：ASCII snake_case。
 - 业务表字符串值：100% ASCII。病理 / 量表原文不入库；需要保留原文时，靠 `src_id` + `src_row` 回指源文件。
-- 中文原名只出现在两处：源文件本身、`map.csv` 的 `src_header`。
+- 中文原名只出现在两处：源文件本身、`map.csv` 的 `src_header`；CJK 例外见契 3。
 - 违反即 P1（D98）。
 
 ### 律 2 单一格式
@@ -104,20 +104,18 @@ up: My rule.md §5
 
 ### 律 4 dict 是格式真源
 
-`{RAW}\Family\dict.db` 的 `dict` 表是唯一格式真源。目标列的 `dtype` / `unit` / `unit_si` / `enum_values` / `missing_rule` / `canonical_id` 以 dict 为准：
+`{RAW}\Family\dict.db` 的 `dict` 表是唯一格式真源。目标列的 `dtype` / `unit` / `unit_si` / `enum_values` / `missing_rule` / `canonical_id` / `full_name_en` / `decimals` 以 dict 为准：
 
 - `map.csv` 与 dict 不一致 → 停，先裁决改哪边。
 - dict 里没有该列 → 不许 ALTER，先补 dict 行。
 - dict 行通过 `source='map:<slug>#<n>'` 指回 map.csv 行号。
 
-建该全局库**已落**（`mkdict.py`）：当时按 28 家族合并为 24,329 行（旧 11 列补 `unit_si` / `enum_values` / `canonical_id` 三列为 14 列，另追加 116 行 `scope='stage'` 骨架行；43 处同键异写进冲突报告）。
-**现行盘面**：`dict` 20,753 行，`meta` 11 行；`scope` 为 `stage` 116 行、`family` 24 行，其余为 `proj:<slug>`。以本轮计数为准，不编造与 24,329 的差额原因。
-D95 按 `DB5T_DICT` 读该表；旧家族库里的 `dict` 表未删（那是批 C）。
+**现行盘面**：`dict` 20,753 行，`meta` 11 行；`scope` 为 `stage` 116 行、`family` 24 行，其余为 `proj:<slug>`。以本轮计数为准。
+旧家族库里的 `dict` 表未删（批 C）。
 
 ### 过渡期口径（D95 / D96 / D98）
 
-代码已入 `gates.py`，判级先按 report-only：默认输出 `· 待修(report-only)`，`--strict` 或
-`DB5T_GATES_STRICT=1` 才写 `!! P1`。理由：这条判据有三块存量债不是「改完就对」的——
+代码已入 `gates.py`，默认 report-only（`--strict` 或 `DB5T_GATES_STRICT=1` 才写 `!! P1`）；三块存量债如下：
 
 | 码 | 存量（现测） | 翻 P1 的条件 |
 |---|---|---|
@@ -125,8 +123,7 @@ D95 按 `DB5T_DICT` 读该表；旧家族库里的 `dict` 表未删（那是批 
 | D96 | 56 / 80 个子库 `Σ clin.merged_n ≠ Σ src.rows(active)` | 每库重算 src.rows 与 merged_n 并留 dry-run 记录 |
 | D98 | 180,002 格（中文业务值为主，`SCC` 51,634 / `OTHERS` 46,672 / `EC` 16,138） | 按列裁决「该列本就该中文」还是「命名/单位该外置」 |
 
-翻 P1 的时机是试点 B（MM/zy_MM 重建）与试点 A（EC 重放）都跑通之后；在那之前把这三码当 P1 会让
-`gates all` 全线变红，红到看不出新问题。过渡期结束的标志：D95 只剩 0 项、D96 差额清零、D98 有逐列豁免清单。
+试点 B（MM/zy_MM 重建）与 A（EC 重放）跑通后翻 P1；D95 归零、D96 差额清零、D98 有逐列豁免清单为过渡期终点。
 
 ### 律 5 不可决即问（六类停列）
 
@@ -151,8 +148,15 @@ CREATE TABLE dict (
   aliases      TEXT,            -- 英文别名，竖线分隔；禁中文（律 1）
   unit         TEXT,
   unit_si      TEXT,
-  enum_values  TEXT,            -- M|F|U
+  enum_values  TEXT,            -- Male|Female|Missing
   canonical_id TEXT,            -- 对齐 lab-ref-ranges，如 lab.creatinine / lab.nlr
+  cluster      TEXT,            -- v1 簇名，如 lab_biochem / derived
+  full_name_en TEXT,            -- 全称权威；入口层见 meta.full_name
+  decimals     INTEGER,         -- 0–2；整数项目 / 量表 0
+  unit_old     TEXT,
+  conversion   TEXT,
+  conversion_source TEXT,
+  status       TEXT,
   source       TEXT,            -- 'map:<slug>#<row>'
   missing_rule TEXT,            -- null / na / pending
   description  TEXT,
@@ -163,7 +167,8 @@ CREATE TABLE dict (
 
 - `scope` 三级，解析优先级 `proj:<slug>` → `family` → `stage`。
 - `stage` 放所有子库共有的骨架列（`clin` 11 个头列 + 15 个 `path_*`、`person` / `qc` / `src` 全列）。
-- 家族库不再有 `dict` 表；目标态下 D88 / D95 与脚本读全局表（`DB5T_DICT`）。D95 已改读该表；D88 仍读家族库 `dict`（report-only）。
+- **扩展表与 CJK**：新增 item_alias / enum_set / enum_map / unit_conversion / extract_rule / extract_fixture / extract_override / ref_range；`enum_set` 至少含 sex=Male|Female|Missing、split=train|test、binary=Positive|Negative|Missing、smoking=Never|Former|Current|Missing；CJK 仅 extract 相关表，业务值仍 ASCII（律 1）。
+- 家族库不再有 `dict` 表；D88 / D89 / D95 与脚本读全局表（`DB5T_DICT`）；D88 仍 report-only。
 
 ## 契 4 每格可回溯
 
@@ -179,9 +184,9 @@ CREATE TABLE dict (
 
 - 身份键只认 `id_number`（`kind` 白名单见 `db-schema.md` 身份表节）；姓名只进 `id.name`，不参与判重（D41）。
 - 伪匿名编号不得当真名；9 段占位可多人共用，不判冲突。
-- `id.sex` / `id.birth_date` 入库时归一：`M` / `F` / `U`，日期 ISO。非 `M` / `F` / `U` 的 `sex` 一律停列送审（D99，尚未机器化）。
+- `id.sex` / `id.birth_date` 入库归一：`Male` / `Female` / `Missing`，日期 ISO；DB 存量 `M` / `F` / `U` 继续接受并映射记 `meta`；非 v1 值停列送审（D99，尚未机器化）。
 
-**PHI 边界（硬）**：`{RAW}\Family\<FAM>\_PHI\<FAM>db` 的 `id` / `id_number` 是库侧唯一允许放姓名、电话、身份证、地址的表。子工程根目录主数据里不进统计的工作单 `PHI` 是 `My rule.md` §P1 写明的项目侧例外，不改变库侧落点；子库 `clin` / `_modules_*` / `qc` / `*_value` 一律零 PHI，跨表引用只用 `family_uid`。
+**PHI 边界（硬）**：`{RAW}\Family\<FAM>\_PHI\<FAM>db` 的 `id` / `id_number` 是库侧唯一允许放姓名、电话、身份证、地址的表。子工程根目录主数据里不进统计的工作单 `phi` 是 `My rule.md` §P1 写明的项目侧例外，不改变库侧落点；子库 `clin` / `_modules_*` / `qc` / `*_value` 一律零 PHI，跨表引用只用 `family_uid`。
 
 ## 契 6 计数守恒
 
@@ -206,6 +211,8 @@ CREATE TABLE dict (
 | 不适用 | 有行、该列 `NULL` 且 `missing_rule='na'` | `na` |
 
 禁止用 `0` / `未知` / `空字符串` 冒充缺失。插补只在分析层做，库内不填。
+
+入口层定性列缺值写字面 `Missing`、数值列留空 / NULL，一列一域；`Missing` 是枚举一级，不得当 NULL 或与 NULL 混用；`map.csv` 的源侧缺值标记只用于数值列，不把定性 `Missing` 判成 NULL。
 
 ## 契 9 时点模型
 
@@ -247,13 +254,16 @@ _DataBase\
 - 自 `_DataBase` 起：`Family` 深 1，家族深 2，叶深 3，子库文件深 4。现行盘面已迁入 `{RAW}\Family\`。
 - 叶库预置官方模态空桩（白名单 7 对：`_modules_<mod>` + `<mod>_value`，即使现行工作簿空席不垫）；白名单外的特征域须成对追加，禁止多模态共用一张长表。不要把「库里已有某模态宽表」读成「这份工作簿有该模态数据」。
 
+## 契 12 数据标准 v1（库侧）
+
+- **v1 库侧**：分析入口层弃严格 `>50%` 缺失列（有 `Split` 按 `train`，否则全队列），保护 `Patient_ID` / `Split` / `Group` / 结局 / 时间列，记 `meta` / `qc`，源与库保留；库压缩只删可证无用列（全空 / 恒值 / 纯重复 / 统计量 / 纯标识 / 可重算），逐列记 `qc`，D42 记录 + 确认后删
+- **续**：库留输入的派生列 `role=derived` 不双存，`NLR`/`PLR` = `lab.nlr`/`lab.plr`（`unit=ratio`），统计 / 分析产物不入库；SI 存值，`meta` 记换算审计，`dict` 记规范，`decimals` 0–2；多结局用 `meta.outcome_candidate` + `OUTCOME_COLS` 运行时选择且所选须标记、不作预测变量；`LABEL_COL` 退役，ID 即标签列。
+
 ## D93–D99 实测基线
 
 下列数字在 `{RAW}` 量得，写入口径时照抄，不作二次估算。判级与摘要以 `db-gates.md` 码表为准；本节只补该表写不下的细分。
 
 - **D93**：软判三级为 `OUT_OF_RI`（疾病合法偏离，只报数）/ `UNIT_SUSPECT`（出区间且按已知因子反算落回）/ `IMPLAUSIBLE`（越过硬上限）。具体计数与「是否失败阈值」以码表 D93 为准。
-- **D94**：80 库 190 个不同 code / 6,100 行（`VALUE_DIRTY` 5,054 最多）。首发 16 码为底，旧 190 码按 `superseded_by` 归一；完整词表待另文件落盘。
-- **D97**：禁止用 `typeof` 四类占比判混合（会把 `INTEGER`+`REAL` 误报 32 列）。基线：真混合 0 列。
 - **D98** 值内糊单位 4 处：`OTHERS/ybc_STWZ.pain_duration`=`300d`、`SLE/mlh_SLE.disease_course`=`<9w`、`HZ/lln_HZ.pain_maximum`=`第一周`、`EGVB/js_TIPS_his.timing_raw`=`After`。另有中文列名 379 个、大写 124、单位内嵌 194 列。
 - **D99** `id.sex`：41,060 NULL + 男1,349 女1,039 男性447 M225 女性212 F211 m15（8 种写法混装，入库时归一）。
 

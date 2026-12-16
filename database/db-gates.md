@@ -50,7 +50,7 @@ generated: false
 | D39 | 同人多条无日期记录 | P1 | `multi_record_n>0` 且全 `UNK` 须有 `qc(UNK_MULTI_RECORD)` 定性 |
 | D40 | 裸号 join 禁止 | P0 | 按号关联必须 `(kind, number)` 成对，不得单号跨命名空间连接 |
 | D41 | 姓名不是键 | P0 | 不得用姓名合并身份行；匿名占位符须置 `NULL` |
-| D42 | 全空列留痕 | P2 | 源列 100% 空时逐列记 `qc(COLUMN_EMPTY)` |
+| D42 | 无用列记录与确认删除 | P2 | 全空 / 恒值 / 纯重复 / 统计量 / 纯标识 / 可重算列逐列留痕；确认无用才可删并记 `qc(COLS_DROPPED)`，禁批量删；全空记 `qc(COLUMN_EMPTY)` |
 | D43 | sheet 重复视图三条件 | P1 | 行数同 + 列集为子集 + 共有列逐格相等，缺一不得标 `dup_of` |
 | D44 | PHI 写前拦截 | P0 | `qc(PHI_COLUMN)` 与值级扫描 0 命中两条都要有 |
 | D45 | 普查覆盖 `src.blob` 宽表 | P0（口径级） | `is_wide=1` 的表不进 EAV，普查只扫行即无效 |
@@ -85,8 +85,8 @@ generated: false
 | D74 | 家族库 `meta` 必备键 | 只报数 | 家族库 `meta` 须有 `schema_version` / `family` / `built_at`；缺则列名。三键是「这个库按哪版 SCHEMA、属于哪家、什么时候建的」的唯一答案，缺了只能靠文件名猜 |
 | D75 | 号码三元唯一性 | P0 | `id_number` 按 `(kind, issuer, value)` 三元判唯一：同一三元被 ≥2 个 `family_uid` 持有 ⇒ 号码冲突。`issuer` 是**命名空间**（`lxj_ACN\|体检编号`），同号在不同命名空间是不同号；`issuer` 为空的号码单独计数（裸号 join 的前置风险）。占位段（`9xxxxx`）共享号码只报数 |
 | D87 | `id` / `clin` 结构指纹 | P1（先 report-only） | 指纹是**列名 + 列序**，不是行数：`id` 24 列、`clin` 头 11 列按名按序逐字比对（`SELECT name FROM pragma_table_info`），`clin.schema_block` 须为 `clin-v2`。列序不符即「物理序没重建」，靠 `ADD COLUMN` 加出来的库一律中招 |
-| D88 | `dict` 覆盖与登记完整 | P1 | `id` / `clin` / `_modules_*` 每列须有 `dict` 行且 `full_name` 非空；定性列须有 `value_map`，数值列须有 `unit`。`clin` 一个 176 列的库只登记 30 行是常态，判据按「列 − 已登记」报数，不按比例 |
-| D89 | 列名缩写合规 | P1 | 正则 `^[a-z][a-z0-9_]{1,30}$`；命中中文 / 大写 / `_\d+$` 后缀族 / SQL 保留字即报；`*_raw` 无 `*_canon` 配套只报数。缩写须在 `dict.full_name` 给全称，不靠猜 |
+| D88 | `dict` 覆盖与登记完整 | P1 | `id` / `clin` / `_modules_*` 每列须有全局 `dict` 行且 `full_name_en` 非空（入口层 `meta.full_name`）；定性列须有 `value_map`，数值列须有 `unit`。`clin` 一个 176 列的库只登记 30 行是常态，判据按「列 − 已登记」报数，不按比例 |
+| D89 | 列名缩写合规 | P1 | 正则 `^[a-z][a-z0-9_]{1,30}$`；命中中文 / 大写 / `_\d+$` 后缀族 / SQL 保留字即报；`*_raw` 无 `*_canon` 配套只报数。缩写须在 `dict.full_name_en` 给全称（入口层 `meta.full_name`），不靠猜 |
 | D90 | 空值不挪位 | P2（`subject_label` 越界升 P1） | 统计占位词（`无` / `/` / `-` / `NA` / `?` / `0` 填充）与真 NULL 并存即报；`id.subject_label` 出现迁移后新写的号码或姓名升 P1。**空与「填了个占位词」在库里同形**，与 D44 / D52 同一类陷阱 |
 | D91 | 病理长文本不得入 `clin` | P2 | 除 `path_dx` / `path_other` / `ihc_panel_raw` 外，`clin` 任一 TEXT 列 max 长度 >200 即报；`path_dx` >1000 字须有 `qc(PATH_DX_LONG)`。只报数：先把长列点出来，再决定拆哪一列 |
 | D92 | 入表清洗残留 | P2 | 值内嵌单位（`\d+\s*(mm|cm|%)`）、`值+单位` 与 `号+名` 拼接串、全角数字、`#VALUE!` / `#N/A` 公式残值、行内换行、首尾空白；逐列报数。实测 `lvsi0` 里 108 个 `#VALUE!` 与 `g分级` 的 `I/高/1/0` 混装都属此类 |
@@ -96,7 +96,7 @@ generated: false
 | D96 | 计数守恒 | P1（默认 report-only，`--strict` 转 P1） | `Σ clin.merged_n = Σ src.rows`（`src.status='active'`）。 |
 | D97 | 列格式纯度 | 尚未机器化 / report-only | 按域判混合；禁 `typeof` 四类占比（曾误报 32 列）。基线：真混合 0 列。 |
 | D98 | 命名与外置单位 | P1（默认 report-only，`--strict` 转 P1） | 标识与业务字符串须 ASCII（律 1）；列名不得内嵌单位。基线：中文列名 379、大写 124、单位内嵌 194、值内糊单位 4 处（见契约）。 |
-| D99 | 枚举值域 | 尚未机器化 / report-only | 取值须落在 dict `enum_values`。基线：`id.sex` 41,060 NULL 且 8 种写法混装（细分见契约），入库时归一。 |
+| D99 | 枚举值域 | 尚未机器化 / report-only | 取值须落在 dict `enum_values`；入口层 Sex=Male/Female/Missing，DB 存量 M/F/U 接受并映射记 `meta`。基线：`id.sex` 41,060 NULL 且 8 种写法混装，入库时归一。 |
 
 - **机器点**：`D1`–`D22` 在 `verify_db.py`（`{CODES}\tools\db-library\verify_db.py`）；`D23`–`D99` 的 5t 实现落 `{CODES}\tools\db-library\db5t\gates.py`（跨库项用只读 `ATTACH` / `file:?mode=ro` 打开家族库），判据用的 SCHEMA / 全局 dict 由 `db5t\paths.py` 解析（`DB5T_BATCH` / `DB5T_ROOT` / `DB5T_SCHEMA` / `DB5T_DICT`）。**文档编号与代码输出必须逐条对应**（已入 `gates.py` 的码）。
   `D95` / `D96` / `D98` 代码已入，判级为 P1 但**默认 report-only**（输出 `· 待修(report-only)`，`--strict` 或 `DB5T_GATES_STRICT=1` 才写 `!! P1`），过渡期与翻级条件见 `db-build-contract.md`「过渡期口径」；`D93` / `D94` / `D97` / `D99` 恒 report-only，不是已生效 P1。

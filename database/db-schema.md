@@ -16,6 +16,7 @@ owns: [P2, P3]
   `<mod>_value` 是 `_modules_<mod>` 的配对长表，删单等于删该模态全部测量值。 叶库预置官方模态 7 对空桩（`_modules_<mod>` + `<mod>_value`）；现行工作簿按「空席不垫」省略无内容的官方模态，不要把「库里已有某模态宽表」读成「这份工作簿有该模态数据」。白名单外的特征域可以追加，但仍须成对，禁止多模态共用一张长表。
 - **表族三组、各管一段**：`clin` 是唯一「人 × 时点」主表；`_modules_<mod>` 只收不宜拉长的矩阵（组学 / 谱图 / ICC / 相关矩阵 / 影像组学）；`qc` 只收门禁结果与人工裁决。三组之外要建表，先在本节登记再建，不靠临时命名。
 - **表名与语义固定**：临床特征表名 `clin`（`cln` 只作别名，不建表）；`_modules_<mod>` 收计算测量（影像、影像组学、谱图、连接 / 网络指标、代谢组）；`<mod>_value` 是 values 长表（`exam_uid` / `entity` / `feature` / `value` / `unit`），与 `_modules_<mod>` 的「一次检查一行」配对，**不是验证子集**——删 `*_value` 等于删全部模块测量值（实测 EC `radi_value` 568,106 行、全库 `*_value` 6,775,401 行），禁止。旧名 `<mod>_val` 已停用（`val` 与 validation 混），退役库保留旧名；门禁与工具按两种后缀都认。
+- **入口层映射**：`StudyDate` 只进 `phi`，`cln` 用派生区间 / 时长；`Patient_ID` 用 fuid 或项目伪匿名，不得为姓名，拼写 `Patient_ID`；`dict` 只指全局 `{RAW}\Family\dict.db`（题目说明用工作单 `meta`，扩展见 `db-build-contract.md`）。
 - **量表进 `clin`，指标进模块**：问卷 / 量表 / 认知条目（PSQI、PQSI、TST、SE、SOL 等）是「人 × 时点」临床特征，落 `clin` 列；由影像或信号算出的标量指数（ALPS 等）落 `_modules_<mod>`。同一源表两类列并存时按语义拆表，不混表、不两边并存。
 - **验证组是列不是表**：训练 / 验证划分落 `clin` 的 `group_v`（或 `cohort` / `group_raw` / `group_canon`）列，须在 `dict` 登记 `role='group'`；不建队列表、不删数据、不以文件名区分。
 - **拆表留痕**：按语义拆表须在 `dict` 逐表登记列，并在子库 `meta.business_tables` 列全表名；`src` 源行保留。
@@ -60,7 +61,7 @@ owns: [P2, P3]
 | 03 | `subject_label` | TEXT | **原样兼容列**：只留迁移时的原值，**不再写新值**，不得承载姓名或新号码 |
 | 04 | `name` | TEXT | 中文姓名，形态见「入表前清洗」 |
 | 05 | `name_pinyin` | TEXT | 大写、单空格分隔；`1-CAO-YAN` 这类「序号-姓名」串拆开，序号进 `patient_id` |
-| 06 | `sex` | TEXT | `M` / `F` / `U` |
+| 06 | `sex` | TEXT | `Male` / `Female` / `Missing`（DB 存量 `M` / `F` / `U` 接受，映射记 `meta`） |
 | 07 | `birth_date` | TEXT | ISO 8601；只有年月写 `YYYY-MM` 并在 `note` 记精度 |
 | 08 | `id_card` | TEXT | 脱敏：前 3 + 11 个 `*` + 后 4；末位 `X` 大写；**不存明文** |
 | 09 | `phone` | TEXT | 脱敏：前 3 + `****` + 后 4；13 位「区号-号码」先规范化再脱敏 |
@@ -72,7 +73,7 @@ owns: [P2, P3]
 | 22–23 | `created_on` / `updated_on` | TEXT | `YYYY-MM-DD HH:MM:SS` |
 | 24 | `note` | TEXT | 别名、精度、迁移说明；不放业务信息 |
 
-- **`sex` 入库归一**：`男` / `1` → `M`，`女` / `2` → `F`，只许 `M` / `F` / `U`；其它停列送审（D99，尚未机器化）。
+- **`sex` 入库归一**：`男` / `1` → `Male`，`女` / `2` → `Female`，值域 `Male` / `Female` / `Missing`；DB 存量 `M` / `F` / `U` 接受并在 `meta` 映射，其它停列送审（D99，尚未机器化）。
 - **一列一号、余号进 `id_number`**：`id` 每类号只放一个，其余全部落 `id_number(family_uid, kind, issuer, value)`；`kind` 白名单随 v2 扩为 `inpatient` / `outpatient` / `mrn` / `imaging` / `pathology` / `sample` / `study` / `other`（`other` 是既有主力号种，实测 8,588 行，**不得改名**；`misc` 只作列名，不作 `kind`）。同号在不同 `issuer` 是不同号（D75）。
 - **`subject_label` 是兼容列不是键空间**：EC 实测 1,447 个非空值里拼音 747、号名混装 326、纯数字 9、其他 365；**禁止**回填、禁止据此 join（D90 兜底）。
 - **只许重建、不许 `ALTER` 改序**：`ADD COLUMN` 只能追加到末尾，物理序 24 列只能靠 `CREATE TABLE id_v2(…)` → `INSERT … SELECT` → 换名 → 重建 `id_number` 外键；动土前 `VACUUM INTO` 全库备份、`PRAGMA integrity_check`、落盘后逐列核行数与空值数（空值数变化 = 搬串列了）。
