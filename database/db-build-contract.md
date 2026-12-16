@@ -6,33 +6,11 @@ up: My rule.md §5
 
 # 建库契约（契 1–10）
 
-- 管：新库从零建的硬约束（契 1–10、律 1–5）、全局 `{RAW}\Family\dict.db`、目录目标态、决策基线。
-- 不管：既有表结构细目与 DICOM 映射（→ `db-schema.md`）；D 码正文（→ `db-gates.md`，D93 / D94 / D97 / D99 尚未机器化 / report-only，D95 / D96 / D98 已入 gates.py）；家族桶与台账落点（→ `db-library-layout.md`）；建库做法 → 细 ID `db-library`。
-- 分工：本节说必须怎样，门禁说怎么判，流水线说怎么做。D93–D99 只在 `db-gates.md` 写判据，本节只引用编号。
+- 管：新库从零建的硬约束（契 1–10、律 1–5）、全局 `{RAW}\Family\dict.db`、目录目标态。
+- 不管：既有表结构细目、`id` v2 / `clin` v2 / 病理段与 DICOM 映射（→ `db-schema.md` / `db-schema-identity.md`）；D 码正文分见两册；`db-gates.md` 管 D1–D75；`db-gates-data.md` 管 D87+；决策基线、契 12 数据标准 v1（库侧）、D93–D99 实测基线（→ `db-adjudication.md`）；家族桶与台账落点（→ `db-library-layout.md`）；建库做法 → 细 ID `db-library`。
+- 分工：本节说必须怎样，门禁说怎么判，流水线说怎么做。D93–D99 只在 `db-gates-data.md` 写判据，本节只引用编号。
 
 本节约束「新库从零建」。现行盘面的家族树、家族库 `dict` 表与 `_thesis` 夹，在另点名搬迁 / 重建之前可以仍在旧位；本文件不把搬盘或重建写成已执行。
-
-## 决策基线
-
-本轮给定，作新库口径；不在本文件改 `id_number.kind`，也不把试点重建写成已做：
-
-| # | 口径 |
-|---|---|
-| 1 | 多时点白名单只有 `SCH/js_SCH`、`PAH/lxf_PAH`；`zjl_RDL` 数据不动，另加 meta 例外位。不得由任意库自行设 `multi_visit_exempt=1`。 |
-| 2 | `ybc_BONETUMOR` 与 `ybc_STWZ` 零交集（3,422 vs 590 人），不是同一队列；改名归档 `ybc_BONETUMOR_screen`，标 `kind=screen_pool`，不删。 |
-| 3 | 不设同月多次检查；随访按「间隔 ≥6 个月一次」；术前 / 术后按实际时间。 |
-| 4 | `dict` / `qc` 不放中文映射；映射在入库前由 `map.csv` 台账解决；CJK 例外仅 extract 相关表（契 3）。 |
-| 5 | 「列名与值语义不符」算停列第 6 类。 |
-| 6 | **已落地**：`dict` 是全局单表 `{RAW}\Family\dict.db`；31 个家族夹已进 `{RAW}\Family\`，旧家族树不再作活路径。桶级盘面 → `db-library-layout.md` §4。 |
-| 7 | 试点重建现库、开工前备份（不用影子库）是待另点名的操作口径；本批未备份、未重建、未改现行家族 `.db`。 |
-| 8 | DB 数据按实际填写，参考区间只作软门。 |
-| 9 | `NLR` / `PLR` 要有 `canonical_id`（`lab.nlr` / `lab.plr`，`role=derived`，`unit=ratio`）。 |
-| 10 | `dict` 按 v1 扩展并新增扩展表（契 3）；回填 `canonical_id`（当前全 NULL）。 |
-| 11 | `id_number.kind` 增加 `accession` 为单独一批，本文件与本批不改 kind 白名单。 |
-| 12 | `sex` 值域与存量映射见契 5 / D99。 |
-| 13 | 枚举值域门禁单开 D99（尚未机器化，report-only）。 |
-| 14 | 家族库不留 `dict`；`__zip` 双下划线；勿建 `_thesis`，论文落 `__zip\thesis\<slug>\`；实体改挂待另点名。 |
-| 15 | `_PHI` 只放身份；`clin` / `_modules_*` / `qc` 零 PHI。 |
 
 ## 契 1 三份契约先于第一个字节
 
@@ -182,7 +160,7 @@ CREATE TABLE dict (
 
 先建身份、再填值。顺序不可颠倒：身份聚类错，后面所有值都挂错人。
 
-- 身份键只认 `id_number`（`kind` 白名单见 `db-schema.md` 身份表节）；姓名只进 `id.name`，不参与判重（D41）。
+- 身份键只认 `id_number`（`kind` 白名单见 `db-schema-identity.md`）；姓名只进 `id.name`，不参与判重（D41）。
 - 伪匿名编号不得当真名；9 段占位可多人共用，不判冲突。
 - `id.sex` / `id.birth_date` 入库归一：`Male` / `Female` / `Missing`，日期 ISO；DB 存量 `M` / `F` / `U` 继续接受并映射记 `meta`；非 v1 值停列送审（D99，尚未机器化）。
 
@@ -253,19 +231,6 @@ _DataBase\
 - `__zip` 下普通叶仍 ≤2 层（`__zip\<leaf>\<文件>`）；`__zip\thesis\<slug>\<文件>` 是学位支例外。
 - 自 `_DataBase` 起：`Family` 深 1，家族深 2，叶深 3，子库文件深 4。现行盘面已迁入 `{RAW}\Family\`。
 - 叶库预置官方模态空桩（白名单 7 对：`_modules_<mod>` + `<mod>_value`，即使现行工作簿空席不垫）；白名单外的特征域须成对追加，禁止多模态共用一张长表。不要把「库里已有某模态宽表」读成「这份工作簿有该模态数据」。
-
-## 契 12 数据标准 v1（库侧）
-
-- **v1 库侧**：分析入口层弃严格 `>50%` 缺失列（有 `Split` 按 `train`，否则全队列），保护 `Patient_ID` / `Split` / `Group` / 结局 / 时间列，记 `meta` / `qc`，源与库保留；库压缩只删可证无用列（全空 / 恒值 / 纯重复 / 统计量 / 纯标识 / 可重算），逐列记 `qc`，D42 记录 + 确认后删
-- **续**：库留输入的派生列 `role=derived` 不双存，`NLR`/`PLR` = `lab.nlr`/`lab.plr`（`unit=ratio`），统计 / 分析产物不入库；SI 存值，`meta` 记换算审计，`dict` 记规范，`decimals` 0–2；多结局用 `meta.outcome_candidate` + `OUTCOME_COLS` 运行时选择且所选须标记、不作预测变量；`LABEL_COL` 退役，ID 即标签列。
-
-## D93–D99 实测基线
-
-下列数字在 `{RAW}` 量得，写入口径时照抄，不作二次估算。判级与摘要以 `db-gates.md` 码表为准；本节只补该表写不下的细分。
-
-- **D93**：软判三级为 `OUT_OF_RI`（疾病合法偏离，只报数）/ `UNIT_SUSPECT`（出区间且按已知因子反算落回）/ `IMPLAUSIBLE`（越过硬上限）。具体计数与「是否失败阈值」以码表 D93 为准。
-- **D98** 值内糊单位 4 处：`OTHERS/ybc_STWZ.pain_duration`=`300d`、`SLE/mlh_SLE.disease_course`=`<9w`、`HZ/lln_HZ.pain_maximum`=`第一周`、`EGVB/js_TIPS_his.timing_raw`=`After`。另有中文列名 379 个、大写 124、单位内嵌 194 列。
-- **D99** `id.sex`：41,060 NULL + 男1,349 女1,039 男性447 M225 女性212 F211 m15（8 种写法混装，入库时归一）。
 
 ## 契 11 入库判据（数据清洗裁定）
 

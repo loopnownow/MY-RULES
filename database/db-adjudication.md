@@ -1,12 +1,12 @@
 ---
 name: db-adjudication
-description: L1 子页：入库判据（数据清洗裁定）、入表前清洗、建库工程约束——用户裁定与实测教训。
+description: L1 子页：入库判据（数据清洗裁定）、入表前清洗、建库工程约束、决策基线、契 12 与 D93–D99 实测基线——用户裁定与实测教训。
 up: My rule.md §5
 ---
 
 # 入库判据与工程约束
-- 管：入库判据（数据清洗裁定）、入表前清洗口径、建库工程约束（改门禁 / 写 build 时逐条对照）。
-- 不管：建库契约与全局 `dict`（→ `db-build-contract.md`）；表结构与 `id` v2 / `clin` v2 / 病理段（→ `db-schema.md`）；D 码表（→ `db-gates.md`）；家族桶与台账（→ `db-library-layout.md`）。
+- 管：入库判据（数据清洗裁定）、入表前清洗口径、建库工程约束（改门禁 / 写 build 时逐条对照）、决策基线、契 12 数据标准 v1（库侧）、D93–D99 实测基线。
+- 不管：建库契约与全局 `dict`（→ `db-build-contract.md`）；表结构与 `id` v2 / `clin` v2 / 病理段（→ `db-schema.md` / `db-schema-identity.md`）；D 码表：`db-gates.md` D1–D75；`db-gates-data.md` D87+；家族桶与台账（→ `db-library-layout.md`）。
 
 ## 1 入库判据（数据清洗裁定）
 
@@ -65,7 +65,7 @@ up: My rule.md §5
 - **入口层值域**：`Sex` = `Male` / `Female` / `Missing`；`Split` = `train` / `test`；二分类 = `Positive` / `Negative` / `Missing`；`Smoking` = `Never` / `Former` / `Current` / `Missing`；DB 存量 `M` / `F` / `U`、`0` / `1`、`training` 继续接受，映射记 `meta`；新入口值只用 v1。
 - **IHC 与 reader**：IHC 任一 `+`（含 1+ / 2+ / 3+）记 `Positive`，`-` / 阴性 / 未见记 `Negative`，未查 / 未做 / 空记 `Missing`；空白 IHC 不得当 `Negative`。人工读值在 `meta.reader` 记 `doctor`，仪器读记 `instrument`，未知留空。
 - **缺值**：定性列写 `Missing`、数值列留空 / NULL，一列一域；插补前先把字面 `Missing` 当缺值，不当类别；缺失 20–50% 仍须问主人，禁静默插补。
-- **`>50%` 弃列**：只在分析入口层对严格 `>50%` 缺失的列弃用；有 `Split` 按 `train` 算，否则全分析队列；`Patient_ID` / `Split` / `Group` / 结局 / 时间列永不弃；弃列与缺失率记 `meta` / `qc`；源文件与子库保留，`clean-data` 底座不删列；历史项目不批量改，除非当轮点名迁移。
+- **`>50%` 弃列**：只在分析入口层对严格 `>50%` 缺失的列弃用；有 `Split` 按 `train` 算，否则全分析队列；`Patient_ID` / `Split` / `Group` / 结局 / 时间列永不弃；弃列回执为流水线 `ref\qc_missingness_drop.json`（列名 + 缺失率），流水线不得改写输入工作簿，release / QC 步骤把弃列与缺失率镜像进工作簿 `meta` / `qc`，`cox_source` 源框同口径弃列；源文件与子库保留，`clean-data` 底座不删列；历史项目不批量改，除非当轮点名迁移。
 - **单位与小数位**：值以 SI 存；试剂依赖换算（D-dimer FEU/DDU、troponin 等）停列送审，禁静默换算；小数位 0–2 按项设定，整数项目 / 量表 0。
 - **派生列**：库保留原始输入；派生列记 `role=derived` 与公式，不双存；源只有派生值时按原值保留，不造输入；统计量 / 分析产物不入库（`NLR` / `PLR` = `lab.nlr` / `lab.plr`，`unit=ratio`）。
 - **库压缩删列**：只删可证无用列：全空 / 恒值 / 纯重复或别名 / 统计量或汇总 / 纯标识（已移 `phi` 或 id）/ 可由现有输入重算；逐列记 `qc`，确认无用才删，禁批量删（D42）。
@@ -73,3 +73,38 @@ up: My rule.md §5
 - **抽取流水线**：docx / txt / pdf → 归一（先上标、NFKC、µ / μ / u、全半角、空白）→ 标签锚定 regex（命名组 value / unit / op / qualifier）→ 数值解析（千分位、比较符、区间、±）→ 单位换算 → 按 dict.decimals 取整 → 枚举映射 → 合理性检查 → 暂存（`extract_run` / `extract_hit` / `extract_review`）→ 复核 → `extract_apply` 写入 `cln`；不得直写 `cln`。
 - **抽取边界**：排除参考区间、mean±SD / CI、Table 1 汇总；`未查 / 未做 / not reported` 不作测量值抽取（IHC 仍记 `Missing`）；`<` / 删失值默认禁写，`allow_censored` 才可用；`未见` = `Negative`，`未查 / 未做` = `Missing`。
 - **CJK 例外**：库内业务值仍 ASCII；仅 extract 相关表（`item_alias` 别名、`extract_rule` 正则、`enum_map` 枚举源值、`extract_fixture` 文本、`extract_override` 覆写）许 CJK。
+
+## 决策基线
+
+本轮给定，作新库口径；不在本文件改 `id_number.kind`，也不把试点重建写成已做：
+
+| # | 口径 |
+|---|---|
+| 1 | 多时点白名单只有 `SCH/js_SCH`、`PAH/lxf_PAH`；`zjl_RDL` 数据不动，另加 meta 例外位。不得由任意库自行设 `multi_visit_exempt=1`。 |
+| 2 | `ybc_BONETUMOR` 与 `ybc_STWZ` 零交集（3,422 vs 590 人），不是同一队列；改名归档 `ybc_BONETUMOR_screen`，标 `kind=screen_pool`，不删。 |
+| 3 | 不设同月多次检查；随访按「间隔 ≥6 个月一次」；术前 / 术后按实际时间。 |
+| 4 | `dict` / `qc` 不放中文映射；映射在入库前由 `map.csv` 台账解决；CJK 例外仅 extract 相关表（契 3）。 |
+| 5 | 「列名与值语义不符」算停列第 6 类。 |
+| 6 | **已落地**：`dict` 是全局单表 `{RAW}\Family\dict.db`；31 个家族夹已进 `{RAW}\Family\`，旧家族树不再作活路径。桶级盘面 → `db-library-layout.md` §4。 |
+| 7 | 试点重建现库、开工前备份（不用影子库）是待另点名的操作口径；本批未备份、未重建、未改现行家族 `.db`。 |
+| 8 | DB 数据按实际填写，参考区间只作软门。 |
+| 9 | `NLR` / `PLR` 要有 `canonical_id`（`lab.nlr` / `lab.plr`，`role=derived`，`unit=ratio`）。 |
+| 10 | `dict` 按 v1 扩展并新增扩展表（契 3）；回填 `canonical_id`（当前全 NULL）。 |
+| 11 | `id_number.kind` 增加 `accession` 为单独一批，本文件与本批不改 kind 白名单。 |
+| 12 | `sex` 值域与存量映射见契 5 / D99。 |
+| 13 | 枚举值域门禁单开 D99（尚未机器化，report-only）。 |
+| 14 | 家族库不留 `dict`；`__zip` 双下划线；勿建 `_thesis`，论文落 `__zip\thesis\<slug>\`；实体改挂待另点名。 |
+| 15 | `_PHI` 只放身份；`clin` / `_modules_*` / `qc` 零 PHI。 |
+
+## 契 12 数据标准 v1（库侧）
+
+- **v1 库侧**：分析入口层弃严格 `>50%` 缺失列（有 `Split` 按 `train`，否则全队列），保护 `Patient_ID` / `Split` / `Group` / 结局 / 时间列；弃列回执 `ref\qc_missingness_drop.json`，流水线不改输入工作簿，release / QC 步骤镜像进工作簿 `meta` / `qc`，`cox_source` 同口径弃列；源与库保留；库压缩只删可证无用列（全空 / 恒值 / 纯重复 / 统计量 / 纯标识 / 可重算），逐列记 `qc`，D42 记录 + 确认后删
+- **续**：库留输入的派生列 `role=derived` 不双存，`NLR`/`PLR` = `lab.nlr`/`lab.plr`（`unit=ratio`），统计 / 分析产物不入库；SI 存值，`meta` 记换算审计，`dict` 记规范，`decimals` 0–2；多结局用 `meta.outcome_candidate` + `OUTCOME_COLS` 运行时选择且所选须标记、不作预测变量；`LABEL_COL` 退役，ID 即标签列。
+
+## D93–D99 实测基线
+
+下列数字在 `{RAW}` 量得，写入口径时照抄，不作二次估算。判级与摘要以 `db-gates-data.md` 码表为准；本节只补该表写不下的细分。
+
+- **D93**：软判三级为 `OUT_OF_RI`（疾病合法偏离，只报数）/ `UNIT_SUSPECT`（出区间且按已知因子反算落回）/ `IMPLAUSIBLE`（越过硬上限）。具体计数与「是否失败阈值」以码表 D93 为准。
+- **D98** 值内糊单位 4 处：`OTHERS/ybc_STWZ.pain_duration`=`300d`、`SLE/mlh_SLE.disease_course`=`<9w`、`HZ/lln_HZ.pain_maximum`=`第一周`、`EGVB/js_TIPS_his.timing_raw`=`After`。另有中文列名 379 个、大写 124、单位内嵌 194 列。
+- **D99** `id.sex`：41,060 NULL + 男1,349 女1,039 男性447 M225 女性212 F211 m15（8 种写法混装，入库时归一）。

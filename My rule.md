@@ -1,7 +1,7 @@
 ---
 name: My rule
 description: L0 常驻层：裁决顺序、硬闸、授权矩阵、交付落点、路由第一跳、QC。
-routes: [workspace-layout.md, retired-paths.md, zone-del.md, zone-database.md, db-library-layout.md, db-schema.md, db-build-contract.md, db-gates.md, db-adjudication.md, zone-docs.md, library-taxonomy.md, zone-projects.md, project-ref-layout.md, manuscript-docx.md, project-fact-lookup.md, execution.md, network-security.md, skills.md, local-overlay.md, run-receipt.md, QC.md, README.md]
+routes: [workspace-layout.md,retired-paths.md,zone-del.md,zone-database.md,db-library-layout.md,db-schema.md,db-schema-identity.md,db-build-contract.md,db-gates.md,db-gates-data.md,db-adjudication.md,zone-docs.md,library-taxonomy.md,zone-projects.md,project-ref-layout.md,manuscript-docx.md,project-fact-lookup.md,execution.md,network-security.md,skills.md,local-overlay.md,run-receipt.md,README.md]
 owns: [W1, W2, W3, W4, W5, X1, P1, S1, S2]
 ---
 
@@ -69,8 +69,7 @@ owns: [W1, W2, W3, W4, W5, X1, P1, S1, S2]
 |---|---|
 | 盘面 / 根目录总图 / 退役禁建 / 旧根去向 | `workspace-layout.md`、`retired-paths.md` |
 | `{DEL}` / 三档 / 新建禁区 / 旧稿落点 / 位置授权矩阵 | `zone-del.md` |
-| `_DataBase` 家族分桶 / `_` 分支 / 家族桶 `_PHI`、`__zip` / 家族库与子库 / 散表归并 / 台账 | `zone-database.md`、`db-library-layout.md` |
-| `id` 表 / 病理段 / 入表清洗 / DICOM 映射 / D 码与库门禁 / 入库判据 / 建库契约 / 全局 dict / map.csv | `db-schema.md`、`db-gates.md`、`db-adjudication.md`、`db-build-contract.md` |
+| `_DataBase` 家族分桶/`_` 分支/家族桶 `_PHI`、`__zip`/家族库与子库/散表归并/台账/`id` 表/病理段/入表清洗/DICOM 映射/D 码与库门禁/入库判据/建库契约/全局 dict/map.csv | `zone-database.md`、`db-library-layout.md`、`db-schema.md`、`db-schema-identity.md`、`db-gates.md`、`db-gates-data.md`、`db-adjudication.md`、`db-build-contract.md` |
 | `{doc_root}` / harvest / `{mem_root}` / `{lib_root}` / 库分类 L1–L2 / 批件 / 期刊池 | `zone-docs.md`、`library-taxonomy.md` |
 | 阶段夹 / closeout / accepted 收工 / archived / 子工程约定 / 交付落点总表 | `zone-projects.md` |
 | 项目 `ref\` 地图 / 稿名 / 幂等 | `project-ref-layout.md` |
@@ -81,7 +80,6 @@ owns: [W1, W2, W3, W4, W5, X1, P1, S1, S2]
 | 网络 / 敏感外发 / 代理 / 留痕 | `network-security.md` |
 | 技能库 / PR 同步 / 演进 | `skills.md` |
 | 本机覆盖层 | `local-overlay.md` |
-| 规则 QC / 门 | `QC.md` |
 | 三仓分工 / 内容该放哪 | `README.md` |
 | 派单 / 盯梢 | 席位 `00_orchestrator`（派单与盯梢契约） |
 | 文献 / 选刊 / 统计 / 建模 | 挂 `03_research` / `find-journal` / `02_data-processing` |

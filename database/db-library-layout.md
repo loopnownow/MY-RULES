@@ -51,13 +51,14 @@ up: zone-database.md
 - **项目 `phi` 工作单（§P1 例外）**：`phi` 小写固定名；含同一 `Patient_ID` 键 + `uid`（fuid 或伪匿名）+ Name / Name_Suffix / BirthDate / StudyDate / Phone / ID_Card / Address + 身份号（门诊 / 住院 / 病理 / 影像 / 样本 / 体检 / MRN）。该工作单只留本机，不进任何仓、回执、聊天或备忘录；住院号 / 门诊号现有落点不因本条例外强制搬入，已有工程不自动增表或搬列，除非当轮点名；整本快照若含 `phi` 按同口径只留本机。
 - **`phi` 固定非统计**：不写 `settings.ini`、console / 预览不读、不导出、不列为可选工作单；`_PHI` 家族库仍是库侧身份落点。P1 不放宽：姓名 / 证件 / 电话 / 地址不进 `cln` / `rad` / `qc` / `icc` 任何分析工作单或子库。
 - **`Patient_ID` 与 `StudyDate`**：仅当 `phi` 存在且 fuid 与 phi 的 id 匹配时用 fuid 作 `Patient_ID`，否则用项目伪匿名 `P001…`；`Patient_ID` 不得为姓名，不写 `Pateint_ID`。`StudyDate` 只留 `phi`，`cln` 用派生区间 / 时长。
-- **入口层工作单**：题目主数据 / 分析入口工作簿的工作单名固定小写七张：`cln` / `rad` / `qc` / `icc` / `meta` / `phi` / `changelog`；不增任意工作单，crosswalk / 合并记录 / 台账 / 子集清单进 `ref\`；新项目用七张，历史项目不批量迁移，除非当轮点名。
-- **`meta` 工作单**：每题数据说明，替代旧题目级 `dict` 工作单；`dict` 只指全局 `{RAW}\Family\dict.db`，不是工作单。逐列 cluster / standard_name / full_name / dtype / unit_si / unit_old / conversion_factor / conversion_offset / conversion_source / enum_values / decimals / plausible_low / plausible_high / role / outcome_candidate / derivation / reader / source / note。
+- **入口层工作单**：题目主数据 / 分析入口工作簿的工作单名固定小写七张：`cln`/`rad`/`qc`/`icc`/`meta`/`phi`/`changelog`；不增任意工作单，crosswalk/合并记录/台账/子集清单进 `ref\`；新项目用七张，历史项目不批量迁移，除非当轮点名。
+- **`meta` 工作单**：每题数据说明，替代旧题目级 `dict` 工作单；`dict` 只指全局 `{RAW}\Family\dict.db`，不是工作单。v1 布局为一张长表：`scope | name | value | cluster | full_name | dtype | unit_si | unit_old | conversion_factor | conversion_offset | conversion_source | enum_values | decimals | plausible_low | plausible_high | role | outcome_candidate | derivation | reader | source | note`。
+- **`meta` 行口径**：`scope=workbook`：`name` 工作簿键、`value` 值；`scope=column`：`name` 标准列名、其余字段；表头同时含 `scope`/`name`/`outcome_candidate` 即 v1 meta，无 v1 meta 的旧簿忽略、不判失败。
 - **`meta` / `changelog` 定位**：`meta` 仅描述，`OUTCOME_COLS` 仍是运行时真源；所选结局须全被 `meta` 标 `outcome_candidate`，闸 / 一致性检查须核；`meta` / `changelog` 不作统计入口，不写进 `settings.ini` 数据表键；全称 / 单位 / 小数位 / 换算以全局 `dict` 为权威，`meta` 记项目应用。
-- **`meta` 工作簿级键与 `changelog`**：工作簿级 release_date / clin_asof / imaging_asof / qc_asof / period_unit / standard_version / unit_system / id_policy；`changelog` 收 release_date / sheets_changed / n / reason / snapshot，现行 as-of 日期写在 `meta`。
+- **`meta` 工作簿级键与 `changelog`**：工作簿级 release_date/clin_asof/imaging_asof/qc_asof/period_unit/standard_version/unit_system/id_policy；`changelog` 收 release_date/sheets_changed/n/reason/snapshot，现行 as-of 日期写在 `meta`。
 - 有 PHI 家族的跨库引用一律用 `family_uid`，不以姓名为键；SQLite 无跨库外键，父子一致性由 `verify_db` 的 ATTACH 检查承担。
 - 无 PHI 家族不建 `id` / `id_number`，家族级登记改用家族编码，子库在 `meta.family_code` 记所属家族；PHI 永不下沉子库。
-- DICOM 来源的 PHI、伪匿名标识与冲突判级 → `db-schema.md` §P2、§P3；字段清单见本文件 §5，D 码见 `db-gates.md`。
+- DICOM 来源的 PHI、伪匿名标识与冲突判级 → `db-schema.md` §P2、§P3；字段清单见本文件 §5，D 码见 `db-gates.md`/`db-gates-data.md`。
 
 ### 散表归并与表格入库
 

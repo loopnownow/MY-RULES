@@ -14,17 +14,25 @@ spec.loader.exec_module(qc)
 
 CONTENT = list(qc.CONTENT)
 ROUTED_EXTRA = ["README.md", "QC.md"]
+# The fixture router mirrors the live layout: My rule.md is not listed as its
+# own route, and QC.md is an archive file. Keep the synthetic routes line under
+# the R7 limit as CONTENT grows.
+ROUTE_EXCLUDE = {"My rule.md", "QC.md"}
 OLD = "00db"
 
 
+def _route_files() -> list[str]:
+    return [n for n in CONTENT + ROUTED_EXTRA if n not in ROUTE_EXCLUDE]
+
+
 def _router_table() -> str:
-    files = CONTENT + ROUTED_EXTRA
+    files = _route_files()
     return "\n".join(f"| 例 | `{n}` | 挂 |" for n in files)
 
 
 def _routes_header() -> str:
-    files = CONTENT + ROUTED_EXTRA
-    return "routes: [" + ", ".join(files) + "]\n"
+    files = _route_files()
+    return "routes: [" + ",".join(files) + "]\n"
 
 
 def write_my_rule(tmp: Path, extra_body: str = "") -> None:
@@ -57,6 +65,20 @@ def write_db_gates(tmp: Path, body: str | None = None) -> None:
     )
 
 
+def write_db_gates_data(tmp: Path, body: str | None = None) -> None:
+    if body is None:
+        body = (
+            "### 库门禁码表（D87–D88；D76–D86 判级以 `gates.py` 为准）\n"
+            "| 码 | 名称 | 判级 | 判据摘要 |\n|---|---|---|---|\n"
+            "| D87 | 示例 | P1 | x |\n"
+            "| D88 | 示例 | P1 | y |\n"
+        )
+    (tmp / "db-gates-data.md").write_text(
+        "---\nname: db-gates-data\ndescription: d\ngenerated: false\n---\n# 0\n" + body,
+        encoding="utf-8",
+    )
+
+
 def build(tmp: Path) -> None:
     write_my_rule(tmp)
     for n in CONTENT[1:]:
@@ -65,6 +87,7 @@ def build(tmp: Path) -> None:
             encoding="utf-8",
         )
     write_db_gates(tmp)
+    write_db_gates_data(tmp)
     (tmp / "README.md").write_text("# readme\n\n说明。\n", encoding="utf-8")
     (tmp / "QC.md").write_text("---\nname: rules-qc\ndescription: d\n---\n# 0\n判据。\n", encoding="utf-8")
     (tmp / "aliases.yaml").write_text(
@@ -370,6 +393,27 @@ def test_r17_missing_undeclared_code():
         write_db_gates(
             tmp,
             "本表覆盖 D1–D3。D3 不存在。\n| 码 | 说明 |\n|---|---|\n| D1 | 一 |\n",
+        )
+        assert gates(run(tmp), "R17")
+
+
+def test_r17_data_file_duplicate_d_code():
+    with tempfile.TemporaryDirectory() as d:
+        tmp = Path(d); build(tmp)
+        write_db_gates_data(
+            tmp,
+            "### 库门禁码表（D87–D88）\n"
+            "| 码 | 说明 |\n|---|---|\n| D87 | 一 |\n| D87 | 重复 |\n| D88 | 二 |\n",
+        )
+        assert gates(run(tmp), "R17")
+
+
+def test_r17_data_file_missing_code():
+    with tempfile.TemporaryDirectory() as d:
+        tmp = Path(d); build(tmp)
+        write_db_gates_data(
+            tmp,
+            "### 库门禁码表（D87–D88）\n| 码 | 说明 |\n|---|---|\n| D87 | 一 |\n",
         )
         assert gates(run(tmp), "R17")
 
