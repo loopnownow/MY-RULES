@@ -1,15 +1,15 @@
 ---
 name: db-gates-data
-description: L1 子页：库门禁码表 D87–D106（D93–D105 多为 report-only；D76–D86 判级以 gates.py 为准）。
+description: L1 子页：库门禁码表 D87–D107（D93–D105 多为 report-only；D76–D86 判级以 gates.py 为准）。
 up: My rule.md §5
 generated: false
 ---
 
 # 库门禁码表（数据标准段）
-- 管：D87–D106 的码表口径（含数据标准 v1 新增的 D100–D106）；D1–D75 见 `db-gates.md`。
+- 管：D87–D107 的码表口径（含数据标准 v1 新增的 D100–D106 与行序门 D107）；D1–D75 见 `db-gates.md`。
 - 边界：表结构见 `db-schema.md`；身份表见 `db-schema-identity.md`；清洗见 `db-adjudication.md`；机器判级以脚本为准。
 
-### 库门禁码表（D87–D106；D76–D86 判级以 `gates.py` 为准）
+### 库门禁码表（D87–D107；D76–D86 判级以 `gates.py` 为准）
 
 | 码 | 名称 | 判级 | 判据摘要 |
 |---|---|---|---|
@@ -33,9 +33,11 @@ generated: false
 | D104 | 分析层 >50% 丢列留痕 | P1（默认 report-only，`--strict` 转 P1） | 分析入口层严格 >50% 缺失列须有列名 + 缺失率回执（流水线 `ref/qc_missingness_drop.json`，不得改写输入工作簿；release / QC 步骤镜像进工作簿 `meta` / `qc`；`cox_source` 同口径弃列）；保护 ID / Split / Group / 结局 / 时间；源库保留。 |
 | D105 | CJK 范围 | P1（默认 report-only，`--strict` 转 P1） | 业务值 ASCII；CJK 仅 extract 相关表（alias / pattern / enum 源值 / fixture 文本）。 |
 | D106 | 同表工作单分片 | P1 | 同一 target table 的工作簿 sheet 最多 5 张（不分表名改单绕限）；整簿不设上限。 |
+| D107 | 入库行序冻结 | P1（默认 report-only，`--strict` 转 P1） | 5t 子库 `clin` / `person` 入库时按「姓名」排一次后行序冻结；`meta.row_order.<table>` 记基线（JSON：主键列 `keys` + 行数 `n` + 主键序列 `seq`，由 `row_order.py` 在入库 / 重排后写入）。门禁按 rowid 序取当前主键序列：基线须是当前序列的前缀（只允许尾部追加）；重排、中插、删行、改主键列一律报。无基线只报「未登记」，不判级。owner 点名的重排须先留前后快照 + changelog + 下游重跑清单，再重记基线。 |
 
-- **机器点**：`D23`–`D106` 的 5t 实现落 `{CODES}\tools\db-library\db5t\gates.py`（跨库项用只读 `ATTACH` / `file:?mode=ro` 打开家族库），判据用的 SCHEMA / 全局 dict 由 `db5t\paths.py` 解析（`DB5T_BATCH` / `DB5T_ROOT` / `DB5T_SCHEMA` / `DB5T_DICT`）；`D100`–`D105` 可用 `validate_data_gates.py` 出 JSON 回执 + exit code（`--strict` 才阻断 P1）。**文档编号与代码输出必须逐条对应**（已入 `gates.py` 的码）。
+- **机器点**：`D23`–`D107` 的 5t 实现落 `{CODES}\tools\db-library\db5t\gates.py`（跨库项用只读 `ATTACH` / `file:?mode=ro` 打开家族库），判据用的 SCHEMA / 全局 dict 由 `db5t\paths.py` 解析（`DB5T_BATCH` / `DB5T_ROOT` / `DB5T_SCHEMA` / `DB5T_DICT`）；`D100`–`D105` 可用 `validate_data_gates.py` 出 JSON 回执 + exit code（`--strict` 才阻断 P1）。**文档编号与代码输出必须逐条对应**（已入 `gates.py` 的码）。
   `D95` / `D96` / `D98` 代码已入，判级为 P1 但**默认 report-only**（输出 `· 待修(report-only)`，`--strict` 或 `DB5T_GATES_STRICT=1` 才写 `!! P1`），过渡期与翻级条件见 `db-build-contract.md`「过渡期口径」；`D93` / `D94` / `D97` / `D99` 恒 report-only，不是已生效 P1。`D100` / `D102` / `D103` / `D104` / `D105` 默认 report-only、`--strict` 转 P1，`D101` 为 P0 阻断；`D106` 同表分片为 P1 照常报；均以当前脚本实现为准，不写未实现的机器化。
+  `D107` 入库行序冻结默认 report-only、`--strict` 转 P1；基线由 `db5t\row_order.py` 写（缺省 dry-run，`--apply` 才写 `meta.row_order.<table>`），未登记基线只报数不判级。
 - **`D76`–`D86` 未入表**：`D76`–`D79`（模块派生句 / 旧库迁移句）、`D80`（PHI 拼接串）、`D81`、`D82`（`dict.source` 债）已在 `gates.py` 实现并出报告，本表只记到这里；新码从 `D87` 起编，**不回填** `D76`–`D86` 行，免得文档与脚本各写一套口径。
 - **判级**：P0 阻断（退出码 1），P1 应修，P2 提示；同一问题按最高级只报一次。
 

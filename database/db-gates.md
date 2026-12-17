@@ -1,20 +1,20 @@
 ---
 name: db-gates
-description: L1 子页：库门禁码表 D1–D75（手写口径；D76–D86 判级以 gates.py 为准，D87–D106 见 db-gates-data.md）。
+description: L1 子页：库门禁码表 D1–D75（手写口径；D76–D86 判级以 gates.py 为准，D87–D107 见 db-gates-data.md）。
 up: My rule.md §5
 generated: false
 ---
 
 # 库门禁码表
 - 管：D1–D75 码表的口径记录。
-- 不管：表结构与入表清洗（→ `db-schema.md` / `db-schema-identity.md` / `db-adjudication.md`）；D87–D106 码表（→ `db-gates-data.md`）；机器实现（`verify_db.py` / `gates.py`，判级以脚本为准）。
+- 不管：表结构与入表清洗（→ `db-schema.md` / `db-schema-identity.md` / `db-adjudication.md`）；D87–D107 码表（→ `db-gates-data.md`）；机器实现（`verify_db.py` / `gates.py`，判级以脚本为准）。
 
 ### 库门禁码表（D1–D75；D76–D86 判级以 `gates.py` 为准）
 
 - **现行码（core-6t）**：`verify_db.py` 实有 `D1`–`D9`、`D19`–`D22`；判级细节以脚本为准，本表只记口径。
 - **`D10`–`D18` 不存在**：总览里的 `D10` / `D12` / `D13` / `D14` 是人工注记码，脚本无实现；新码从 `D23` 起编，**不回填**旧号。
 - **`D21` 为 P0**：明文 PHI **只许出现在家族库**，子库任何位置命中即 P0（`D28` / `D44`）。
-- **分派**：旧 core-6t 库跑 `D1`–`D9`、`D19`–`D22`；5t 库按 `meta.schema_version` 跑 `D23`–`D106`（D87+ 见 `db-gates-data.md`；其中 D95 / D96 / D98 已机器化；D93 / D94 / D97 / D99 仍 report-only）。同一库不得混跑两套。
+- **分派**：旧 core-6t 库跑 `D1`–`D9`、`D19`–`D22`；5t 库按 `meta.schema_version` 跑 `D23`–`D107`（D87+ 见 `db-gates-data.md`；其中 D95 / D96 / D98 / D107 已机器化；D93 / D94 / D97 / D99 仍 report-only）。同一库不得混跑两套。
 
 | 码 | 名称 | 判级 | 判据摘要 |
 |---|---|---|---|
@@ -85,7 +85,7 @@ generated: false
 | D74 | 家族库 `meta` 必备键 | 只报数 | 家族库 `meta` 须有 `schema_version` / `family` / `built_at`；缺则列名。三键是「这个库按哪版 SCHEMA、属于哪家、什么时候建的」的唯一答案，缺了只能靠文件名猜 |
 | D75 | 号码三元唯一性 | P0 | `id_number` 按 `(kind, issuer, value)` 三元判唯一：同一三元被 ≥2 个 `family_uid` 持有 ⇒ 号码冲突。`issuer` 是**命名空间**（`lxj_ACN\|体检编号`），同号在不同命名空间是不同号；`issuer` 为空的号码单独计数（裸号 join 的前置风险）。占位段（`9xxxxx`）共享号码只报数 |
 
-- **机器点**：`D1`–`D22` 在 `verify_db.py`（`{CODES}\tools\db-library\verify_db.py`）；`D23`–`D75` 的 5t 实现落 `{CODES}\tools\db-library\db5t\gates.py`（跨库项用只读 `ATTACH` / `file:?mode=ro` 打开家族库）；`D87`–`D106` 的实现与 report-only 状态见 `db-gates-data.md`。**文档编号与代码输出必须逐条对应**（已入 `gates.py` 的码）。
+- **机器点**：`D1`–`D22` 在 `verify_db.py`（`{CODES}\tools\db-library\verify_db.py`）；`D23`–`D75` 的 5t 实现落 `{CODES}\tools\db-library\db5t\gates.py`（跨库项用只读 `ATTACH` / `file:?mode=ro` 打开家族库）；`D87`–`D107` 的实现与 report-only 状态见 `db-gates-data.md`。**文档编号与代码输出必须逐条对应**（已入 `gates.py` 的码）。
 - **判级**：P0 阻断（退出码 1），P1 应修，P2 提示；同一问题按最高级只报一次。
 
 - **建库工程约束**（改门禁或写 build 时逐条对照）→ `db-adjudication.md`。
