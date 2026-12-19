@@ -6,7 +6,7 @@ up: My rule.md §5
 
 # 建库契约（契 1–10）
 
-- 管：新库从零建的硬约束（契 1–10、律 1–5）、全局 `{RAW}\Family\dict.db`、目录目标态。
+- 管：新库从零建的硬约束（契 1–10、律 1–5）、全局 `{RAW}\dict.db`、目录目标态。
 - 不管：既有表结构细目、`id` v2 / `clin` v2 / 病理段与 DICOM 映射（→ `db-schema.md` / `db-schema-identity.md`）；D 码正文分见两册；`db-gates.md` 管 D1–D75；`db-gates-data.md` 管 D87+；决策基线、契 12 数据标准 v1（库侧）、D93–D99 实测基线（→ `db-adjudication.md`）；家族桶与台账落点（→ `db-library-layout.md`）；建库做法 → 细 ID `db-library`。
 - 分工：本节说必须怎样，门禁说怎么判，流水线说怎么做。D93–D99 只在 `db-gates-data.md` 写判据，本节只引用编号。
 
@@ -55,7 +55,7 @@ up: My rule.md §5
 | `fill.py` | 阶段 5：按依赖序回填 src→person→clin→`_modules_*`→`*_value`；按 sheet + header_row 或表名读源；`transform` 支持 `const:` / `mint:`；`missing_rule` 判缺；无 dict 行不 ALTER；重跑先清旧行 | `--map/--root/--family/--slug/--src-root/--dry-run` | 每个列组一批，先 dry-run |
 | `preview.py` | 阶段 7：只读 HTML 预览（KPI / src / 表清单 / clin 逐列 dict + NULL + 样例 / 门禁摘要）；`--gates` 就地跑门禁 | `--root/--family/--slug/--out/--gates/--sample` | 每个库建完、汇报前 |
 
-`--dry-run` 是默认姿势：先看它要写哪些路径、几行，再跑。除 `preview.py` 只读、`mkdict.py` 写 `{RAW}\Family\dict.db` 外，其余都不写 `_DataBase` 以外的地方
+`--dry-run` 是默认姿势：先看它要写哪些路径、几行，再跑。除 `preview.py` 只读、`mkdict.py` 写 `{RAW}\dict.db` 外，其余都不写 `_DataBase` 以外的地方
 （`newdb.py` 默认写 stage，`--root` 显式指真库时才写真库）。
 
 ## 契 2 五条硬律
@@ -82,7 +82,7 @@ up: My rule.md §5
 
 ### 律 4 dict 是格式真源
 
-`{RAW}\Family\dict.db` 的 `dict` 表是唯一格式真源。目标列的 `dtype` / `unit` / `unit_si` / `enum_values` / `missing_rule` / `canonical_id` / `full_name_en` / `decimals` 以 dict 为准：
+`{RAW}\dict.db` 的 `dict` 表是唯一格式真源。目标列的 `dtype` / `unit` / `unit_si` / `enum_values` / `missing_rule` / `canonical_id` / `full_name_en` / `decimals` 以 dict 为准：
 
 - `map.csv` 与 dict 不一致 → 停，先裁决改哪边。
 - dict 里没有该列 → 不许 ALTER，先补 dict 行。
@@ -166,7 +166,7 @@ CREATE TABLE dict (
 - 伪匿名编号不得当真名；9 段占位可多人共用，不判冲突。
 - `id.sex` / `id.birth_date` 入库归一：`Male` / `Female` / `Missing`，日期 ISO；DB 存量 `M` / `F` / `U` 继续接受并映射记 `meta`；非 v1 值停列送审（D99，尚未机器化）。
 
-**PHI 边界（硬）**：`{RAW}\Family\<FAM>\_PHI\<FAM>db` 的 `id` / `id_number` 是库侧唯一允许放姓名、电话、身份证、地址的表。子工程根目录主数据里不进统计的工作单 `phi` 是 `My rule.md` §P1 写明的项目侧例外，不改变库侧落点；子库 `clin` / `_modules_*` / `qc` / `*_value` 一律零 PHI，跨表引用只用 `family_uid`。
+**PHI 边界（硬）**：`{RAW}\<FAM>\_PHI\<FAM>db` 的 `id` / `id_number` 是库侧唯一允许放姓名、电话、身份证、地址的表。子工程根目录主数据里不进统计的工作单 `phi` 是 `My rule.md` §P1 写明的项目侧例外，不改变库侧落点；子库 `clin` / `_modules_*` / `qc` / `*_value` 一律零 PHI，跨表引用只用 `family_uid`。
 
 ## 契 6 计数守恒
 
@@ -231,7 +231,7 @@ _DataBase\
 - 勿再新建 `_thesis`；论文目标落点 `__zip\thesis\<slug>\`；实体改挂待另点名。
 - 非家族目录留 `_DataBase` 根，不搬进 `Family\`。
 - `__zip` 下普通叶仍 ≤2 层（`__zip\<leaf>\<文件>`）；`__zip\thesis\<slug>\<文件>` 是学位支例外。
-- 自 `_DataBase` 起：`Family` 深 1，家族深 2，叶深 3，子库文件深 4。现行盘面已迁入 `{RAW}\Family\`。
+- 自 `_DataBase` 起：`Family` 深 1，家族深 2，叶深 3，子库文件深 4。现行盘面已迁入 `{RAW}\`。
 - 叶库预置官方模态空桩（白名单 7 对：`_modules_<mod>` + `<mod>_value`，即使现行工作簿空席不垫）；白名单外的特征域须成对追加，禁止多模态共用一张长表。不要把「库里已有某模态宽表」读成「这份工作簿有该模态数据」。
 
 ## 契 11 入库判据（数据清洗裁定）

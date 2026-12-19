@@ -17,7 +17,7 @@
 #   note    一句说明；不写规则正文
 
 version: 1
-updated: '2026-12-01'
+updated: '2026-12-19'
 owner: MY-RULES
 
 entries:
@@ -163,7 +163,7 @@ entries:
 
   - old: 'D:\MyProjects\R&P'
     tokens: ['R&P', 'proposal']
-    new: '_DataBase\_grants\<year>\ ; _DataBase\_reviews\{peer,grants,thesis}\<year>\'
+    new: '{lib_root}\_grants\<year>\ ; {lib_root}\_reviews\{peer,grants,thesis}\<year>\'
     kind: root
     status: retired
     ref: t1813/t1815/t1817u
@@ -258,20 +258,30 @@ entries:
     note: '活路径只写 reviewing。'
 
   - old: 'reseived'
-    new: 'accepted'
+    new: 'reviewing'
     kind: stage
-    status: alias
+    status: retired
+    since: '2026-12-19'
     note: '原拼写错误保留为识别用；received 同义。'
 
   - old: 'received'
-    new: 'accepted'
+    new: 'reviewing'
     kind: stage
-    status: alias
+    status: retired
+    since: '2026-12-19'
+
+  - old: 'accepted'
+    new: 'reviewing'
+    kind: stage
+    status: retired
+    since: '2026-12-19'
+    note: 'retired live stage; read as reviewing; closeout -> {RAW}\<family>\<slug>\paper\; do not recreate.'
 
   - old: 'archived'
-    new: ''
+    new: '{RAW}\<family>\<slug>\paper\'
     kind: stage
-    status: false_stage
+    status: retired
+    since: '2026-12-19'
     note: '分流落点，不是第五阶段；不进阶段表、不进 study_folder_stage_aliases。'
 
   - old: 'DER'
@@ -407,14 +417,14 @@ entries:
   # ── 家族桶四类落点 2026-11-27 ─────────────────────────────────────
   - old: 'D:\MyProjects\_DataBase\<family>\_db'
     tokens: ['_db']
-    new: 'D:\MyProjects\_DataBase\Family\<family>\_PHI'
+    new: 'D:\MyProjects\_DataBase\<family>\_PHI'
     kind: dir
     status: renamed
     since: '2026-11-27'
     note: '家族身份桶：身份与登记（目标态不留 dict，改读全局 Family\dict.db）+ 冻结旧库 + 目录说明 + 可重建预览；唯一 PHI 落点，不存业务表，整桶不外发。t2478u：现行落点纳入 Family 容器；无 Family 层的旧根不再作为活布局。'
   - old: 'D:\MyProjects\_DataBase\<family>\_share'
     tokens: ['_share']
-    new: 'D:\MyProjects\_DataBase\Family\<family>\__zip'
+    new: 'D:\MyProjects\_DataBase\<family>\__zip'
     kind: dir
     status: renamed
     since: '2026-11-27'
@@ -435,13 +445,13 @@ entries:
     note: '子库业务表名前缀（不是文件名）：`modal_radi` → `_modules_radi`，`meta.modal_exam_policy` 同步改 `meta.modules_exam_policy`；旧前缀出现在规则 / 盘面 / 库内即 QC 发现。'
 
   - old: 'D:\MyProjects\_DataBase\<family>\_share\thesis'
-    new: 'D:\MyProjects\_DataBase\Family\<family>\__zip\thesis'
+    new: 'D:\MyProjects\_DataBase\<family>\__zip\thesis'
     kind: ref_dir
     status: renamed
     since: '2026-11-27'
     note: '旧 `_share\thesis` 与家族 `_thesis` 的目标落点均为 `__zip\thesis\<slug>\`；勿再新建 `_thesis`。实体改挂待另点名。'
   - old: 'D:\MyProjects\_DataBase\<family>\_thesis'
-    new: 'D:\MyProjects\_DataBase\Family\<family>\__zip\thesis'
+    new: 'D:\MyProjects\_DataBase\<family>\__zip\thesis'
     kind: dir
     status: retired
     since: '2026-11-28'
@@ -463,3 +473,11 @@ terms:
   Cline: 本机 Cline 改稿的修订与批注作者标记（不得写 A）
   用户: 当轮发话者
   主人: 所有者（现行用词，与城城同指；R15 不禁用）
+
+  - old: '_DataBase\Family'
+    tokens: ['Family\\', '\\Family\\']
+    new: '_DataBase\<family>\'
+    kind: dir
+    status: retired
+    since: '2026-12-19'
+    note: 'Family container retired; dict.db at _DataBase\dict.db; do not recreate.'

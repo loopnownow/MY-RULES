@@ -45,7 +45,7 @@ up: My rule.md §5
 - **空值不挪位**：空就是 NULL，不写 `0` / `无` / `/` / `-`，不把 A 列缺失挪进 B 列（D90 从 `id` 扩到 `clin` 全表）；入口层定性缺值写字面 `Missing`（v1），数值仍留空 / NULL。
 - **同义列先归一**：全库 103 个病理同义列（`figo_raw` / `figo_canon` / `figo_stage` / `FIGO stage`、`mi` / `nmi` / `smi` / `肌层1`、`p53` / `p53_status`、`ki67` / `Ki67` / `ki67_status` …）入表前映射到规范名；`*_raw` 只作溯源列，必须有 `*_canon` 配套。
 - **列名规范**：`^[a-z][a-z0-9_]{1,30}$`；禁中文列名、禁 `_数字` 后缀族（D48）、禁 SQL 保留字（D89）。
-- **`dict` 全覆盖**：每列入全局 `{RAW}\Family\dict.db`，缺行即 D88（与尚未机器化的 D95 同读全局表）。
+- **`dict` 全覆盖**：每列入全局 `{RAW}\dict.db`，缺行即 D88（与尚未机器化的 D95 同读全局表）。
 
 ## 3 建库工程约束
 
@@ -87,7 +87,7 @@ up: My rule.md §5
 | 3 | 不设同月多次检查；随访按「间隔 ≥6 个月一次」；术前 / 术后按实际时间。 |
 | 4 | `dict` / `qc` 不放中文映射；映射在入库前由 `map.csv` 台账解决；CJK 例外仅 extract 相关表（契 3）。 |
 | 5 | 「列名与值语义不符」算停列第 6 类。 |
-| 6 | **已落地**：`dict` 是全局单表 `{RAW}\Family\dict.db`；31 个家族夹已进 `{RAW}\Family\`，旧家族树不再作活路径。桶级盘面 → `db-library-layout.md` §4。 |
+| 6 | **已落地**：`dict` 是全局单表 `{RAW}\dict.db`；31 个家族夹已进 `{RAW}\`，旧家族树不再作活路径。桶级盘面 → `db-library-layout.md` §4。 |
 | 7 | 试点重建现库、开工前备份（不用影子库）是待另点名的操作口径；本批未备份、未重建、未改现行家族 `.db`。 |
 | 8 | DB 数据按实际填写，参考区间只作软门。 |
 | 9 | `NLR` / `PLR` 要有 `canonical_id`（`lab.nlr` / `lab.plr`，`role=derived`，`unit=ratio`）。 |
