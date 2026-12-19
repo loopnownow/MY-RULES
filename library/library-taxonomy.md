@@ -104,7 +104,7 @@ description: 库分类 L1/L2、文献三库与其它根席分工、批件与期�
 ## 6 迁移与临时件
 
 - 库内改名/移动：保留 `MOVED-FROM.md` 记录；被替代原件进 `{DEL}\_by-project\<task>\superseded\`。
-- 未进 `accepted\` 前，子工程的临时/中间/旧版/试跑一律 `ref\tmp\`；**禁止自动进 `{DEL}`、禁止自动删**。
+- 收工进 `{RAW}\<family>\<slug>\paper\` 前（`accepted` 已退役），子工程的临时/中间/旧版/试跑一律 `ref\tmp\`；**禁止自动进 `{DEL}`、禁止自动删**。
 
 - `{lib_root}` 下深度 ≤3 层（数据年份目录除外）。**不预建空 L1/L2**；L2 判不出落 `<L1>\_unmapped\`，索引标 `needs_owner`，不硬凑。现行未映射夹名是 `_unmapped`；盘上若仍有 `pending-L2` 等旧名，改名为 `<L1>\_unmapped\`，文件仍不硬编进 index。不要把某席 README 里的旧 L2 表当 SSOT。
 - 库内**不建 `archive\`**；旧表或过窗记录整表或整批移 `{DEL}`，并在 `MOVED-FROM.md` 记一行。

@@ -1,12 +1,12 @@
 ---
 name: zone-database
-description: L1 专题：_DataBase 区（数据库），{RAW} 落点、家族分桶、_PHI / __zip（学位改挂 __zip\thesis）、Family 目标树、家族库与子库 1+N、散表归并、_grants / _reviews。
+description: L1 专题：_DataBase 区（数据库），{RAW} 落点、家族分桶、_PHI / __zip（学位改挂 __zip\thesis）、家族桶目标树（`Family` 容器层已退役）、家族库与子库 1+N、散表归并、_grants / _reviews。
 up: My rule.md §5
 ---
 
 # `_DataBase` 区（数据库）
 - 中文称**数据库**；活根仍是 `{RAW}`，不改路径、不另造活根。与 `{doc_root}`（资料库）分区，勿混称。
-- 管：`{RAW}` 落点、家族分桶、`_PHI` / `__zip`（学位目标落点 `__zip\thesis`）、`Family` 目标树、家族库与子库 1+N、散表归并、`_DataBase` 可收、`_grants` / `_reviews`。
+- 管：`{RAW}` 落点、家族分桶、`_PHI` / `__zip`（学位目标落点 `__zip\thesis`）、家族桶目标树（`Family` 容器层已退役）、家族库与子库 1+N、散表归并、`_DataBase` 可收、`_grants` / `_reviews`。
 - 不管：表结构与 DICOM 映射（→ `db-schema.md`）；D 码（→ `db-gates.md` / `db-gates-data.md`）；伦理材料留存（→ `library-taxonomy.md` §3）。
 - 管理权：`{RAW}` 归 Loopnow，不再与 Aitee 分席。→ `execution.md`「库管理 / 座位分层」。
 
@@ -43,7 +43,7 @@ up: My rule.md §5
   - `<prefix>` = sub-PI 缩写；`<family>` = `_diseases.csv` 的 `family` 列（留空 = 该基码即家族根）。
   - `<prefix_suffix>` 的**后缀仍是基码**（剥末尾 `_\d+` 实例；语义复合如 `SCH_HE` / `SSD_DKI` 整段保留），实例号只在叶子夹名。
   - 家族根本身必须在 `suffix` 列有行，清单一律由 `_diseases.csv` 决定，不另设 allowlist。
-  - 存量编号桶（`SSD_1\`、`LUNG2\`、`MHE1\`、`SHE\` 等）已批量归并为家族桶；DB 与 archived 用同名家族桶（含 `OTHERS` 兜底），`{doc_root}/test/structure_check.py` S23 守门。
+  - 存量编号桶（`SSD_1\`、`LUNG2\`、`MHE1\`、`SHE\` 等）已批量归并为家族桶；家族桶与收工落点 `<family>\<slug>\paper\` 用同名家族桶（含 `OTHERS` 兜底），`{doc_root}/test/structure_check.py` S23 守门。
 - **同源聚合：** `<family>` 按**同源数据**聚合，不是按病名近义随便并。
   1. 同一影像/队列母集、同一纳排、或多篇稿共用一批 raw/底表 → 同一 `family`。
   2. 同病但非同源（独立采集 / 独立伦理 / raw 不可互指）→ 可自家族；若仅临床谱系同桶仍分叶，**文件不得跨叶混放**。
@@ -57,17 +57,17 @@ up: My rule.md §5
   5. SSOT = `_diseases.csv` 的 `family` 列（L1 桶名以此为准；`family` 留空 = 该基码即自家族）；改挂靠先改表再搬盘；`OTHERS` 仅兜底。`_PHI` / `__zip` 为保留名（下划线前缀），与 `_lab` 同类例外：`structure_check.py` S23 **已实现**桶内 `_` / `.` 前缀叶跳过叶后缀校验。勿再新建 `_thesis`；现存 `_thesis` 夹仍受该下划线前缀跳过，实体改挂待另点名。
   6. **短码夹层级：** 目标态位于 `{RAW}\<family>\<prefix_suffix>`。层深见 `db-build-contract.md` 契 10。**现行盘面**：31 个家族夹已在 `{RAW}\<family>\`，`_DataBase` 根只留非家族夹。无活叶 5 个（`GDM`、`LAA`、`SFRP4`、`STD`、`VEGF`）；不要再写成仅 `VEGF` 无子库。**叶内目录 ≤3 层**，超深链条按 `<父>_<子>` 合并为单层名（实例：`DER\zyx_H`，原 8 层 / 1,188 个超深目录 → 3 层）；派生件（期刊成图 / 投稿包 / 汇报稿）不进叶内 raw，`_未标天数` 这类纯归档中间层不保留；
      表格入库后叶内现行五件套为 `<slug>db`、`<slug>.xlsx`、`<slug>-库预览.html`、`map.csv`、`目录说明.md`（见「家族库 `_PHI\`」），不得另留散表或压缩档。
-  7. 与 archived 同构：冷库 L1 仍跟同一 `family`；本条**不**改 accepted 收工硬留清单。
-- **文档支：** 学位论文 / 标书 / 伦理申请材料不建 `_DataBase` 顶层 `_thesis`、`_grants\_misc`、`_ethics\_misc` 三夹；勿再新建家族 `_thesis`，论文目标落点 `<family>\__zip\thesis\<slug>\`（目标态家族在 `Family\<family>\`）。标书原件归 `{lib_root}\_grants\<year>\`；伦理材料不进 `_DataBase`：批件与写作模式提取物归 `{lib_root}\ethics\`，方案与知情同意随家族退役进 `{DEL}`。禁止再建 `_grants\2025\_ethics-forms\`（申报随附伦理表，清理时移 `{DEL}`）。
+  7. 收工落点同桶：`paper\` 在 `<family>\<slug>\` 叶内，L1 仍跟同一 `family`；收工硬留清单见 `zone-projects.md`「closeout 收工」。
+- **文档支：** 学位论文 / 标书 / 伦理申请材料不建 `_DataBase` 顶层 `_thesis`、`_grants\_misc`、`_ethics\_misc` 三夹；勿再新建家族 `_thesis`，论文目标落点 `<family>\__zip\thesis\<slug>\`（家族在 `{RAW}\<family>\`）。标书原件归 `{lib_root}\_grants\<year>\`；伦理材料不进 `_DataBase`：批件与写作模式提取物归 `{lib_root}\ethics\`，方案与知情同意随家族退役进 `{DEL}`。禁止再建 `_grants\2025\_ethics-forms\`（申报随附伦理表，清理时移 `{DEL}`）。
 
 ## 3 非课题 `_` 分支与台账
 | 分支 | 放 | 不放 |
 |---|---|---|
-| `_teach\<topic-slug>\` | 教学语料（课件/病例/试题/模板）；slug 用英文小写连字符 | 课题原始影像 |
-| `_med\{gcp,meeting,year-end,rules}\` | 医疗行政 | 科研数据 |
+| `{lib_root}\_teach\<topic-slug>\` | 教学语料（课件/病例/试题/模板）；slug 用英文小写连字符 | 课题原始影像 |
+| `{lib_root}\_med\{gcp,meeting,year-end,rules}\` | 医疗行政 | 科研数据 |
 | `_books\<year>\` | 书稿/章节 | 课题原稿 |
-| `_grants\<year>\` | 课题申请包（进行中与已结题；活兄弟根 `R&P` 禁止再建，→ 总图退役禁建表） | 本组期刊稿（走四阶段） |
-| `_reviews\{peer,grants,thesis}\<year>\` | 他人稿 / 标书 / 毕业论文评阅（原 `R&P` 评阅侧） | 本组稿件（走四阶段） |
+| `{lib_root}\_grants\<year>\` | 课题申请包（进行中与已结题；活兄弟根 `R&P` 禁止再建，→ 总图退役禁建表） | 本组期刊稿（走四阶段） |
+| `{lib_root}\_reviews\{peer,grants,thesis}\<year>\` | 他人稿 / 标书 / 毕业论文评阅（原 `R&P` 评阅侧） | 本组稿件（走四阶段） |
 | `_personal\` | 个人材料（进修/签证） | 任何课题数据 |
 
 - **硬规则：** 课题原始数据不得进 `_` 分支；`_` 分支不得被课题 `ref\settings.ini` 当数据源。
@@ -82,7 +82,7 @@ up: My rule.md §5
 
 ## 6 `_DataBase` 可收
 （≥20 散文件或小文件堆先 7z/zip + `.files.txt`，校验后散目录→`.Del`；见 §1（多文件先压缩）。）
-- 课题树 `R*` / `P*` 整夹
+- 课题树 `R*` / `P*` 整夹：不再收（harvest 后移 `{DEL}`，见 `zone-projects.md`「closeout 收工」）
 - raw 影像/数据
 - 不可复现资料图
 - 去重合并底表 `MergedTables_*.xlsx`、纳排日志（非 FinalData）

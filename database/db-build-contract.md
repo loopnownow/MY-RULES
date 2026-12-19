@@ -216,22 +216,21 @@ CREATE TABLE dict (
 
 ```
 _DataBase\
-├─ Family\
-│  ├─ dict.db                 ← 全局字典（唯一）
-│  ├─ <FAM>\
-│  │  ├─ _PHI\<FAM>db         ← 身份：id / id_number / ref_project / 既有 ref_* / meta；不留 dict
-│  │  ├─ __zip\<leaf>\        ← 源压缩包（双下划线，不改名）
-│  │  ├─ __zip\thesis\<slug>\ ← 论文原件目标落点（勿再新建 _thesis）
-│  │  └─ <slug>\<slug>db      ← 子工程库：clin / person / qc / src / _modules_* / *_value
-│  └─ …共 31
-└─ _grants\ _lab\ _med\ _reviews\ _teach\        ← 不再新建 _work 类工作区
+├─ dict.db                    ← 全局字典（唯一；`Family` 容器层已退役）
+├─ <FAM>\
+│  ├─ _PHI\<FAM>db         ← 身份：id / id_number / ref_project / 既有 ref_* / meta；不留 dict
+│  ├─ __zip\<leaf>\        ← 源压缩包（双下划线，不改名）
+│  ├─ __zip\thesis\<slug>\ ← 论文原件目标落点（勿再新建 _thesis）
+│  └─ <slug>\               ← 子工程叶：<slug>db（clin / person / qc / src / _modules_* / *_value）+ 收工件 paper\
+├─ …共 31 个家族
+└─ _lab\                      ← 不再新建 _work 类工作区；_grants / _reviews / _teach / _med 已移入 _Library
 ```
 
 - 家族库与子库文件名必须等于所在目录名 + `db`。
 - 勿再新建 `_thesis`；论文目标落点 `__zip\thesis\<slug>\`；实体改挂待另点名。
-- 非家族目录留 `_DataBase` 根，不搬进 `Family\`。
+- 非家族目录 `_lab` 留 `_DataBase` 根；`_grants` / `_reviews` / `_teach` / `_med` 已移入 `{lib_root}`；`Family` 容器层已退役，勿重建。
 - `__zip` 下普通叶仍 ≤2 层（`__zip\<leaf>\<文件>`）；`__zip\thesis\<slug>\<文件>` 是学位支例外。
-- 自 `_DataBase` 起：`Family` 深 1，家族深 2，叶深 3，子库文件深 4。现行盘面已迁入 `{RAW}\`。
+- 自 `_DataBase` 起：家族深 1，叶深 2，子库文件深 3（`Family` 容器层已退役）。现行盘面已迁入 `{RAW}\<family>\`。
 - 叶库预置官方模态空桩（白名单 7 对：`_modules_<mod>` + `<mod>_value`，即使现行工作簿空席不垫）；白名单外的特征域须成对追加，禁止多模态共用一张长表。不要把「库里已有某模态宽表」读成「这份工作簿有该模态数据」。
 
 ## 契 11 入库判据（数据清洗裁定）

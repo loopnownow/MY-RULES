@@ -9,7 +9,7 @@ up: zone-database.md
 
 ## 4 家族桶落点（`_PHI` / `__zip`）
 
-- **一句话（目标态，已落地）**：课题家族进 `{RAW}\<family>\`。一个家族 = 身份桶 `_PHI\` + 原始件池 `__zip\` + 每个子工程叶内一个子库 `<slug>db`。全局词典唯一落点 `{RAW}\dict.db`。学位原件目标落点 `__zip\thesis\<slug>\`；勿再新建 `_thesis`。`_PHI` 只放身份。非家族目录（`_grants` / `_lab` / `_med` / `_reviews` / `_teach` 等）留 `_DataBase` 根，不进 `Family\`；**家族目录下不再新建 `_work`**。建库工具临时件与批次工作落 `{RAW}\_lab\db-runtime`（`_lab` 其余子夹仍是归档；`db-runtime` 是工具活根例外）；
+- **一句话（目标态，已落地）**：课题家族进 `{RAW}\<family>\`。一个家族 = 身份桶 `_PHI\` + 原始件池 `__zip\` + 每个子工程叶内一个子库 `<slug>db`。全局词典唯一落点 `{RAW}\dict.db`。学位原件目标落点 `__zip\thesis\<slug>\`；勿再新建 `_thesis`。`_PHI` 只放身份。非家族目录中 `_lab` 留 `_DataBase` 根；非课题 `_` 分支的现行落点见 `zone-database.md` §3；**家族目录下不再新建 `_work`**。建库工具临时件与批次工作落 `{RAW}\_lab\db-runtime`（`_lab` 其余子夹仍是归档；`db-runtime` 是工具活根例外）；
   一次性 park 件仍可落 `{DEL}` 工作层（见 `zone-del.md` §N1），但不得把 `{DEL}` 写成代码或技能的默认活路径。
 - **现行盘面**：31 个家族夹已在 `{RAW}\<family>\`；68 个活叶。无活叶 5 个：`GDM`、`LAA`、`SFRP4`、`STD`、`VEGF`（`LAA` 有 `__zip` 叶档但无兄妹叶夹）。有叶无 `__zip`：`MM`。仅 `_PHI`、无叶无 `__zip`：`GDM`、`SFRP4`、`STD`、`VEGF`。`dict.db` 在 `{RAW}\dict.db`（20,753 行）。`目录说明.md` 共 157 份（家族根 31、`_PHI` 31、`__zip` 27、叶 68）；`__zip` 说明默认只在桶根。旧家族树已整体退役，不再作活路径。论文实体改挂 `__zip\thesis` 仍待另点名。
 - **`<family>\_PHI\`（唯一 PHI 落点）**：放家族库 `<family>db`（有 PHI 家族：`meta` / `id` / `id_number` / `ref_project` 及既有 `ref_*`；**不留 `dict` 表**，格式真源改读全局 `{RAW}\dict.db`）、冻结旧库 `<family>db_6t`、`目录说明.md`、可重建预览页；**不存业务表**。整桶不得外发、不得进任何仓、不得压包外送；外发只走子库（D28 零 PHI 通过后）。现行 D23 / S25 仍按旧五表（含家族 `dict`）做机器校验，待另批改 MY-CODES。
@@ -23,7 +23,7 @@ up: zone-database.md
 
 ## 5 家族库 `_PHI\\` 与子工程库（1+N）
 
-- **位置（1+N，目标态）**：家族库 `{RAW}\<family>\_PHI\<family>db`；子工程库 `{RAW}\<family>\<slug>\<slug>db`（**扁平**，不建 `<slug>\_PHI\` 或 `<family>\_PHI\<short_code>\` 子夹）。层深见 `db-build-contract.md` 契 10。根级 `_DataBase` 与 `Family\` 下不设散落库桶。已迁入 `Family\`（见上条「现行盘面」）。
+- **位置（1+N，目标态）**：家族库 `{RAW}\<family>\_PHI\<family>db`；子工程库 `{RAW}\<family>\<slug>\<slug>db`（**扁平**，不建 `<slug>\_PHI\` 或 `<family>\_PHI\<short_code>\` 子夹）。层深见 `db-build-contract.md` 契 10。根级 `_DataBase` 下不设散落库桶。已迁入 `{RAW}\<family>\`（见上条「现行盘面」）。
 - **目录内容**：`_PHI` 内放家族库 `<family>db`、并存期冻结旧库 `<family>db_6t`、`目录说明.md`，以及常驻、可重建的预览页；子工程叶内现行五件套为 `<slug>db`、`<slug>.xlsx`（现行工作簿）、`<slug>-库预览.html`（可重建预览）、`map.csv`、`目录说明.md`。两处都不建 `raw\\` / `originals\\` / 日期子夹。预览页由库重生成，不是第二份库，也不得代替库文件；改库后必须重生成，否则页面数字是旧账。预览若含本地文件名或姓名，只留本机并标明禁止外发；不因页面做了脱敏开关就认为库已脱敏。
 - **构建收尾与边车**：缺 `目录说明.md` = 构建未完成，不是可选项；build 脚本收尾按模板写骨架（家族库写管什么 / 身份与登记表且不留 dict，无 PHI 家族写 `meta` / `ref_project` 且不留 dict / PHI 只在此处；子库写零 PHI / 时点口径 / 可选模态）。SQLite 边车 `<库>db-wal` 与 `-shm` 同在 = 库正被打开 / 未 checkpoint（构建中，放行）；只有 `-wal` 无 `-shm`、跨一次构建仍在 = 上次写坏残留，记 **P1**（S25/S26）。
 - **1+N：一库一工程**：每家族恰一个家族库 `<family>db`；每个子工程恰一个子库 `<slug>db`。短码 = 子工程 slug，靠 `ref_project` 与子库 `src` 区分，只表示项目归属，不是个体主索引；家族拆分时整树随 `<family>` 走。

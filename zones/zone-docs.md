@@ -41,14 +41,14 @@ owns: [Z3, N2]
 
 # 4 **§Z3** harvest 授权范围
 
-- 可在 `drafting` / `pre-submit` / `reviewing` / `accepted` / `archived` / `.Del` **任一侧**进行。
+- 可在 `drafting` / `pre-submit` / `reviewing` / `{RAW}\<family>\<slug>\paper\` / `.Del` **任一侧**进行（`accepted` / `archived` 已退役）。
 - **每次须主人当轮授权**；不因阶段自动触发。
-- `archived` 默认只读：从冷库抽也要当轮点名；不解冻整夹除非另批。
+- `paper\` 默认只读：从收工落点抽也要当轮点名；不解冻整夹除非另批。
 - **QC 分三处** → `skills.md` §3。
 
 ### 不进 harvest / 慎进 `{doc_root}` 公开层
 
-填好知情、含姓名表、未发表全文、PHI：不进 harvest；慎进 `{doc_root}` 公开层（与 `zone-projects.md`「accepted 收工」同口径）。
+填好知情、含姓名表、未发表全文、PHI：不进 harvest；慎进 `{doc_root}` 公开层（与 `zone-projects.md`「closeout 收工」同口径）。
 
 # 5 `{doc_root}` 分桶
 须当轮点名「进库」或「放 _Library」才写；默认禁 mkdir。mem 已不在本根下（`{mem_root}`；`My rule.md` §2）。
