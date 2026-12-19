@@ -14,7 +14,7 @@ up: My rule.md §5
 
 | 根 | 角色 | 细则 |
 |---|---|---|
-| `{RAW}` | **数据库**（`_DataBase`）：课题原始件（目标：`Family` 下家族桶 `_PHI` / `__zip`，学位改挂 `__zip\thesis`；勿再新建 `_thesis`）+ `_` 非课题分支 + `_lab` 历史档只读；除 `_index.csv` / `_index-nonpaper.csv` / `_diseases.csv` 外只读除非点名 | `zone-database.md`；表结构见 `db-schema.md`；身份表见 `db-schema-identity.md`；D 码见 `db-gates.md`；D87+ 见 `db-gates-data.md`；建库契约 `db-build-contract.md` |
+| `{RAW}` | **数据库**（`_DataBase`）：课题原始件（`{RAW}\<family>\` 家族桶 `_PHI` / `__zip`，学位改挂 `__zip\thesis`；勿再新建 `_thesis`）+ `_` 非课题分支 + `_lab` 历史档只读；除 `_index.csv` / `_index-nonpaper.csv` / `_diseases.csv` 外只读除非点名 | `zone-database.md`；表结构见 `db-schema.md`；身份表见 `db-schema-identity.md`；D 码见 `db-gates.md`；D87+ 见 `db-gates-data.md`；建库契约 `db-build-contract.md` |
 | `{DEL}` | AI 可操作临时 / 移出区（`_by-project` / `_by-function`）；**syn 不同步**（`/XD .Del`） | `zone-del.md` |
 | `{doc_root}` / `{lib_root}` | **资料库**（`_Library`，旧名 `_Docs`；`_library` 已摊平）：`references` / `ethics` / `journals` / `templates` / `test` / `harvest` 等 | `zone-docs.md`；`library-taxonomy.md` |
 | `{github_root}` | 三仓 MY-RULES / MY-SKILLS / MY-CODES（旧名 `{doc_root}\GitHub`） | `My rule.md` §4 / §7 |

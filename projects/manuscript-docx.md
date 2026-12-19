@@ -54,7 +54,7 @@ SCI 相关文件统一命名：`<Stem>_<子项目名>_<版本号>`。
 - 课题从 `drafting` 挪到 `pre-submit` **不改号**，只换阶段夹。投出的那一版保持原 `V` 名，课题进 `reviewing`（历史别名 `in-review`）。投出后、意见未到若还要改，继续加 V 的小数（如 `V1.11`），**不发明 `R0`**。
 - 审稿意见一到才开 R。该轮必须三件同号：`Manuscript_*_R1.1`、`Comments_*_R1.1`、`Response_*_R1.1`（有补充材料再加同号 `Supplementary_`）。Comments/Response/Supplementary 只与对应 R（或校样 P）同号；投稿前的 V 稿一般不配 Comments/Response。
 - 拒稿后换刊重写仍用 V（可升主版本，如 `V2.1`），直到再次投出；**不要**把换刊稿写成 R。
-- 接收后课题进 `accepted`，文件保持最后那个 R；校样单独留档用 P，不必再涨 V 或 R。
+- 接收后课题留在 `reviewing`（`accepted` 已退役），直到收工直接进 `{RAW}\<family>\<slug>\paper\`；文件保持最后那个 R；校样单独留档用 P，不必再涨 V 或 R。
 - 每次实质改动 `+0.1`，不跳号；每次升版在 `ref\manuscript-revision.md` 追加一行。实质改动指结论、数据、结构、段落增删、换刊重写等。**小改不升级版本号：** 错字、标点、纯改字、只加/改批注、不改结论或结构的微调，仍用现行 V/R/P 文件名就地改，不得 `+0.1`，也不得另存新号。
 - 优先 `.docx`；若有 md/pdf 伴生件，**同 stem**
 - 例：`Manuscript_lxf_PP_V1.10.docx`（投出稿）；`Manuscript_lxf_PP_R1.1.docx`、`Comments_lxf_PP_R1.1.docx`、`Response_lxf_PP_R1.1.docx`、`Supplementary_lxf_PP_R1.1.docx`

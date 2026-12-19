@@ -1,13 +1,13 @@
 ---
 name: zone-projects
-description: L1 专题：子工程区，阶段夹、closeout、accepted 收工、archived 冷库、项目内落点、子工程约定。
+description: L1 专题：子工程区，阶段夹、closeout、paper 收工、项目内落点、子工程约定。
 up: My rule.md §5
 owns: [Z1, Z2]
 ---
 
 # 子工程区
-- 管：阶段夹与课题名、阶段库管理、closeout、accepted 收工、archived 冷库（仍是冷库，不进阶段别名）、项目内文件落点、子工程约定、`settings.ini` 与 codes / skills 的调用口径。
-- 管理权：活阶段夹归 Aitee；`archived` 不独管。细则 → `execution.md`「库管理 / 座位分层」。
+- 管：阶段夹与课题名、阶段库管理、closeout、paper 收工落点（`accepted` / `archived` 已退役，勿重建）、项目内文件落点、子工程约定、`settings.ini` 与 codes / skills 的调用口径。
+- 管理权：活阶段夹归 Aitee；收工 `paper\` 仅主人点名 closeout 时协同。细则 → `execution.md`「库管理 / 座位分层」。
 - 不管：`ref\` 地图（→ `project-ref-layout.md`）；稿件硬闸（→ `manuscript-docx.md`）。
 
 ## 阶段夹与课题名
@@ -32,29 +32,29 @@ owns: [Z1, Z2]
 |---|---|
 | 谁能动 | 阶段夹内的搬件/改名/删只由该项目 owner 发起，或 owner 当轮点名；QC 只报不擅动，修复须授权（`My rule.md` §2）。 |
 | 进场 | 新课题先建 `ref\` 四件（`settings.ini` / `README.md` / `manuscript-revision.md` + `ref\`），`INPUT` 必须可解析；空 `INPUT` 视为未开跑。 |
-| 出场 | 阶段推进靠事件（开跑 / 投稿 / 接收 / 校样），不靠目录名；`accepted` 收工按本文件「accepted 收工」四落点分流。 |
+| 出场 | 阶段推进靠事件（开跑 / 投稿 / 接收 / 校样），不靠目录名；`reviewing` 收工按本文件「closeout 收工」落到 `paper\`。 |
 | 痕迹 | 版本推进、搬件、改名、`.bak` 处置都写 `ref\manuscript-revision.md`；台账追加，不覆盖。 |
 | 判据 | 骨架 / 命名 / 数据口径 → `{doc_root}\test\STAGE-QC-STANDARD.md`；机器门 S32–S34（`structure_check.py`）每轮 QC 必跑。 |
 
-**`archived` 不是第五阶段：** 不进上表、不进 `study_folder_stage_aliases`；见本文件「archived 冷库」。关系总图 → §Z1、§Z2、§Z3。
+**`accepted` / `archived` 已退役：** 不是阶段，不进上表、不进 `study_folder_stage_aliases`，勿重建；收工落点见本文件「paper 收工落点」。关系总图 → §Z1、§Z2、§Z3。
 
 ## 工作区关系：阶段 · 分流 · harvest · 冷库
 
-主人确认的工作区关系总图。细则清单仍见本文件「accepted 收工」「archived 冷库」；本节约束**关系**与授权，不复写硬留字节表。
+主人确认的工作区关系总图。细则清单仍见本文件「closeout 收工」「paper 收工落点」；本节约束**关系**与授权，不复写硬留字节表。
 
 ### **§Z1** 两层：活阶段 vs 分流落点
 
-- **四阶段 = 活课题生命周期：** `drafting` / `pre-submit` / `reviewing`。路径 `{lab_root}\<stage>\<prefix_suffix>\`。
-- **分流落点（非阶段）：** `_DataBase` / `{doc_root}` / `.Del` / `paper\`。`archived` **不是**第五阶段（见本文件「archived 冷库」；不进阶段表、不进 `study_folder_stage_aliases`）。
+- **活阶段 = 活课题生命周期：** `drafting` / `pre-submit` / `reviewing`。路径 `{lab_root}\<stage>\<prefix_suffix>\`。
+- **分流落点（非阶段）：** `_DataBase` / `{doc_root}` / `.Del` / `paper\`。`accepted` / `archived` 已退役（见本文件「paper 收工落点」；不进阶段表、不进 `study_folder_stage_aliases`）。
 
-### closeout（物理落点；绑 accepted 流程结束）
+### closeout（物理落点；绑 reviewing 该稿流程结束）
 
-**closeout = 收工搬盘**：精简活树后把字节落到分流落点。绑在 `accepted` 该稿流程结束之后；细节见本文件「accepted 收工」。概要：
+**closeout = 收工搬盘**：精简活树后把字节落到分流落点。绑在 `reviewing` 该稿流程结束之后，从 `reviewing` 直接进 `{RAW}\<family>\<prefix_suffix>\paper\`；细节见本文件「closeout 收工」。概要：
 
 1. 可复用语料 / 批件 / 模板 → `{doc_root}`（与 `{lib_root}` 同根；须当轮点名「放 _Library」）
-2. raw / 不可复现图 / `R*`/`P*` 包 / 难再算中间件 → `_DataBase\<family>\<prefix_suffix>\`（≥20 散文件先压，沿用现条）
+2. 库侧原始件 raw / 不可复现图 / 难再算中间件 → `_DataBase\<family>\<prefix_suffix>\`（≥20 散文件先压，沿用现条）。`R*`/`P*` 包不再整夹进数据库
 3. 可脚本重生图 / 热副本 / 过期草稿 → `.Del`
-4. 硬留：终稿 Word + `FinalData_`（或钉死 data）+ 可选 `settings.ini` → `{RAW}\<family>\<prefix_suffix>\` + `ARCHIVED.md`（四条件齐仍有效）
+4. `paper\` 硬留：只留 `FinalData_*.xlsx`、`ref\settings.ini`、`ARCHIVED.md`、`ref\refer\` 的 `DOI_*.md` / `NOID_*.md` 指针 → `{RAW}\<family>\<prefix_suffix>\paper\`（四条件齐仍有效）
 
 ### **§Z2** harvest（抽取）≠ closeout（搬盘）
 
@@ -64,21 +64,21 @@ owns: [Z1, Z2]
 - **harvest 剩余件 / 先判 H1–H4 / 轮次去留** → `zone-del.md` §1 / §2 与 `zone-docs.md` §1（本文件不复写判据）。
 - 关系总图 / harvest 授权 → §Z1、§Z2、§Z3。harvest 技能只抽「怎么做」；closeout 是落点；勿把 closeout 写成 harvest 步骤。
 
-## closeout 
-
-Hard-keep after merge: FinalData_*.xlsx + ref\settings.ini + ARCHIVED.md + ref\refer DOI_/NOID_ pointers only. Final Word and R*/P* packs go to {DEL} after harvest; do not enter DB.
-
 ## closeout 收工
 
-**目标：** 按 closeout 精简 `reviewing\<prefix_suffix>\`，再搬进 `archived\<family(suffix)>\<prefix_suffix>\` + `ARCHIVED.md`。accepted 不长期堆满。本条是**落点契约**（closeout）；关系与 harvest 授权 → §Z1、§Z2、§Z3。harvest ≠ closeout。
+**目标：** 按 closeout 精简 `reviewing\<prefix_suffix>\`，再从 `reviewing` 直接搬进 `{RAW}\<family(suffix)>\<prefix_suffix>\paper\`，并写 `ARCHIVED.md`。`accepted` / `archived` 已退役，不再经过。本条是**落点契约**（closeout）；关系与 harvest 授权 → §Z1、§Z2、§Z3。harvest ≠ closeout。
 
-### 课题树精简后硬留
-1. 终稿两份：`Manuscript_<slug>_clean.docx` 与最新的 `Manuscript_<slug>_{V|R|P}…[_tracked].docx`（旧名先问再改名；旧版→`ref\tmp/`）。根上只留这两份**文件**，不要把整夹 `R*` / `P*` 留在根。
-2. 复现 SSOT：`FinalData_<slug>.xlsx`（或 `ref\README` 钉死的现用 data.xlsx）。
-3. 可选：`ref\settings.ini` 指到 `_DataBase\<family>\<prefix_suffix>\`（影像 raw 不进课题树）。
+### `paper\` 硬留（只留复现结果的配置与数据）
+收工并入后，`{RAW}\<family>\<prefix_suffix>\paper\` 只留：
+1. 复现 SSOT：`FinalData_<slug>.xlsx`（或 `ref\README` 钉死的现用 data.xlsx）；同题有多份 `FinalData_*.xlsx` 的都留。
+2. `ref\settings.ini`。
+3. `ARCHIVED.md`（收工记录）。
+4. `ref\refer\` 的 `DOI_*.md` / `NOID_*.md` 文献指针。
 
-### R*/P* 整夹进 `_DataBase`
-课题树内名为 `R*` / `P*` 的夹（修订包、投稿包，如 R1/R2/P1/P1.1）收工时**整夹**进 `_DataBase\<family>\<prefix_suffix>\`。若夹内单独文件 ≥20 或明显小文件堆，先 7z/zip + `.files.txt`（见 `zone-database.md` §1（多文件先压缩））。校验通过后，原夹移 `{DEL}\_by-project\<slug>\`。根上终稿仍只留 `_clean` 与最新带号稿两份**文件**（不是把整夹留在根）。
+其余都不是硬留：终稿 Word（`Manuscript_<slug>_clean.docx` 与最新带号稿）、`R*` / `P*` 包及其他非复现件，在 harvest 之后移入 `{DEL}\_by-project\<slug>\`，不删除，也不进 `paper\`。缺 `FinalData` 或 `settings.ini` 的不补造。
+
+### R*/P* 不再整夹进数据库
+课题树内名为 `R*` / `P*` 的夹（修订包、投稿包，如 R1/R2/P1/P1.1）收工时**不再整夹**进 `_DataBase`，也不进 `paper\`；harvest 之后整夹移入 `{DEL}\_by-project\<slug>\`，不删除。
 
 ### 图分流
 可复现图 → `.Del\_by-project\<slug>\`；不可复现 → `_DataBase`。
@@ -87,26 +87,26 @@ Hard-keep after merge: FinalData_*.xlsx + ref\settings.ini + ARCHIVED.md + ref\r
 - 其它 csv/xlsx：去重合并→DB；移删先问（D-1）。
 - 脚本：仅用一次的留指针；功能相近且多次使用的先作 harvest 对象，可复用提案 MY-CODES（权威 → `zone-docs.md` §1 / §3）。
 - THESIS/行政（伦理·科教科·财务）与单篇 SCI 分轨。
-- 四条件齐再 archived（含 skill_ref 或 none）；更新 `_DataBase\_index.csv`、`mem\people.csv`（见本文件「archived 冷库」）。
+- 四条件齐再收工进 `paper\`（含 skill_ref 或 none）；更新 `_DataBase\_index.csv`、`{mem_root}\people.csv`（见本文件「paper 收工落点」）。
 - syn 口径 → `workspace-layout.md`。
 - 关系总图 / harvest 授权 → §Z1、§Z2、§Z3。harvest 技能只抽「怎么做」；closeout 是落点；勿把 closeout 写成 harvest 步骤。
 
-## paper-landing 冷库
+## paper 收工落点
 
-`{RAW}\<family>\<prefix_suffix>\paper\` 放**已完结**项目：`{RAW}\<family>\<prefix_suffix>\paper\\<family>\<prefix_suffix>\`（L1=`<family>` **家族根**短码；`<family>` 取自 `_diseases.csv` 的 `family` 列，与 `_DataBase\<family>\<prefix_suffix>\` 同桶；第二层 = 完整课题夹名）。不按年份分层。
+`{RAW}\<family>\<prefix_suffix>\paper\` 放**已完结**项目的复现件（L1=`<family>` **家族根**短码；`<family>` 取自 `_diseases.csv` 的 `family` 列，与 `_DataBase\<family>\<prefix_suffix>\` 同桶；第二层 = 完整课题夹名）。不按年份分层。
 
-- **L1 = 家族根：** 冷库按疾病家族/文档类型分桶，桶名 = `_diseases.csv` 的 `family` 列（留空 = 自家族，即基码本身；挂靠按同源聚合，见 `zone-database.md` §2（同源聚合））。例：`archived\EGVB\js_CN`、`archived\MHE\ly_SCH_HE`、`archived\OTHERS\lxj_BMP6`。
-- **叶夹名后缀 = 病种基码：** `{RAW}\<family>\<prefix>_<suffix>[_<n>]\`；`<suffix>` 仍是基码（去末尾 `_\d+`；`SSD_DKI`、`SCH_HE` 等语义复合整段保留），实例号只留在叶子夹名（例 `archived\CC\fyh_CAC_1\`）。
-- **两树同构：** `_DataBase` 与 `archived` 都用同一个 `<family>` 桶；靠 `_diseases.csv` 的 `suffix`/`family` 对应，S23 同时校验两树桶名与叶后缀。家族桶 `_PHI` / `__zip`（学位目标落点 `__zip\thesis`；勿再新建 `_thesis`）与 `_lab` 仅存在于 `_DataBase`，冷库不设。
+- **L1 = 家族根：** 冷库按疾病家族/文档类型分桶，桶名 = `_diseases.csv` 的 `family` 列（留空 = 自家族，即基码本身；挂靠按同源聚合，见 `zone-database.md` §2（同源聚合））。例：`EGVB\js_CN\paper\`、`MHE_PA\ly_SCH_HE\paper\`、`OTHERS\lxj_BMP6\paper\`。
+- **叶夹名后缀 = 病种基码：** `{RAW}\<family>\<prefix>_<suffix>[_<n>]\paper\`；`<suffix>` 仍是基码（去末尾 `_\d+`；`SSD_DKI`、`SCH_HE` 等语义复合整段保留），实例号只留在叶子夹名（例 `CC\fyh_CAC_1\paper\`）。
+- **同桶：** `paper\` 落在 `_DataBase\<family>\<prefix_suffix>\` 叶内，与家族桶同 `<family>`；靠 `_diseases.csv` 的 `suffix`/`family` 对应，S23 校验家族桶名与叶后缀。家族桶 `_PHI` / `__zip`（学位目标落点 `__zip\thesis`；勿再新建 `_thesis`）与 `_lab` 仅存在于 `_DataBase`，不放进 `paper\`。
 - **疾病短码 SSOT：** `_DataBase\_diseases.csv`（UTF-8；列 `suffix,name_en,name_zh,l1,l2,aliases,family`）。`suffix` = 基码；`family` = 家族根（留空 = 自家族）；编号形式进 `aliases`（如 `SSD_1`）。中英文全称**只**进本表（及 `_index.csv` 可抄空值）；路径规则不写长病名。
 - **ethics / references** 仍用 library L1/L2（`library-taxonomy.md`）；靠 `_diseases.csv` 的 `suffix`↔`l1`/`l2` 对照，不另造路径层。
 
-- **进场（四条全满足）：** ① 在 `accepted` 且该稿流程结束（接收/校样完成）；② skill 已提取或已按 `skills.md` §3 提案（`harvest` 有记录，无则记 `none`）；③ rule 候选已提交（无则记 `none`）；④ `_DataBase\_index.csv` 行与 `{mem_root}\people.csv` 行已更新。
-- **历史旧论文（如 `000-vip\科研\文章`）：** 先进 `accepted`，按 `<prefix>_<suffix>` 建项目；抽取（skill/rule/_DataBase/`{doc_root}`）完成后再按上条进冷库。**先 accepted，后 archived**，不直进冷库。
-- **`ARCHIVED.md`（每个项目根一份）：** `archived_on`、`from_stage`、`slug`、`family`、`skill_ref`、`rule_ref`、`index_row`、`note`；缺项不进。
-- **非阶段：** 不进阶段表、不进 `study_folder_stage_aliases`；`project-state.yaml` 的 `stage` 保持 `accepted`（不加 `archived` 枚举，避免 MY-SKILLS PR）。
-- **与 QC 禁令消歧：** `My rule.md` §6 与 `skills.md` §6 的 skip/archived 禁令只约束**技能树/文档 QC**，**不适用**项目冷库；冷库 = 已完成，不是未处理。
-- **只读默认：** 冷库不参与日常检索/改写；解冻 = 移回对应阶段夹 + 移除 `ARCHIVED.md`（须当轮点名）。
+- **进场（四条全满足）：** ① 在 `reviewing` 且该稿流程结束（接收/校样完成）；② skill 已提取或已按 `skills.md` §3 提案（`harvest` 有记录，无则记 `none`）；③ rule 候选已提交（无则记 `none`）；④ `_DataBase\_index.csv` 行与 `{mem_root}\people.csv` 行已更新。
+- **历史旧论文（如 `000-vip\科研\文章`）：** 先在 `reviewing` 按 `<prefix>_<suffix>` 建项目；抽取（skill/rule/_DataBase/`{doc_root}`）完成后再按上条收工进 `paper\`。不经已退役的 `accepted` / `archived`。
+- **`ARCHIVED.md`（每个 `paper\` 一份）：** `archived_on`、`from_stage`、`slug`、`family`、`skill_ref`、`rule_ref`、`index_row`、`note`；缺项不进。
+- **非阶段：** 不进阶段表、不进 `study_folder_stage_aliases`；新写的 `project-state.yaml` 不再写 `accepted` / `archived` 阶段。
+- **与 QC 禁令消歧：** `My rule.md` §6 与 `skills.md` §6 的 skip/archived 禁令只约束**技能树/文档 QC**，**不适用**项目收工落点 `paper\`；`paper\` = 已完成，不是未处理。
+- **只读默认：** `paper\` 不参与日常检索/改写；解冻 = 移回对应阶段夹 + 移除 `ARCHIVED.md`（须当轮点名）。
 - **命名：** `name_zh → prefix` 进 `{mem_root}\people.csv`。
 - 不预建空夹；同一 `<prefix_suffix>` 不重复。
 
