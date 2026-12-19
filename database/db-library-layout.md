@@ -12,7 +12,7 @@ up: zone-database.md
 - **一句话（目标态，已落地）**：课题家族进 `{RAW}\<family>\`。一个家族 = 身份桶 `_PHI\` + 原始件池 `__zip\` + 每个子工程叶内一个子库 `<slug>db`。全局词典唯一落点 `{RAW}\dict.db`。学位原件目标落点 `__zip\thesis\<slug>\`；勿再新建 `_thesis`。`_PHI` 只放身份。非家族目录中 `_lab` 留 `_DataBase` 根；非课题 `_` 分支的现行落点见 `zone-database.md` §3；**家族目录下不再新建 `_work`**。建库工具临时件与批次工作落 `{RAW}\_lab\db-runtime`（`_lab` 其余子夹仍是归档；`db-runtime` 是工具活根例外）；
   一次性 park 件仍可落 `{DEL}` 工作层（见 `zone-del.md` §N1），但不得把 `{DEL}` 写成代码或技能的默认活路径。
 - **现行盘面**：31 个家族夹已在 `{RAW}\<family>\`；68 个活叶。无活叶 5 个：`GDM`、`LAA`、`SFRP4`、`STD`、`VEGF`（`LAA` 有 `__zip` 叶档但无兄妹叶夹）。有叶无 `__zip`：`MM`。仅 `_PHI`、无叶无 `__zip`：`GDM`、`SFRP4`、`STD`、`VEGF`。`dict.db` 在 `{RAW}\dict.db`（20,753 行）。`目录说明.md` 共 157 份（家族根 31、`_PHI` 31、`__zip` 27、叶 68）；`__zip` 说明默认只在桶根。旧家族树已整体退役，不再作活路径。论文实体改挂 `__zip\thesis` 仍待另点名。
-- **`<family>\_PHI\`（唯一 PHI 落点）**：放家族库 `<family>db`（有 PHI 家族：`meta` / `id` / `id_number` / `ref_project` 及既有 `ref_*`；**不留 `dict` 表**，格式真源改读全局 `{RAW}\dict.db`）、冻结旧库 `<family>db_6t`、`目录说明.md`、可重建预览页；**不存业务表**。整桶不得外发、不得进任何仓、不得压包外送；外发只走子库（D28 零 PHI 通过后）。现行 D23 / S25 仍按旧五表（含家族 `dict`）做机器校验，待另批改 MY-CODES。
+- **`<family>\_PHI\`（唯一 PHI 落点）**：放家族库 `<family>db`（有 PHI 家族：`meta` / `id` / `id_number` / `ref_project` 及既有 `ref_*`；**不留 `dict` 表**，格式真源改读全局 `{RAW}\dict.db`）、冻结旧库 `<family>db_6t`、`目录说明.md`；**不存业务表**。整桶不得外发、不得进任何仓、不得压包外送；外发只走子库（D28 零 PHI 通过后）。现行 D23 / S25 仍按旧五表（含家族 `dict`）做机器校验，待另批改 MY-CODES。
 - **`<family>\__zip\`（原始件池）**：按子工程分夹 `<family>\__zip\<leaf>\`，放该叶原始件压缩档与随档清单 `<名>.files.txt`；随档非表格件（原始图 / 扫描记录 / 说明）同夹一层平铺，不建 `raw\` / `cohort\` 子夹。档内表格解出按「散表归并」入库，原档留本桶；桶根须自带 `目录说明.md`。
 - **伦理材料不进 `_DataBase`**：申请包 / 方案 / 知情同意 / 批件按「伦理材料留存」归 `{lib_root}\ethics\`；`_DataBase` 侧不设伦理桶：原件整夹退役进 `{DEL}`（带 sha256 台账），写作模式入库 `{lib_root}\ethics\`。
 - **勿再新建 `_thesis`**：学位论文 / 博士后 / 汇报稿原件目标落点 `<family>\__zip\thesis\<slug>\`；实体改挂待另点名。
@@ -24,7 +24,7 @@ up: zone-database.md
 ## 5 家族库 `_PHI\\` 与子工程库（1+N）
 
 - **位置（1+N，目标态）**：家族库 `{RAW}\<family>\_PHI\<family>db`；子工程库 `{RAW}\<family>\<slug>\<slug>db`（**扁平**，不建 `<slug>\_PHI\` 或 `<family>\_PHI\<short_code>\` 子夹）。层深见 `db-build-contract.md` 契 10。根级 `_DataBase` 下不设散落库桶。已迁入 `{RAW}\<family>\`（见上条「现行盘面」）。
-- **目录内容**：`_PHI` 内放家族库 `<family>db`、并存期冻结旧库 `<family>db_6t`、`目录说明.md`，以及常驻、可重建的预览页；子工程叶内现行五件套为 `<slug>db`、`<slug>.xlsx`（现行工作簿）、`<slug>-库预览.html`（可重建预览）、`map.csv`、`目录说明.md`。两处都不建 `raw\\` / `originals\\` / 日期子夹。预览页由库重生成，不是第二份库，也不得代替库文件；改库后必须重生成，否则页面数字是旧账。预览若含本地文件名或姓名，只留本机并标明禁止外发；不因页面做了脱敏开关就认为库已脱敏。
+- **目录内容**：`_PHI` 内放家族库 `<family>db`、并存期冻结旧库 `<family>db_6t`、`目录说明.md`；子工程叶内现行四件套为 `<slug>db`、`<slug>.xlsx`（现行工作簿）、`map.csv`、`目录说明.md`。两处都不建 `raw\\` / `originals\\` / 日期子夹。
 - **构建收尾与边车**：缺 `目录说明.md` = 构建未完成，不是可选项；build 脚本收尾按模板写骨架（家族库写管什么 / 身份与登记表且不留 dict，无 PHI 家族写 `meta` / `ref_project` 且不留 dict / PHI 只在此处；子库写零 PHI / 时点口径 / 可选模态）。SQLite 边车 `<库>db-wal` 与 `-shm` 同在 = 库正被打开 / 未 checkpoint（构建中，放行）；只有 `-wal` 无 `-shm`、跨一次构建仍在 = 上次写坏残留，记 **P1**（S25/S26）。
 - **1+N：一库一工程**：每家族恰一个家族库 `<family>db`；每个子工程恰一个子库 `<slug>db`。短码 = 子工程 slug，靠 `ref_project` 与子库 `src` 区分，只表示项目归属，不是个体主索引；家族拆分时整树随 `<family>` 走。
 - **可独立处理**：家族库与子库可分别备份 / VACUUM；子库在 D28「零 PHI」通过后可单独外发，家族库含 PHI 一律不得外发。
@@ -37,10 +37,10 @@ up: zone-database.md
 - **`ref_project` 四个计数**：`person_count`（person 行数，含占位）/ `clin_person_n`（有 ≥1 条 clin 行的人数 = **队列人数口径**）/ `longitudinal_n`（有 ≥2 个不同 `period_month` 的人数）/ `multi_record_n`（有 >1 条 clin 行的人数）。四列由门禁实时重算比对，任一不等即 **P0**（D35）；**对外只报 `clin_person_n`**。
 - **家族级人数不报**：`id` 行数 ≠ 患者数，`person_count` 也不是队列人数。跨子库未解析时只报项目级 `clin_person_n`；`id` 行数只允许作「身份行数」出现在方法学附注（D36）。试点实测：LC 家族库 `id` 3,050 行，四个项目 `clin_person_n` 合计 2,234 人；非姓名证据判同一人为 0，故不提供家族级合计。
 - **冻结旧库（core-6t）**：旧七表 `meta` / `project` / `src` / `item` / `val` / `person` / `person_key` 与兼容视图 `doc` / `sheet` / `sheet_dup` / `entity` / `fact` 只在 `<family>db_6t` 内保留，**只读**，供迁移对账；不得在旧库继续建表 / 改数，也不再按此骨架新建库。旧库 `meta.source_db` + `sha256` 须指向原始旧库并校验（D33）。
-- **命名**：库文件 `<family>db` / `<slug>db`（均无扩展名；实例 `MHE_ANdb`、`lxj_ACNdb`）；冻结旧库 `<family>db_6t`（同目录、无扩展名、只读）。`_PHI` 与子工程叶内放「库文件 + `目录说明.md` + 可重建预览页」；说明须含口径 / 表结构 / 查询示例 / 重建步骤 / 限制 / `source_db` 对应关系（旧库名 + sha256）。
+- **命名**：库文件 `<family>db` / `<slug>db`（均无扩展名；实例 `MHE_ANdb`、`lxj_ACNdb`）；冻结旧库 `<family>db_6t`（同目录、无扩展名、只读）。`_PHI` 与子工程叶内放「库文件 + `目录说明.md`」；说明须含口径 / 表结构 / 查询示例 / 重建步骤 / 限制 / `source_db` 对应关系（旧库名 + sha256）。
 - **只收表格（去重合并结果）**：xlsx / xls / csv 等可解析的原始行列数据入库；入库即按「散表归并」去重合并（文件 sha → 整表 → 行级），同格式多份并入对应子库（`src.rel_path` + `src.sha256` 区分）；非原始数据不入库，口径 → 见 `db-schema.md`。库不是散表仓，不存原件、不存合并中间簿。**压缩档内的表格同样入库**：解出到 staging 后按同一条去重合并，档本身仍归 `__zip`。
 - **压缩档本身不进 db、不留叶**：`*.tar.zst`、`7z`、`zip`、`gz`、`rar` 等归档一律进 `<family>\__zip\`（归位见「`__zip` 原始件池」）；**档内表格文件须解出、按「散表归并」入库**，档内非表格件（原始图 / 记录 / 文档）不入库；解包树校验后移 `{DEL}`，readme / 移动台账记「档→表」映射。
-- **叶内现行五件套**：原表入库并校验后，叶内留 `<slug>db`、`<slug>.xlsx`、`<slug>-库预览.html`、`map.csv`、`目录说明.md`（写入库日 / 项目 slug / 原件去向 / 未入库例外 / `source_db`+sha256）；不得留散表或压缩档。未入库件（PHI 花名册、模板、解析失败件）留叶并在 readme 写明原因，不得另存副本；**PHI 花名册只作迁移证据，不得并入子库**（迁移后按 D28 复核）。
+- **叶内现行四件套**：原表入库并校验后，叶内留 `<slug>db`、`<slug>.xlsx`、`map.csv`、`目录说明.md`（写入库日 / 项目 slug / 原件去向 / 未入库例外 / `source_db`+sha256）；不得留散表或压缩档。未入库件（PHI 花名册、模板、解析失败件）留叶并在 readme 写明原因，不得另存副本；**PHI 花名册只作迁移证据，不得并入子库**（迁移后按 D28 复核）。
 - **原件留痕**：建库并校验通过后，原件移 `{RAW}\_lab\db-runtime\<batch>\originals\<code>\<family>\<leaf>\`，写 `*-MOVED-YYYYMMDD.tsv`（相对路径 / 字节 / sha256）；原件不回流。
 - **门禁**：`_PHI` 是 `_` 前缀桶，不参与 S23 桶/叶后缀校验。`structure_check.py` **S25** 校验家族库/子库落点与库文件（`<family>db` / `<slug>db` / 冻结 `<family>db_6t`、库头 SQLite、按 `meta.kind` + `schema_version` 分派 5t 家族表 / 子库六类表、根级 `_DataBase` 下不得出现库桶（目标态不留 `dict`，机器门待另批））；**S26** 允许叶内 `<slug>db`；**S27** 确认 `__zip` 不收库文件。`verify_db.py` 先按 `schema_version` 分派：旧 core-6t 仍跑 D1–D22，5t 跑 D23–D45（含跨库 ATTACH）。建库 / 迁移前后仍须全门 PASS。
 - 细则（去重层级、5t/6t schema、`family_uid` 分配、QA 清单、重建命令、旧库对账）→ skill `db-library`。
@@ -76,7 +76,7 @@ up: zone-database.md
 
 ## 8 台账落点（契约与回填）
 
-建库产生的契约与台账，一律不进库内表。路径按目标态书写；建库过程中的临时台账落 `{RAW}\_lab\db-runtime\<batch>\`，不留在家族目录。**库根与家族目录下不得新建 `_work`**：台账开工落批次目录，收口时 `map.csv` 随库进叶（叶内现行五件套：`<slug>db`、`<slug>.xlsx`、`<slug>-库预览.html`、`map.csv`、`目录说明.md`）。
+建库产生的契约与台账，一律不进库内表。路径按目标态书写；建库过程中的临时台账落 `{RAW}\_lab\db-runtime\<batch>\`，不留在家族目录。**库根与家族目录下不得新建 `_work`**：台账开工落批次目录，收口时 `map.csv` 随库进叶（叶内现行四件套：`<slug>db`、`<slug>.xlsx`、`map.csv`、`目录说明.md`）。
 
 | 台账 | 落点 | 谁写 | 谁读 |
 |---|---|---|---|

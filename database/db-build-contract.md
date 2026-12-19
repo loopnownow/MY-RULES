@@ -44,7 +44,7 @@ up: My rule.md §5
 
 ## 契 1b 建库工具（六者都只读盘上现状，产出可复核）
 
-六个脚本落在 `{CODES}\tools\db-library\db5t\`，失败即停、不猜：
+五个脚本落在 `{CODES}\tools\db-library\db5t\`，失败即停、不猜：
 
 | 脚本 | 干什么 | 关键开关 | 何时跑 |
 |---|---|---|---|
@@ -53,9 +53,8 @@ up: My rule.md §5
 | `mkdict.py` | 旧家族 `dict` → 全局 `dict.db`（列见契 3），补 `stage` 骨架行，同键异写进报告 | `--dry-run/--out/--report` | dict 真源变更后；新家族入库前 |
 | `mkid.py` | 阶段 3：搬 `id`/`id_number`，算 `longitudinal_n`/`multi_record_n`，写 `ref_project` 与两库 `meta` | `--from-family-db/--family/--slug/--identity-grain` | 建空库后、回填前 |
 | `fill.py` | 阶段 5：按依赖序回填 src→person→clin→`_modules_*`→`*_value`；按 sheet + header_row 或表名读源；`transform` 支持 `const:` / `mint:`；`missing_rule` 判缺；无 dict 行不 ALTER；重跑先清旧行 | `--map/--root/--family/--slug/--src-root/--dry-run` | 每个列组一批，先 dry-run |
-| `preview.py` | 阶段 7：只读 HTML 预览（KPI / src / 表清单 / clin 逐列 dict + NULL + 样例 / 门禁摘要）；`--gates` 就地跑门禁 | `--root/--family/--slug/--out/--gates/--sample` | 每个库建完、汇报前 |
 
-`--dry-run` 是默认姿势：先看它要写哪些路径、几行，再跑。除 `preview.py` 只读、`mkdict.py` 写 `{RAW}\dict.db` 外，其余都不写 `_DataBase` 以外的地方
+`--dry-run` 是默认姿势：先看它要写哪些路径、几行，再跑。除 `mkdict.py` 写 `{RAW}\dict.db` 外，其余都不写 `_DataBase` 以外的地方
 （`newdb.py` 默认写 stage，`--root` 显式指真库时才写真库）。
 
 ## 契 2 五条硬律
