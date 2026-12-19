@@ -24,7 +24,7 @@
 | `core/` | `run-receipt.md` | L1 | 统一运行回执字段（任务 / 细 ID / 代码版本 / 配置哈希 / 种子 / 输入版本 / 产物清单）与 v0.2 运行时门禁 | 判据/失败语义 → `run-receipt.md`；规则仓静态门 → `QC.md` |
 | `zones/` | `zone-docs.md` | L1 | harvest 对象与布局、H1–H4、harvest 授权（§Z3）、`{doc_root}` 分桶、目录命名（§N2） | 批件 / 期刊池 → `library-taxonomy.md` |
 | `zones/` | `zone-database.md` | L1 | `{RAW}` 落点、家族分桶、`_` 非课题分支、`_grants` / `_reviews` | 家族桶 / 家族库 / 散表归并 / 台账 → `db-library-layout.md` |
-| `zones/` | `zone-projects.md` | L1 | 阶段夹、closeout、accepted 收工、archived 冷库、项目内落点、子工程约定 | `ref\` 地图 → `project-ref-layout.md`；稿件硬闸 → `manuscript-docx.md` |
+| `zones/` | `zone-projects.md` | L1 | 阶段夹、closeout、paper 收工落点、项目内落点、子工程约定 | `ref\` 地图 → `project-ref-layout.md`；稿件硬闸 → `manuscript-docx.md` |
 | `zones/` | `zone-del.md` | L1 | `{DEL}` 三档、三查、活依赖、新建禁区（§N1）、旧稿落点（§X2） | harvest 方法 → `zone-docs.md` |
 | `database/` | `db-library-layout.md` | L1 | 家族桶 `_PHI` / `__zip`、家族库与子库 1+N、散表归并、台账落点 | 表结构 → `db-schema.md`；建库契约 → `db-build-contract.md` |
 | `database/` | `db-schema.md` | L1 | 家族库 / 子库表结构（`clin` / `_modules_*` / `qc`）、DICOM 映射（§P2、§P3） | 身份表与病理段 → `db-schema-identity.md`；PII 总闸 → `My rule.md` §P1；D 码 → `db-gates.md` / `db-gates-data.md`；建库契约 → `db-build-contract.md` |

@@ -19,8 +19,8 @@ up: My rule.md §5
 | `{doc_root}` / `{lib_root}` | **资料库**（`_Library`，旧名 `_Docs`；`_library` 已摊平）：`references` / `ethics` / `journals` / `templates` / `test` / `harvest` 等 | `zone-docs.md`；`library-taxonomy.md` |
 | `{github_root}` | 三仓 MY-RULES / MY-SKILLS / MY-CODES（旧名 `{doc_root}\GitHub`） | `My rule.md` §4 / §7 |
 | `{mem_root}` | bot 记忆导出（仅隐私 + 可变 SSOT）；查阅授权 → `My rule.md` §2 | `execution.md` |
-| `{lab_root}` | 分阶段子工程工作区（`drafting` / `pre-submit` / `reviewing` / `accepted`） | `zone-projects.md` |
-| `{lab_root}\archived` | 已完结项目冷库（非阶段、不进阶段别名） | `zone-projects.md` |
+| `{lab_root}` | 分阶段子工程工作区（`drafting` / `pre-submit` / `reviewing` (accepted/archived retired)） | `zone-projects.md` |
+| `{RAW}\<family>\<slug>\paper\` | 已完结项目冷库（非阶段、不进阶段别名） | `zone-projects.md` |
 
 中文称呼以 `My rule.md` §4 为准：`_Library`（旧名 `_Docs`）= 资料库，`_DataBase` = 数据库。
 

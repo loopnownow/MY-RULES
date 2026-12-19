@@ -71,7 +71,7 @@ owns: [W1, W2, W3, W4, W5, X1, P1, S1, S2]
 | `{DEL}` / 三档 / 新建禁区 / 旧稿落点 / 位置授权矩阵 | `zone-del.md` |
 | `_DataBase` 家族分桶/`_` 分支/家族桶 `_PHI`、`__zip`/家族库与子库/散表归并/台账/`id` 表/病理段/入表清洗/DICOM 映射/D 码与库门禁/入库判据/建库契约/全局 dict/map.csv | `zone-database.md`、`db-library-layout.md`、`db-schema.md`、`db-schema-identity.md`、`db-gates.md`、`db-gates-data.md`、`db-adjudication.md`、`db-build-contract.md` |
 | `{doc_root}` / harvest / `{mem_root}` / `{lib_root}` / 库分类 L1–L2 / 批件 / 期刊池 | `zone-docs.md`、`library-taxonomy.md` |
-| 阶段夹 / closeout / accepted 收工 / archived / 子工程约定 / 交付落点总表 | `zone-projects.md` |
+| 阶段夹 / closeout / paper 收工 / 子工程约定 / 交付落点总表 | `zone-projects.md` |
 | 项目 `ref\` 地图 / 稿名 / 幂等 | `project-ref-layout.md` |
 | Track Changes / 手改 / 回滚 / 无稿不造空件 / 稿件禁令 | `manuscript-docx.md` |
 | 通讯作者 / 伦理号 / 扫描序列 / 实验室范围 | `project-fact-lookup.md` |

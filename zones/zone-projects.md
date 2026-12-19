@@ -19,7 +19,6 @@ owns: [Z1, Z2]
 | `drafting` | 选题 / 数据 / house 稿 |
 | `pre-submit` | 投目标刊前打磨 |
 | `reviewing` | 已投 / 在审 / 修回再投（收到审稿意见是事件，不是阶段） |
-| `accepted` | 接收 / 校样 |
 
 - 已有文件夹若仍用旧名 → 按 `aliases.yaml`（`kind: stage`）阅读；**不改写**、**勿重建**。**不新建** `DER` 阶段夹或根目录（`DER` 仅是 `_diseases.csv` 的家族码，不是阶段 / 工作区）。
 
@@ -45,8 +44,8 @@ owns: [Z1, Z2]
 
 ### **§Z1** 两层：活阶段 vs 分流落点
 
-- **四阶段 = 活课题生命周期：** `drafting` / `pre-submit` / `reviewing` / `accepted`。路径 `{lab_root}\<stage>\<prefix_suffix>\`。
-- **分流落点（非阶段）：** `_DataBase` / `{doc_root}` / `.Del` / `archived`。`archived` **不是**第五阶段（见本文件「archived 冷库」；不进阶段表、不进 `study_folder_stage_aliases`）。
+- **四阶段 = 活课题生命周期：** `drafting` / `pre-submit` / `reviewing`。路径 `{lab_root}\<stage>\<prefix_suffix>\`。
+- **分流落点（非阶段）：** `_DataBase` / `{doc_root}` / `.Del` / `paper\`。`archived` **不是**第五阶段（见本文件「archived 冷库」；不进阶段表、不进 `study_folder_stage_aliases`）。
 
 ### closeout（物理落点；绑 accepted 流程结束）
 
@@ -55,19 +54,23 @@ owns: [Z1, Z2]
 1. 可复用语料 / 批件 / 模板 → `{doc_root}`（与 `{lib_root}` 同根；须当轮点名「放 _Library」）
 2. raw / 不可复现图 / `R*`/`P*` 包 / 难再算中间件 → `_DataBase\<family>\<prefix_suffix>\`（≥20 散文件先压，沿用现条）
 3. 可脚本重生图 / 热副本 / 过期草稿 → `.Del`
-4. 硬留：终稿 Word + `FinalData_`（或钉死 data）+ 可选 `settings.ini` → `archived\<family>\<prefix_suffix>\` + `ARCHIVED.md`（四条件齐仍有效）
+4. 硬留：终稿 Word + `FinalData_`（或钉死 data）+ 可选 `settings.ini` → `{RAW}\<family>\<prefix_suffix>\` + `ARCHIVED.md`（四条件齐仍有效）
 
 ### **§Z2** harvest（抽取）≠ closeout（搬盘）
 
 - **harvest：** 抽「怎么做」→ `{DEL}\harvest-park` 草稿；吸收进 MY-SKILLS 须「进skills」，写入 `{doc_root}` 活夹须「进库」或「放 _Library」。`{doc_root}\harvest` 只留台账与标准，不当摘录投放点（extract ≠ promote；流程与纳入门禁由席位 `00_orchestrator` 的 harvest 技能承担，00 只调度/门禁/复核；指针见 `skills.md` §3）。先吸收再抽完即搬，见 `zone-docs.md` §1 / `zone-del.md` §1。
 - **closeout：** 物理落点与精简；**不是** harvest 的替代步骤。
-- **harvest 也不代替搬盘：** 抽完仍须按 closeout 把字节落到 `_DataBase` / `{doc_root}` / `.Del` / `archived`。
+- **harvest 也不代替搬盘：** 抽完仍须按 closeout 把字节落到 `_DataBase` / `{doc_root}` / `.Del` / `paper\`。
 - **harvest 剩余件 / 先判 H1–H4 / 轮次去留** → `zone-del.md` §1 / §2 与 `zone-docs.md` §1（本文件不复写判据）。
 - 关系总图 / harvest 授权 → §Z1、§Z2、§Z3。harvest 技能只抽「怎么做」；closeout 是落点；勿把 closeout 写成 harvest 步骤。
 
-## accepted 收工
+## closeout 
 
-**目标：** 按 closeout 精简 `accepted\<prefix_suffix>\`，再搬进 `archived\<family(suffix)>\<prefix_suffix>\` + `ARCHIVED.md`。accepted 不长期堆满。本条是**落点契约**（closeout）；关系与 harvest 授权 → §Z1、§Z2、§Z3。harvest ≠ closeout。
+Hard-keep after merge: FinalData_*.xlsx + ref\settings.ini + ARCHIVED.md + ref\refer DOI_/NOID_ pointers only. Final Word and R*/P* packs go to {DEL} after harvest; do not enter DB.
+
+## closeout 收工
+
+**目标：** 按 closeout 精简 `reviewing\<prefix_suffix>\`，再搬进 `archived\<family(suffix)>\<prefix_suffix>\` + `ARCHIVED.md`。accepted 不长期堆满。本条是**落点契约**（closeout）；关系与 harvest 授权 → §Z1、§Z2、§Z3。harvest ≠ closeout。
 
 ### 课题树精简后硬留
 1. 终稿两份：`Manuscript_<slug>_clean.docx` 与最新的 `Manuscript_<slug>_{V|R|P}…[_tracked].docx`（旧名先问再改名；旧版→`ref\tmp/`）。根上只留这两份**文件**，不要把整夹 `R*` / `P*` 留在根。
@@ -88,12 +91,12 @@ owns: [Z1, Z2]
 - syn 口径 → `workspace-layout.md`。
 - 关系总图 / harvest 授权 → §Z1、§Z2、§Z3。harvest 技能只抽「怎么做」；closeout 是落点；勿把 closeout 写成 harvest 步骤。
 
-## archived 冷库
+## paper-landing 冷库
 
-`{lab_root}\archived` 放**已完结**项目：`{lab_root}\archived\<family>\<prefix_suffix>\`（L1=`<family>` **家族根**短码；`<family>` 取自 `_diseases.csv` 的 `family` 列，与 `_DataBase\<family>\<prefix_suffix>\` 同桶；第二层 = 完整课题夹名）。不按年份分层。
+`{RAW}\<family>\<prefix_suffix>\paper\` 放**已完结**项目：`{RAW}\<family>\<prefix_suffix>\paper\\<family>\<prefix_suffix>\`（L1=`<family>` **家族根**短码；`<family>` 取自 `_diseases.csv` 的 `family` 列，与 `_DataBase\<family>\<prefix_suffix>\` 同桶；第二层 = 完整课题夹名）。不按年份分层。
 
 - **L1 = 家族根：** 冷库按疾病家族/文档类型分桶，桶名 = `_diseases.csv` 的 `family` 列（留空 = 自家族，即基码本身；挂靠按同源聚合，见 `zone-database.md` §2（同源聚合））。例：`archived\EGVB\js_CN`、`archived\MHE\ly_SCH_HE`、`archived\OTHERS\lxj_BMP6`。
-- **叶夹名后缀 = 病种基码：** `archived\<family>\<prefix>_<suffix>[_<n>]\`；`<suffix>` 仍是基码（去末尾 `_\d+`；`SSD_DKI`、`SCH_HE` 等语义复合整段保留），实例号只留在叶子夹名（例 `archived\CC\fyh_CAC_1\`）。
+- **叶夹名后缀 = 病种基码：** `{RAW}\<family>\<prefix>_<suffix>[_<n>]\`；`<suffix>` 仍是基码（去末尾 `_\d+`；`SSD_DKI`、`SCH_HE` 等语义复合整段保留），实例号只留在叶子夹名（例 `archived\CC\fyh_CAC_1\`）。
 - **两树同构：** `_DataBase` 与 `archived` 都用同一个 `<family>` 桶；靠 `_diseases.csv` 的 `suffix`/`family` 对应，S23 同时校验两树桶名与叶后缀。家族桶 `_PHI` / `__zip`（学位目标落点 `__zip\thesis`；勿再新建 `_thesis`）与 `_lab` 仅存在于 `_DataBase`，冷库不设。
 - **疾病短码 SSOT：** `_DataBase\_diseases.csv`（UTF-8；列 `suffix,name_en,name_zh,l1,l2,aliases,family`）。`suffix` = 基码；`family` = 家族根（留空 = 自家族）；编号形式进 `aliases`（如 `SSD_1`）。中英文全称**只**进本表（及 `_index.csv` 可抄空值）；路径规则不写长病名。
 - **ethics / references** 仍用 library L1/L2（`library-taxonomy.md`）；靠 `_diseases.csv` 的 `suffix`↔`l1`/`l2` 对照，不另造路径层。
