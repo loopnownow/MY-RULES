@@ -24,7 +24,7 @@ up: zone-database.md
 ## 5 家族库 `_PHI\\` 与子工程库（1+N）
 
 - **位置（1+N，目标态）**：家族库 `{RAW}\<family>\_PHI\<family>db`；子工程库 `{RAW}\<family>\<slug>\<slug>db`（**扁平**，不建 `<slug>\_PHI\` 或 `<family>\_PHI\<short_code>\` 子夹）。层深见 `db-build-contract.md` 契 10。根级 `_DataBase` 下不设散落库桶。已迁入 `{RAW}\<family>\`（见上条「现行盘面」）。
-- **目录内容**：`_PHI` 内放家族库 `<family>db`、并存期冻结旧库 `<family>db_6t`、`目录说明.md`；子工程叶内现行四件套为 `<slug>db`、`<slug>.xlsx`（现行工作簿）、`map.csv`、`目录说明.md`。两处都不建 `raw\\` / `originals\\` / 日期子夹。库预览页和 `DB-QC-OVERVIEW.html` 自 2026-12-19 起不在 `{RAW}` 常驻，已按原相对路径移入 `{DEL}\_DataBase\`。不要把它们重新生成回活库。若当轮点名要看预览，输出只落到 `{DEL}`。预览若含本地文件名或姓名，只留本机并标明禁止外发。
+- **目录内容**：`_PHI` 内放家族库 `<family>db`、并存期冻结旧库 `<family>db_6t`、`目录说明.md`；子工程叶内现行四件套为 `<slug>db`、`<slug>.xlsx`（现行工作簿）、`map.csv`、`目录说明.md`。两处都不建 `raw\\` / `originals\\` / 日期子夹。
 - **构建收尾与边车**：缺 `目录说明.md` = 构建未完成，不是可选项；build 脚本收尾按模板写骨架（家族库写管什么 / 身份与登记表且不留 dict，无 PHI 家族写 `meta` / `ref_project` 且不留 dict / PHI 只在此处；子库写零 PHI / 时点口径 / 可选模态）。SQLite 边车 `<库>db-wal` 与 `-shm` 同在 = 库正被打开 / 未 checkpoint（构建中，放行）；只有 `-wal` 无 `-shm`、跨一次构建仍在 = 上次写坏残留，记 **P1**（S25/S26）。
 - **1+N：一库一工程**：每家族恰一个家族库 `<family>db`；每个子工程恰一个子库 `<slug>db`。短码 = 子工程 slug，靠 `ref_project` 与子库 `src` 区分，只表示项目归属，不是个体主索引；家族拆分时整树随 `<family>` 走。
 - **可独立处理**：家族库与子库可分别备份 / VACUUM；子库在 D28「零 PHI」通过后可单独外发，家族库含 PHI 一律不得外发。

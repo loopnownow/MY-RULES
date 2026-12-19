@@ -22,7 +22,7 @@ up: My rule.md §5
 | `accepted` stage folder | retired; read as `reviewing`; closeout -> `{RAW}\<family>\<slug>\paper\` |
 | `archived` cold folder | retired; read as `{RAW}\<family>\<slug>\paper\` |
 | `_DataBase\Family` | retired; families at `_DataBase\<family>\`; `dict.db` -> `_DataBase\dict.db` |
-| `{RAW}` 库预览页 `*-库预览.html` / `DB-QC-OVERVIEW.html` | retired from live `{RAW}` (2026-12-19); moved to `{DEL}\_DataBase\` keeping relative path; do not regenerate into `{RAW}` |
+| `{RAW}` 库预览页 `*-库预览.html` / `DB-QC-OVERVIEW.html` | not resident in live `{RAW}`; parked under `{DEL}\_DataBase\` keeping relative path; do not regenerate into `{RAW}` |
 
-路径沿革（压缩）：2026-11-28 家族桶由 `_DataBase\<family>\` 迁入 `_DataBase\Family\<family>\`。2026-12-19 `Family` 容器退役，家族回到 `_DataBase\<family>\`，全局字典为 `_DataBase\dict.db`。各家族与 `_PHI` 的 `目录说明.md` 不再重复这段迁移记录；`.Del` 里当时的 park 路径仍按当时落点保留。
+路径沿革（压缩）：家族桶由 `_DataBase\<family>\` 迁入 `_DataBase\Family\<family>\`。其后 `Family` 容器不再使用，家族位于 `_DataBase\<family>\`，全局字典为 `_DataBase\dict.db`。各家族与 `_PHI` 的 `目录说明.md` 不再重复这段迁移记录；`.Del` 里当时的 park 路径仍按当时落点保留。
 
