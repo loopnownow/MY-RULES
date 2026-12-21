@@ -49,7 +49,7 @@ owns: [W1, W2, W3, W4, W5, X1, P1, S1, S2]
 
 交付表（最终交付 / 需查看件 / 报告 QC / DOCX 与 XLSX / 文献全文 / 期刊池与批件 / 扫描参数与实验室范围）→ `zone-projects.md`「文件落点」；`ref\` 地图 → `project-ref-layout.md`。
 
-- **稿件硬闸**：未当轮点名禁改 `.docx` / `.pdf` 版式；助手改稿、手改后禁止重标、回滚、无稿不造空件 → §M1–§M4（`manuscript-docx.md`）。
+- **稿件硬闸**：未当轮点名禁改稿件版式；**不主动生成任何文档 clean 版**（仅点名，§M5）；助手改稿、手改后禁止重标、回滚、无稿不造空件 → §M1–§M5（`manuscript-docx.md`）。
 - 备忘录夹与备忘录正文 → `execution.md`。
 - 单档体量上限、分卷说明与同一分析 `Results*.html` / `.xlsx` 冲突口径 → `zone-projects.md`「文件落点」。
 

@@ -75,7 +75,7 @@ owns: [Z1, Z2]
 3. `ARCHIVED.md`（收工记录）。
 4. `ref\refer\` 的 `DOI_*.md` / `NOID_*.md` 文献指针。
 
-其余都不是硬留：终稿 Word（`Manuscript_<slug>_clean.docx` 与最新带号稿）、`R*` / `P*` 包及其他非复现件，在 harvest 之后移入 `{DEL}\_by-project\<slug>\`，不删除，也不进 `paper\`。缺 `FinalData` 或 `settings.ini` 的不补造。
+其余都不是硬留：终稿 Word（最新带号稿；已点名生成的 `Manuscript_<slug>_clean.docx` 若有）、`R*` / `P*` 包及其他非复现件，在 harvest 之后移入 `{DEL}\_by-project\<slug>\`，不删除，也不进 `paper\`。缺 `FinalData` 或 `settings.ini` 的不补造。
 
 ### R*/P* 不再整夹进数据库
 课题树内名为 `R*` / `P*` 的夹（修订包、投稿包，如 R1/R2/P1/P1.1）收工时**不再整夹**进 `_DataBase`，也不进 `paper\`；harvest 之后整夹移入 `{DEL}\_by-project\<slug>\`，不删除。

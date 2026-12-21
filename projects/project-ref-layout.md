@@ -39,7 +39,7 @@ description: 项目 ref\ 地图、稿名与文件命名、幂等；落点总则�
 | `ref\refer/` | **文献指针 + NLM 引用与摘要列表**：每篇一个 `DOI_*.md`（无 DOI 用 `NOID_*.md`；`fulltext:` 指向 `{lib_root}\references`）；核对痕迹见下「核对过的文献痕迹」；文献清单（原「参考文献」/ `materials/citation` / `materials/refer`）；**亦可**放写作参考 pptx/doc/docx（课题申请书/汇报幻灯/三线表等） | 文献全文实体（PDF 不进本夹）；审计台账（`CITATION_AUDIT` 等仍在 `citation/`）；**期刊/候选刊**；勿把 locks（hashes/MANIFEST/log）放这里 |
 | `ref\code-gates/` | 脚本/路径说明、补丁指针（无密钥）；`GATE*_report.md`、数字锁定、输入/输出哈希报告 | 现役 `settings.ini`；原始凭据。**`code/` 与 `gates/` 禁止分夹**，统一用本夹 |
 | `ref\figures-orig/` | 投稿图**原始可编辑件**（`.ai` `.psd` `.pptx` 原始 `.tif`、未标题导出等）；**QC 登记为允许夹**，按课题保留原形（不改名、不合并、不压包） | 终图（`ref\figures/`）；被替代的旧图件（→ `ref\tmp/`） |
-| `ref\tmp/` | 子工程内**临时/中间**默认落点（**非**先丢 `{DEL}`）：中间 Word/PDF/草稿（Claude diff、被替代的 TC、`-copy`、合并草稿）；**旧版 SCI 稿与非最新 tracked**（如 `Manuscript_<slug>_V1.docx` / 旧 `_tracked` 稿）、根上的 PDF 导出；被合并的期刊/引文散装原稿（如 `journal-archive-<YYYYMMDD>/`）；保留到主人说清理/收工。**收工进 `{RAW}\<family>\<slug>\paper\` 前的临时/中间/旧版/试跑一律留此**（`accepted` 已退役）：禁止自动进 `{DEL}`、禁止自动删；收工搬盘须主人当轮点名 | 根上现行的 `_clean` 与最新带版本号稿（子工程根）；已关闭轮次 changelog（`review/`）；citation / code-gates ledger；密钥 |
+| `ref\tmp/` | 子工程内**临时/中间**默认落点（**非**先丢 `{DEL}`）：中间 Word/PDF/草稿（Claude diff、被替代的 TC、`-copy`、合并草稿）；**旧版 SCI 稿与非最新 tracked**（如 `Manuscript_<slug>_V1.docx` / 旧 `_tracked` 稿）、根上的 PDF 导出；被合并的期刊/引文散装原稿（如 `journal-archive-<YYYYMMDD>/`）；保留到主人说清理/收工。**收工进 `{RAW}\<family>\<slug>\paper\` 前的临时/中间/旧版/试跑一律留此**（`accepted` 已退役）：禁止自动进 `{DEL}`、禁止自动删；收工搬盘须主人当轮点名 | 根上现行的最新带版本号稿（及主人点名生成过的 `_clean`；子工程根）；已关闭轮次 changelog（`review/`）；citation / code-gates ledger；密钥 |
 
 课题根或 `ref\` 下的旧分析壳与并列夹禁止再建（→ 总图退役禁建表）。
 
@@ -68,7 +68,7 @@ description: 项目 ref\ 地图、稿名与文件命名、幂等；落点总则�
 
 ### SCI 稿件文件名（Manuscript / Comments / Response / Supplementary）
 
-Stem、V/R/P 版本规则、根上两份现行稿与旧版进 `ref\tmp/` → `manuscript-docx.md`「SCI 稿件文件名」。
+Stem、V/R/P 版本规则、根上现行稿（最新带版本号稿；`_clean` 仅点名时生成）与旧版进 `ref\tmp/` → `manuscript-docx.md`「SCI 稿件文件名」。
 
 ### 目标刊格式版（母本不动，按刊另存）
 
@@ -81,7 +81,7 @@ Stem、V/R/P 版本规则、根上两份现行稿与旧版进 `ref\tmp/` → `ma
 
 ### 城城手改识别
 
-手改识别与修订模式 → `manuscript-docx.md`「城城手改识别」（§M1–§M3）。
+手改识别与修订模式 → `manuscript-docx.md`「城城手改识别」（§M1–§M3、§M5）。
 
 ### 数据底表（D-1）
 
