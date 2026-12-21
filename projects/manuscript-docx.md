@@ -60,6 +60,7 @@ SCI 相关文件统一命名：`<Stem>_<子项目名>_<版本号>`。
 - 优先 `.docx`；若有 md/pdf 伴生件，**同 stem**
 - 例：`Manuscript_lxf_PP_V1.10.docx`（投出稿）；`Manuscript_lxf_PP_R1.1.docx`、`Comments_lxf_PP_R1.1.docx`、`Response_lxf_PP_R1.1.docx`、`Supplementary_lxf_PP_R1.1.docx`
 - **落点：** 无刊名短码的现行通稿 `Manuscript_<slug>_V…` 或 `_R…`（及同号配套）在**子工程根**；**旧版通稿** → `ref\tmp/`。带刊名短码的目标刊格式版不放子工程根，落 `ref\submission-<刊名短码>/`（见下节）。未被接受的历史投稿包仍按上节进 `ref\` / `submission-*`。本条管通稿文件名 + 旧版落点；详 → 上表 `ref\tmp/`。
+- **下载夹新版入库：** 用户点名某课题最新版在下载夹并要求「入库」时：把最新稿移入子工程根，去掉 `_C`、`_reviewed` 等用户审阅痕迹后缀，按上文规范化命名并按版本号规则（V/R/P 或 `+0.1`）落位；夹内旧版稿及同号旧配套移入 `ref\tmp/`（保相对名，不删）；入库原样副本留 `ref\tmp/` 供修订校验；入库动作在 `ref\manuscript-revision.md` 追加记录。
 - **正文图原件必须落工程夹：** 修过且已写入稿件正文的图，必须在该子工程 `ref\figures/` 存一份独立终图（有可编辑原件则同时放入 `ref\figures-orig/`）；不得只嵌在 docx 里，也不得只留在下载夹或临时工作目录。被替代的旧图进 `ref\tmp/`，不删。
 - **子工程根留稿：** 最新的带版本号稿 `Manuscript_<slug>_{V|R|P}<x>[.<y>][_tracked].docx`（`_tracked` 表示保留修订痕迹）。若主人曾点名生成 `_clean`，`Manuscript_<slug>_clean.docx`（最新版、接受全部修订、无痕迹、不带版本号）可留在根上；不主动生成、不自动重算（§M5）。其余旧版本号稿、旧 tracked、根上的 PDF 导出一律进 `ref\tmp/`，不删、不进 `{DEL}`；进 `{DEL}` 须主人点名（§X2）。
 - **配套不另做 clean：** `Comments` / `Response` / `Supplementary` / `CoverLetter` / `FigureLegends` / `Tables` 仍按同号版本规则命名，不另做 `_clean`。
