@@ -10,7 +10,7 @@ owns: [W6, E1, E2, E3, E4, E5, E6]
 - 不管：写盘总闸（→ `My rule.md` §2）、位置授权矩阵（→ `zone-del.md`「位置授权矩阵」）、交付落点表（→ `zone-projects.md`「文件落点」）、稿件硬闸（→ `manuscript-docx.md`）、做法细节（→ `{SKILLS}`）。
 
 # 1 席位与执行方
-一任务一执行方：编码 / 脚本 / MY-CODES → Loopnow（粗席位 `02_data-processing`）；整理 / 提取 / 填写 / 本机 IDE → 本机 DSH 或 Cline（点名或批准时）；盯梢 → 席位 `00_orchestrator`（handoff 契约）。选模型用客户端当前配置，不在此指定。
+一任务一执行方：编码 / 脚本 / MY-CODES → Loopnow（粗席位 `02_data-processing`）；整理 / 提取 / 填写 / 本机 IDE → 本机 DSH（点名或批准时）；盯梢 → 席位 `00_orchestrator`（handoff 契约）。选模型用客户端当前配置，不在此指定。
 库管理 / 座位分层（管理权，不改活树）→ 本文件 §6。技能执行：00 Aitor；02 Loopnow；03 Victor；05 与 07 Aitee；06 及 MY-SKILLS 整仓机械 validate / tests / CI 归 Lee（不改他席技能正文）。
 
 # 2 **§W6** 盘问 / grill-me（SSOT；技能只指针）
