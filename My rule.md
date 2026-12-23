@@ -75,7 +75,7 @@ owns: [W1, W2, W3, W4, W5, X1, P1, S1, S2]
 | 项目 `ref\` 地图 / 稿名 / 幂等 | `project-ref-layout.md` |
 | Track Changes / 手改 / 回滚 / 无稿不造空件 / 稿件禁令 | `manuscript-docx.md` |
 | 通讯作者 / 伦理号 / 扫描序列 / 实验室范围 | `project-fact-lookup.md` |
-| 执行准则 / 汇报 / 备忘录 / 盘问 / 长任务交接 / 席位执行 / 库管理座位 | `execution.md` |
+| 执行准则 / 汇报 / 备忘录 / 盘问 / 长任务交接 / 席位执行 / 库管理座位 / 模型与供应商故障切换 | `execution.md` |
 | 运行回执 / 复现记录 / provenance | `run-receipt.md` |
 | 网络 / 敏感外发 / 代理 / 留痕 | `network-security.md` |
 | 技能库 / PR 同步 / 演进 | `skills.md` |
