@@ -69,8 +69,14 @@ owns: [W6, E1, E2, E3, E4, E5, E6]
 - 二层：`{SKILLS}` 是全席 SSOT，不整仓划给单一席。Lee 执行 06，并负责整仓 MY-SKILLS 的机械 validate / tests / CI；不改 00 / 02 / 03 / 05 / 07 技能正文。02 执行归 Loopnow，03 归 Victor，05 与 07 归 Aitee。`{CODES}`（`{github_root}\MY-CODES`）内容、结构、台账与 QC 归 Loopnow。`{RAW}` 库结构、台账与 db-library 归 Loopnow（含原 Aitee 的目录说明，不再分席）。
 - 三层（资料库）：`{doc_root}` / `{lib_root}` 内容、结构、harvest 耐久台账与 QC 归 Victor；检索 / 盘点也归 Victor（Bai 不再做 `{doc_root}` 检索 / 盘点）。耐久抽取落入 `_Library`，由 Victor 接收；SCI 期刊核验（来信）仍交 Victor。fill-protocol 例外不变（正文留 03，执行 Bai）。
 - 三层（课题）：活阶段夹（`drafting` / `pre-submit` / `reviewing`）内容、结构、稿件台账与 QC 归 Aitee；收工 `paper\`（closeout 会碰到 `_Library` 与 `{DEL}`），仅主人点名 closeout 时协同。课题内 `<project>\_Docs\` 是课题约定，不是实验室根。
-- 三层（`{DEL}`）：`{DEL}` 内容、结构与 QC 归 Bai（park / 勿清空 / 仅主人清空）；投稿门户、伦理表与主人邮箱仍归 Bai。不把 harvest 整项划给 Bai。
+- 三层（`{DEL}`）：`{DEL}` 内容、结构与 QC 归 Bai（park / 勿清空 / 仅主人清空）；投稿门户、伦理表与主人邮箱仍归 Bai。投稿门户的最后一步 Submit / Approve 不得自行点击（`My rule.md` §W5）。不把 harvest 整项划给 Bai。
 - 各座管本层、向 Aitor 汇报。写盘仍须当轮点名（§W1）；三仓变更仍走 §S2，须「合」。活树与根对照 → `workspace-layout.md`；席位执行 → 本文件 §1；各区细则 → 对应 `zone-*.md`。
+
+## 投稿门户最后确认（投稿前快速 QC）
+
+- **最后一步不得自行点击：** agents / bots 不得自行点击投稿门户的最终确认（Submit / Approve）。先完成门户的 **View Submission** 预览（会下载合成 PDF 到下载夹 / 下载路径，必须打开核对）以及门户提供的其他 checking 项（如有 **View Reference Checking Results**），再按 00 的 `pre-submit-qc.md` 工作流做投稿前快速 QC。
+- **快速 QC 的边界：** 查准备投出的稿件与投稿文件；与城城手改后的精简 QC 分开（精简 QC 只查改过的部分）；只检查、只报告，不改正文、不接受修订，不代替全量 QC，不新开细 ID。
+- **处置：** 发现问题先报 CC 并交 00（Aitor）快速 QC；不能确认的问 CC；未解决前不投稿；只有 CC 当轮明确同意后才点最终确认。快速 QC 步骤 → `00_orchestrator/workflows/pre-submit-qc.md`。
 
 # 7 模型与供应商故障切换
 - **目标**：子 Bot 遇多次失败、连接问题或运行时间过长时自动切换到其他供应商的 DeepSeek 最新 flash，其次官方 DeepSeek 最新 flash；总调末级可升官方 DeepSeek 最新 pro。自动切换只影响单次 LLM 请求（per-request failover），不把切换写回 Bot 保存的模型，不用反复 `update_bot` 代替自动切换，不改 `state.json`。
