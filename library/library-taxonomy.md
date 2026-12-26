@@ -5,7 +5,7 @@ description: 库分类 L1/L2、文献三库与其它根席分工、批件与期�
 
 # 库分类与三库契约（L1/L2 SSOT）
 
-**范围**：`{lib_root}` 的现役根席：`references`（全文）、`lit-bank`（书目）、`journals`（期刊池）、`ethics`（批件/提取）、`lab-ref-ranges`（写稿/审稿数值可压性）、`glossary`（自有写作语料）、`scanner-registry`（扫描参数）、`authors`（作者名册，收文稿首页信息；含原研究生名册；不外发），以及子工程 `ref\citation` / `ref\refer` 的分工。文献侧三库（references / lit-bank / journals）与 ethics 的 L1/L2 仍按 §1–§4；后四席不按临床 L1/L2 归类。
+**范围**：`{lib_root}` 的现役根席：`references`（全文）、`lit-bank`（书目）、`journals`（期刊池）、`ethics`（批件/提取）、`lab-ref-ranges`（写稿/审稿数值可压性）、`glossary`（自有写作语料）、`scanner-registry`（扫描参数）、`authors`（作者名册，含原研究生名册；不外发。稿件首页人员信息改记 `{mem_root}\人员.xlsx` 的「工作单」，不写入 `authors\`），以及子工程 `ref\citation` / `ref\refer` 的分工。文献侧三库（references / lit-bank / journals）与 ethics 的 L1/L2 仍按 §1–§4；后四席不按临床 L1/L2 归类。
 
 权威顺序：用户当轮 > 本文件 > `project-ref-layout.md` > `zone-docs.md` / `workspace-layout.md`。
 
@@ -43,7 +43,7 @@ description: 库分类 L1/L2、文献三库与其它根席分工、批件与期�
 | `{lib_root}\glossary\` | **自有写作语料 + 四层**（与 glossary README 同口径）：`words\` / `sentences\` / `paragraphs\` + `sections\*.md` **指针页**（无正文）+ `index.csv`（**13 列**，含 `sections` 列，**由 md 生成**）；证据层 `banks\`（jsonl + `glossary.db`，gitignore；`GATES.md` 已清）。环境变量 **`GLOSSARY_ROOT`**。判据 SSOT 在 local pack `vocab`（席位 `05_manuscript`；具名 advanced 同席）；此处只放实例 + `rule_ptr` | **他人文献**（不进 `references`/`lit-bank`）、L1/L2 归类、规则/词表本体 |
 | `{lib_root}\lab-ref-ranges\` | 写稿/审稿数值可压性工作簿（`lab-reference-ranges.xlsx` + `schema.yaml`）。不是临床决策支持，不能替代机构 LIS | 含 PHI 的 LIS 导出；实验室区间不要写入 `scanner-registry` |
 | `{lib_root}\scanner-registry\` | 扫描参数：稿件摘录工作簿 `scanner-parameter-registry.xlsx` 与 DICOM 头汇总 `protocol-registry.csv`。二者互补，csv 不是唯一 SSOT | 实验室参考区间；不要把机读行（机构/站点字段）写入技能正文 |
-| `{lib_root}\authors\` | 作者名册（由 `graduate\` 改名）：`authors.xlsx` 工作单 `authors` 收文稿首页英文名/单位/地址（省市国家邮编）及邮箱/ORCID；`研究生` 工作单仍为培养名册。gitignore，不进 Harvest watch，不可外发 | 账号、密码、证件号；不要把名册行写入技能或规则 |
+| `{lib_root}\authors\` | 作者名册（由 `graduate\` 改名）：`authors.xlsx` 保留，不删、不搬。`研究生` 工作单仍为培养名册的资料库副本。稿件首页人员信息不再写入 `authors.xlsx`，改记 `{mem_root}\人员.xlsx` 的「工作单」。只写「工作单」：首页中文名、英文名、单位和地址、邮箱、ORCID 对到现有列 姓名、英文名、单位地址、邮箱、ORCID。人员表没有单独的单位列，单位和地址按首页原文一起写入「单位地址」，不拆列、不加列。首页有电话才写电话。作者顺序和通讯作者是这一篇稿的信息，不写进人员行。先按姓名匹配，没有中文名时按英文名匹配；不用短码去对首页。已有的非空格子不被空白覆盖。两个非空值冲突时，保留人员表原值并报给城城；城城确认后，按确认改该格，并在该行「说明」记下确认和来源课题。表里没有的人加在「工作单」末尾，缺的格子留空，不编造。稿件作者只出现在「研究生」表、不在「工作单」时，先报给城城，不自动把培养名册那一行搬过来。查阅或写入 `人员.xlsx` 仍须城城当轮点名。不回填未点名的旧稿。gitignore，不进 Harvest watch，不可外发 | 账号、密码、证件号；不读「工作单」的 F 到 K 列；不要把名册行写入技能或规则 |
 
 
 ### references 命名

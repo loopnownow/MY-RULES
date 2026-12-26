@@ -55,7 +55,7 @@ owns: [Z3, N2]
 活去向夹（harvest 去向类，不新造 fine id；写入仍须「进库」/「放 _Library」或「进skills」）：
 - `ethics\`：伦理耐久条目（`ethics\approvals\`：已批批件 PDF+索引）
 - `glossary\`：写作语料 / 词表条目（以此为去向，不自造细 ID；`vocab` 是 local pack）
-- `authors\`：作者名册（文稿首页信息；含原研究生培养名册）
+- `authors\`：作者名册（含原研究生培养名册；保留，不删、不搬）。稿件首页人员信息改记 `{mem_root}\人员.xlsx` 的「工作单」，不写入 `authors\`
 - `journals\`：期刊池、投稿 prior
 - `lab-ref-ranges\`：实验室参考范围
 - `lit-bank\`：书目
