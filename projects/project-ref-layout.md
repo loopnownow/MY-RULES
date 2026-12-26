@@ -35,7 +35,7 @@ description: 项目 ref\ 地图、稿名与文件命名、幂等；落点总则�
 | 子文件夹 | 放这里 | 不放这里 |
 |---|---|---|
 | `ref\review/` | 每轮 `changelog.md` / `CHANGELOG_*.md`；**按条审稿意见台账** `comment-ledger.xlsx`（SSOT，见下节）；审稿交接 YAML；Lee 轮次笔记 | 主 Word 变更 ledger（仍用 `manuscript-revision.md`） |
-| `ref\citation/` | **审计台账 + 期刊/候选刊**：`CITATION_AUDIT.json`（或 `.jsonl`）；引用 README / 跳过说明；**期刊/候选刊只用 `journals.csv`（或 `.xlsx`）** + 合并笔记 `_notes.md`；期刊/引用日志（`ref_journal_log.txt`、`CITATION*`） | NLM+摘要列表与文献正文（见 `refer/`）；写作参考草稿；**期刊信息的散装 md/json/html**（合并进 `_notes.md`，被替代原稿进 `ref\tmp/`） |
+| `ref\citation/` | **审计台账 + 期刊/候选刊**：`CITATION_AUDIT.json`（或 `.jsonl`）；引用 README / 跳过说明；**期刊/候选刊只用 `journals.csv`（或 `.xlsx`）** + 合并笔记 `_notes.md`；期刊/引用日志（`ref_journal_log.txt`、`CITATION*`） 选刊结果只交到 Downloads、桌面或聊天时，不算记录，还须写入该课题的 `ref\citation`。 | NLM+摘要列表与文献正文（见 `refer/`）；写作参考草稿；**期刊信息的散装 md/json/html**（合并进 `_notes.md`，被替代原稿进 `ref\tmp/`） |
 | `ref\refer/` | **文献指针 + NLM 引用与摘要列表**：每篇一个 `DOI_*.md`（无 DOI 用 `NOID_*.md`；`fulltext:` 指向 `{lib_root}\references`）；核对痕迹见下「核对过的文献痕迹」；文献清单（原「参考文献」/ `materials/citation` / `materials/refer`）；**亦可**放写作参考 pptx/doc/docx（课题申请书/汇报幻灯/三线表等） | 文献全文实体（PDF 不进本夹）；审计台账（`CITATION_AUDIT` 等仍在 `citation/`）；**期刊/候选刊**；勿把 locks（hashes/MANIFEST/log）放这里 |
 | `ref\code-gates/` | 脚本/路径说明、补丁指针（无密钥）；`GATE*_report.md`、数字锁定、输入/输出哈希报告 | 现役 `settings.ini`；原始凭据。**`code/` 与 `gates/` 禁止分夹**，统一用本夹 |
 | `ref\figures-orig/` | 投稿图**原始可编辑件**（`.ai` `.psd` `.pptx` 原始 `.tif`、未标题导出等）；**QC 登记为允许夹**，按课题保留原形（不改名、不合并、不压包） | 终图（`ref\figures/`）；被替代的旧图件（→ `ref\tmp/`） |

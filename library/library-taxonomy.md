@@ -92,7 +92,7 @@ description: 库分类 L1/L2、文献三库与其它根席分工、批件与期�
 - **每年跨年后 7 月**按新 JCR 年版整表重建一次；旧表连同压缩前分层 CSV 移 `{DEL}`，不逐行手改。
 - 选刊侧私有数据（投过/选刊/审稿白名单 `whitelist-submitted.csv`、投稿先验 `submission-prior.jsonl`）打平在 `journals\` 内，**不建年夹**。
 - 名单本体（blacklist/graylist/whitelist-bmc/submission-urls）仍在 MY-SKILLS `find-journal/data\<year>\`。
-- 子工程候选刊**只用 csv/xlsx**：`ref\citation\journals.csv` + 合并笔记 `ref\citation\_notes.md`；被替代原稿进 `ref\tmp\`。
+- 子工程候选刊**只用 csv/xlsx**：`ref\citation\journals.csv` + 合并笔记 `ref\citation\_notes.md`；被替代原稿进 `ref\tmp\`。选刊结果只交到 Downloads、桌面或聊天时，不算记录，还须写入该课题的 `ref\citation`。
 
 ## 5 索引与巡检（harvest-watch）
 
