@@ -45,6 +45,12 @@ owns: [M1, M2, M3, M4, M5]
 - **已接受**：子工程根只留通稿（无刊名短码的现行稿，及当前仍在用的修回通稿），不因整理把通稿搬进 `ref\` 投稿夹；也不把带刊名短码的格式版因接收搬回根目录，格式版留在对应 `ref\submission-<刊名短码>/`。
 - **清理**：`ref\` 里的未被接受投稿包，过后清理时可经询问移入 `{DEL}\_by-project\<project>\`；禁止静默删除。
 
+### 上传件只写投稿用词（内部注记只进非上传件）
+
+- **上传件只写投稿用词：** 上传件（clean 稿 docx/PDF、cover letter、Additional file/补充材料、图件、上传时粘贴的文字）只写投稿用词；禁止出现「待确认、待 CC、未核实、占位、TODO、内部备注、送审前删」等非投稿用语。
+- **内部注记只进非上传件：** 这类内部注记只写在不上传的 tracked 稿 Word 批注、`ref\review\` 报告、`ref\README.md`、`manuscript-revision.md`、checklist/metadata 里。
+- **交付前必扫：** 生成或交付上传件前必须扫描上述词；05 生成 clean 时与 06 投稿前 QC 均扫描，命中先处理再交。
+
 ### SCI 稿件文件名（Manuscript / Comments / Response / Supplementary）
 
 SCI 相关文件统一命名：`<Stem>_<子项目名>_<版本号>`。
