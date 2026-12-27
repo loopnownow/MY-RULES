@@ -1,12 +1,12 @@
 ---
 name: manuscript-docx
-description: L1 专题：稿件硬闸、Track Changes、手改识别、回滚、无稿不造空件、不主动生成 clean 版、稿名与投稿包。
+description: L1 专题：稿件硬闸、Track Changes、手改识别、回滚、无稿不造空件、不主动生成 clean 版、稿名与投稿包、效应量口径。
 up: My rule.md §5
-owns: [M1, M2, M3, M4, M5]
+owns: [M1, M2, M3, M4, M5, M6]
 ---
 
 # 稿件硬闸
-- 管：不改原稿版式、新写稿正文默认、Track Changes 增量、城城已改先问、禁止重新打修订标记、回滚授权、无稿不造空件（§M1–§M4）。
+- 管：不改原稿版式、新写稿正文默认、Track Changes 增量、城城已改先问、禁止重新打修订标记、回滚授权、无稿不造空件（§M1–§M4）、效应量口径（§M6）。
 - 不管：`-org` 落点（→ `project-ref-layout.md`「编辑前原件」）；版式细做法（→ 席位 `05_manuscript`）。写盘总闸仍见 `My rule.md` §2。
 
 # 1 版式与先问
@@ -96,3 +96,8 @@ SCI 相关文件统一命名：`<Stem>_<子项目名>_<版本号>`。
 - `_house`（社内格式件）、`_polished`（润色件）、`_revised_pre_html_update`（HTML 同步前修订件）、`submission-ready`（投稿就绪件）
 
 规则：① 这些**都不是现行版**，子工程根只留最新带版本号稿（主人点名生成过的 `_clean` 可留，见「SCI 稿件文件名」）；② 优先放 `ref\tmp/`，已在根上者可留至该课题下一次版本收口；③ 不得据其反推版本号、不得与 `R` 轮同号冒充；④ 清理（移 `{DEL}`）须先问主人。
+
+# 4 效应量口径（硬门）
+
+- **§M6** **效应量措辞必须与模型和设计匹配：** logistic 回归（含横断面、病例对照及以 OR 为效应量的回归）只报 odds ratio（OR），文字用 higher/lower odds 或 odds of；不得写成 risk、relative risk、risk ratio、RR，不得写「风险增加 X%」「发生风险」或 risk of。Cox 回归只报 hazard ratio（HR），不得写成 risk、relative risk 或 RR。只有队列研究或试验真正能估风险（有明确时间分母或风险集，可计算风险比）时才能用 risk ratio/RR；横断面或没有分母的研究不得写 risk of、risk ratio 或 RR，也不得以 OR 冒充 RR。
+- **全稿一致：** Abstract、Results、Discussion、Conclusion、表注、图注、图内标签与内部报告必须使用同一效应量口径；OR、HR、RR 不得混用或互冒。报告时按模型给出对应效应量、95% CI 与 P，并写明每单位或每 SD 口径；引用他人的 RR 须标明原研究设计与效应量，不得用来解释自己的 OR。
