@@ -16,7 +16,7 @@
 | （根） | `aliases.yaml` | 档案 | 旧名 → 现行名（机器可读） | 不是规则 |
 | `core/` | `workspace-layout.md` | L1 总图 | 根到 zone 对照、`syn.bat`、数据流向 | 退役禁建表 → `retired-paths.md`；各区内部规则 → 各 zone 文件 |
 | `core/` | `retired-paths.md` | L1 | 退役禁建表：禁止再建的旧根 / 旧夹与去向（机器来源 `aliases.yaml`） | 根到 zone 对照 → `workspace-layout.md` |
-| `core/` | `execution.md` | L1 | 席位、执行准则、E1–E6、交接、汇报、备忘录、盘问 | 授权与落点 → `My rule.md`；做法 → `{SKILLS}` |
+| `core/` | `execution.md` | L1 | 席位、忙时改派、执行准则、E1–E6、交接、汇报、备忘录、盘问 | 授权与落点 → `My rule.md`；做法 → `{SKILLS}` |
 | `core/` | `local-overlay.md` | L1 | 本机覆盖层只收紧、路径与授权分工、冲突先报再执行 | 别名表 → `paths.yaml` |
 | `core/` | `network-security.md` | L1 | 网段红线、敏感外发、代理、留痕 | 不写执行步骤 |
 | `core/` | `skills.md` | L1 | 技能仓读边界、按需加载、演进、MY-SKILLS PR | fine-id 路由在技能仓，不在此 |
