@@ -13,6 +13,12 @@ owns: [W6, E1, E2, E3, E4, E5, E6]
 一任务一执行方：编码 / 脚本 / MY-CODES → Loopnow（粗席位 `02_data-processing`）；整理 / 提取 / 填写 / 本机 IDE → 本机 DSH（点名或批准时）；盯梢 → 席位 `00_orchestrator`（handoff 契约）。选模型用客户端当前配置；故障自动切换见本文件 §7。
 库管理 / 座位分层（管理权，不改活树）→ 本文件 §6。技能执行：00 Aitor；02 Loopnow；03 Victor；05 与 07 Aitee；06 及 MY-SKILLS 整仓机械 validate / tests / CI 归 Lee（不改他席技能正文）。
 
+## 忙时改派（兜底席）
+- **触发与范围：** 归属席位忙或排队时，Aitor 可把机械性、不做专业判断的任务改派给空闲的 Bai（打杂的·dl）或其他空闲席位，不必等归属席位排空；同一文件不得并行改派，只接尚未开始或已回执交接的任务。
+- **改派与验收：** 改派时在派单写明归属席位的规则与验收口径；完成后回执 Aitor 并追写台账。验收不降级，兜底席按归属席位的验收标准做（validate、渲染、无内部注记、报告 / README 追写），Aitor 终核后转报。
+- **Bai 默认可接的兜底范围：** 投稿包文档 hash / 状态 / 词数刷新（checklist、submission_metadata、STROBE / contribution）、docProps / 元数据清理、docx 卫生与上传件四查的机械项、zip 打包与结构校验、只读复核、文件归档整理、清单生成。
+- **仍归归属席位（不兜底，除非 CC 当轮点名）：** 稿件正文改写 / Track Changes（05 / 07 = Aitee）、统计分析与正式结果 / 图件（02 = Loopnow + MY-CODES）、文献检索与裁决（03 = Victor）、06 评阅与 MY-SKILLS 整仓 validate / tests / CI（Lee）、编码 / 脚本 / MY-CODES（Loopnow）。
+
 # 2 **§W6** 盘问 / grill-me（SSOT；技能只指针）
 - 何时：多节点、新能力、高风险、或用户说 `grill-me` /「盘问」；单节点且无关键未知 → 不问。
 - 一轮批处理；问题编号 + 每题推荐默认；可多选，不限 5 题；能查文件 / 网页的先查再问。
