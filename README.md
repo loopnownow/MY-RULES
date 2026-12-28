@@ -35,7 +35,7 @@
 | `database/` | `db-adjudication.md` | L1 | 入库判据（数据清洗裁定）、入表前清洗、建库工程约束、决策基线、契 12、D93–D99 实测基线 | 建库契约 → `db-build-contract.md`；表结构 → `db-schema.md` / `db-schema-identity.md`；D 码 → `db-gates.md` / `db-gates-data.md` |
 | `projects/` | `project-ref-layout.md` | L1 | 项目 `ref\` 地图、幂等 | 落点总则 → `zone-projects.md`「文件落点」；稿名 / 投稿包 / 目标刊格式版 → `manuscript-docx.md`；稿件硬闸 / 手改识别 → `manuscript-docx.md` |
 | `projects/` | `project-fact-lookup.md` | L1 | 开工、改稿、内审必查：通讯作者、伦理号、扫描序列、实验室范围 | 批件分类 → `library-taxonomy.md`；指针落点 → `project-ref-layout.md` |
-| `projects/` | `manuscript-docx.md` | L1 | Track Changes、手改后禁止重标、回滚、无稿不造空件（§M1–§M4）、稿名 / 投稿包 / 目标刊格式版、母版唯一入口与投稿版对拍、效应量口径（§M6） | `-org` 落点 → `project-ref-layout.md`；版式 → 技能 |
+| `projects/` | `manuscript-docx.md` | L1 | Track Changes、手改后禁止重标、回滚、无稿不造空件（§M1–§M4）、稿名 / 投稿包 / 目标刊格式版、母版唯一入口与投稿版 clean 对拍、效应量口径（§M6） | `-org` 落点 → `project-ref-layout.md`；版式 → 技能 |
 | `library/` | `library-taxonomy.md` | L1 | 库分类 L1/L2、三库分工、批件 / 期刊池、伦理材料留存 | 归并脚本 → 技能 `db-library` |
 
 ## 三仓分工
