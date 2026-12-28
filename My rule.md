@@ -29,7 +29,7 @@ owns: [W1, W2, W3, W4, W5, X1, P1, S1, S2]
 4. **网络红线**：禁止网段默认拒绝；敏感外发先说明再获同意（`network-security.md`）。
 5. **§S1** **三仓写边界**：`{RULES}` / `{SKILLS}` 只读，变更走 PR；可写代码只在 `{CODES}`。
 
-**§P1** **PII 边界**：姓名 / 电话 / 身份证 / 地址只许落本机家族库 `_PHI` 的 `id` 表，不进仓、回执或聊天。项目小写 `phi` 工作单例外（含 `Patient_ID` / `uid` / Name / StudyDate 等身份列），固定非统计，不进 ini / 预览 / 导出 / 可选工作单；P1 不放宽，上述信息不进分析工作单或子库。无 PHI 家族用 `meta.family_code`；跨库用 `family_uid`，不以姓名为键。细则 → `db-library-layout.md`「PII 边界」、`db-schema.md` §P2–P3。
+**§P1** **PII 边界**：姓名 / 电话 / 身份证 / 地址只许落本机家族库 `_PHI` 的 `id` 表，不进仓、回执或聊天。项目小写 `phi` 工作单例外，固定非统计，不进 ini / 预览 / 导出 / 可选工作单；现行子工程 `<slug>.xlsx` 必带 `phi`（`_PHI` 保留，外发/投稿前剥离）；P1 不放宽，不进分析工作单或子库。无 PHI 家族用 `meta.family_code`；跨库用 `family_uid`，不以姓名为键。细则 → `db-library-layout.md`「PII 边界」、`db-schema.md` §P2–P3。
 
 # 2 写盘与授权
 **§W1** **总闸：只读不用授权（`{mem_root}\` 查阅见下条）；任何新建 / 编辑 / 覆盖 / 移动 / 删除前，须用户当轮点名该项或明确同意；未获授权即停，不静默落盘。**

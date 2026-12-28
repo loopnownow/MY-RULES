@@ -27,7 +27,7 @@ generated: false
 | D98 | 命名与外置单位 | P1（默认 report-only，`--strict` 转 P1） | 标识与业务字符串须 ASCII（律 1）；列名不得内嵌单位。基线：中文列名 379、大写 124、单位内嵌 194、值内糊单位 4 处（见契约）。 |
 | D99 | 枚举值域 | 尚未机器化 / report-only | 取值须落在 dict `enum_values`；入口层 Sex=Male/Female/Missing，DB 存量 M/F/U 接受并映射记 `meta`。基线：`id.sex` 41,060 NULL 且 8 种写法混装，入库时归一。 |
 | D100 | 7-sheet 合同 | P1（默认 report-only，`--strict` 转 P1） | 新建工作簿 sheet 集为 `cln` / `rad` / `qc` / `icc` / `meta` / `phi` / `changelog`（小写）；历史项目不批量迁移。 |
-| D101 | phi 读取与暴露 | P0 | `phi` 不进 `settings.ini`、console、preview、导出、分析读取；回执不得含 `phi` 值。 |
+| D101 | phi 读取与暴露 | P0 | `phi` 不进 `settings.ini`、console、preview、导出、分析读取；回执不得含 `phi` 值；外发/投稿 xlsx 须剥离 `phi` 工作单。 |
 | D102 | meta ↔ OUTCOME_COLS | P1（默认 report-only，`--strict` 转 P1） | 有 v1 `meta`（表头含 `scope` / `name` / `outcome_candidate`）时，`OUTCOME_COLS` 每列须在 `meta` 的 `scope=column` 行且 `outcome_candidate=true`；无 / 旧 `meta` 豁免。 |
 | D103 | 抽取暂存与 fixture | P1（默认 report-only，`--strict` 转 P1） | 抽取只写 `extract_run` / `extract_hit` / `extract_review`；未复核不得写 `cln`；每条 active 规则须 ≥1 正例 + ≥1 反例 fixture。 |
 | D104 | 分析层 >50% 丢列留痕 | P1（默认 report-only，`--strict` 转 P1） | 分析入口层严格 >50% 缺失列须有列名 + 缺失率回执（流水线 `ref/qc_missingness_drop.json`，不得改写输入工作簿；release / QC 步骤镜像进工作簿 `meta` / `qc`；`cox_source` 同口径弃列）；保护 ID / Split / Group / 结局 / 时间；源库保留。 |

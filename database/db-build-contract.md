@@ -165,7 +165,7 @@ CREATE TABLE dict (
 - 伪匿名编号不得当真名；9 段占位可多人共用，不判冲突。
 - `id.sex` / `id.birth_date` 入库归一：`Male` / `Female` / `Missing`，日期 ISO；DB 存量 `M` / `F` / `U` 继续接受并映射记 `meta`；非 v1 值停列送审（D99，尚未机器化）。
 
-**PHI 边界（硬）**：`{RAW}\<FAM>\_PHI\<FAM>db` 的 `id` / `id_number` 是库侧唯一允许放姓名、电话、身份证、地址的表。子工程根目录主数据里不进统计的工作单 `phi` 是 `My rule.md` §P1 写明的项目侧例外，不改变库侧落点；子库 `clin` / `_modules_*` / `qc` / `*_value` 一律零 PHI，跨表引用只用 `family_uid`。
+**PHI 边界（硬）**：`{RAW}\<FAM>\_PHI\<FAM>db` 的 `id` / `id_number` 是库侧唯一允许放姓名、电话、身份证、地址的表。子工程根目录主数据里不进统计的工作单 `phi` 是 `My rule.md` §P1 写明的项目侧例外（现行子工程 `<slug>.xlsx` 固定带该表，一行一个 `person`，身份值镜像家族 `_PHI`，不改变库侧落点；外发/投稿前剥离），子库 `clin` / `_modules_*` / `qc` / `*_value` 一律零 PHI，跨表引用只用 `family_uid`。
 
 ## 契 6 计数守恒
 
