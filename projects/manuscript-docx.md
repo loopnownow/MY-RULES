@@ -1,8 +1,8 @@
 ---
 name: manuscript-docx
-description: L1 专题：稿件硬闸、Track Changes、手改识别、回滚、无稿不造空件、不主动生成 clean 版、稿名与投稿包、效应量口径。
+description: L1 专题：稿件硬闸、Track Changes、手改识别、回滚、无稿不造空件、不主动生成 clean 版、稿名与投稿包、效应量口径、稿件正文命名口径。
 up: My rule.md §5
-owns: [M1, M2, M3, M4, M5, M6]
+owns: [M1, M2, M3, M4, M5, M6, M7]
 ---
 
 # 稿件硬闸
@@ -110,3 +110,10 @@ SCI 相关文件统一命名：`<Stem>_<子项目名>_<版本号>`。
 
 - **§M6** **效应量措辞必须与模型和设计匹配：** logistic 回归（含横断面、病例对照及以 OR 为效应量的回归）只报 odds ratio（OR），文字用 higher/lower odds 或 odds of；不得写成 risk、relative risk、risk ratio、RR，不得写「风险增加 X%」「发生风险」或 risk of。Cox 回归只报 hazard ratio（HR），不得写成 risk、relative risk 或 RR。只有队列研究或试验真正能估风险（有明确时间分母或风险集，可计算风险比）时才能用 risk ratio/RR；横断面或没有分母的研究不得写 risk of、risk ratio 或 RR，也不得以 OR 冒充 RR。
 - **全稿一致：** Abstract、Results、Discussion、Conclusion、表注、图注、图内标签与内部报告必须使用同一效应量口径；OR、HR、RR 不得混用或互冒。报告时按模型给出对应效应量、95% CI 与 P，并写明每单位或每 SD 口径；引用他人的 RR 须标明原研究设计与效应量，不得用来解释自己的 OR。
+
+# 5 稿件正文的命名与术语
+
+- **§M7** **稿件正文不得使用内部命名（硬门）：** 稿件（题名、摘要、正文、表、图题、表注、补充材料）不得出现项目代号、数据集短名、文件名、文件夹名、本地路径或文件扩展名（例如 `ePIC`、`iPIC`、项目 slug、`_V1`、`_clean`、`.xlsx`、`ref\…`）。
+- 一律使用标准科学命名：外部与内部数据集写 `External data set` / `Internal data set`；训练、验证、测试场景相应写 `external training set` / `internal training set` / `validation set` / `test set`。首次出现定义一次，全文同一写法。项目内部代号与稿件用语的对应只记在项目内部文档，不进稿件。
+- **例外：** 公开数据库的正式名称（如 ISIC Archive、TCGA、SEER、MIMIC-IV、UK Biobank）、登记号、URL 与 DOI、软件与仪器型号、单位与速率中的斜杠（如 `g/L`、`mL/min`）、文献著录里的年份与卷分号按原格式保留。
+- **检查：** 写作初次成稿即按本条自查；投稿前快速 QC 在稿件正文、摘要、表图题注与补充材料扫描内部命名（`00_orchestrator/workflows/pre-submit-qc.md` 检查 12）。
