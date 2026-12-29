@@ -56,7 +56,7 @@ owns: [Z3, N2]
 - `ethics\`：伦理耐久条目（`ethics\approvals\`：已批批件 PDF+索引）
 - `glossary\`：写作语料 / 词表条目（以此为去向，不自造细 ID；`vocab` 是 local pack）
 - `authors\`：作者名册（含原研究生培养名册；保留，不删、不搬）。稿件首页人员信息改记 `{mem_root}\人员.xlsx` 的「工作单」，不写入 `authors\`
-- `journals\`：期刊池、投稿 prior
+- `journals\`：期刊池、投稿 prior、期刊版式本地记录 `journals\format-records\`（选过的刊与投过的刊分两档，不写入 `index.csv`）
 - `lab-ref-ranges\`：实验室参考范围
 - `lit-bank\`：书目
 - `references\`：文献全文；课题 `ref\refer` 只 DOI 指针

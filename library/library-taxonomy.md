@@ -38,7 +38,7 @@ description: 库分类 L1/L2、文献三库与其它根席分工、批件与期�
 |---|---|---|
 | `{lib_root}\references\<L1>\<L2>\` | 文献全文实体（PDF/HTML），一文一文件；文件名见下「references 命名」；`index.csv` 记 `doi,pmid,l1,l2,rel_path,sha256,source_project,fetched_at,notes` | 书目卡片、批件、稿件、第二份副本 |
 | `{lib_root}\lit-bank\` | 书目 SSOT：`index.csv`（NLM 引用 + 结论 + 主题），**无 PDF** | 全文实体 |
-| `{lib_root}\journals\` | 期刊池 `index.csv`（单表；不再留 xlsx）/ `l1-l2-map.csv` / 选刊侧私有 `whitelist-submitted.csv` + `submission-prior.jsonl`（旧表按年重建时移 `{DEL}`，不留 `archive\`） | 全文、`submission-urls.csv`、名单本体 |
+| `{lib_root}\journals\` | 期刊池 `index.csv`（单表；不再留 xlsx）/ `l1-l2-map.csv` / 选刊侧私有 `whitelist-submitted.csv` + `submission-prior.jsonl`（旧表按年重建时移 `{DEL}`，不留 `archive\`）/ 期刊版式本地记录 `format-records\` | 全文、`submission-urls.csv`、名单本体 |
 | `{lib_root}\ethics\` | `approvals\<L1>\<L2>\` 批件 PDF + `approvals-index.xlsx` + `extract\`（briefs/phrases/doc-role/held-out 提取层） + **`sections\`** | 已填申请材料原件、第二份全文副本 |
 | `{lib_root}\glossary\` | **自有写作语料 + 四层**（与 glossary README 同口径）：`words\` / `sentences\` / `paragraphs\` + `sections\*.md` **指针页**（无正文）+ `index.csv`（**13 列**，含 `sections` 列，**由 md 生成**）；证据层 `banks\`（jsonl + `glossary.db`，gitignore；`GATES.md` 已清）。环境变量 **`GLOSSARY_ROOT`**。判据 SSOT 在 local pack `vocab`（席位 `05_manuscript`；具名 advanced 同席）；此处只放实例 + `rule_ptr` | **他人文献**（不进 `references`/`lit-bank`）、L1/L2 归类、规则/词表本体 |
 | `{lib_root}\lab-ref-ranges\` | 写稿/审稿数值可压性工作簿（`lab-reference-ranges.xlsx` + `schema.yaml`）。不是临床决策支持，不能替代机构 LIS | 含 PHI 的 LIS 导出；实验室区间不要写入 `scanner-registry` |
@@ -92,6 +92,7 @@ description: 库分类 L1/L2、文献三库与其它根席分工、批件与期�
 - **每年跨年后 7 月**按新 JCR 年版整表重建一次；旧表连同压缩前分层 CSV 移 `{DEL}`，不逐行手改。
 - 选刊侧私有数据（投过/选刊/审稿白名单 `whitelist-submitted.csv`、投稿先验 `submission-prior.jsonl`）打平在 `journals\` 内，**不建年夹**。
 - 名单本体（blacklist/graylist/whitelist-bmc/submission-urls）仍在 MY-SKILLS `find-journal/data\<year>\`。
+- 期刊版式本地记录放 `format-records\`，不写入 `index.csv`。记录分选过与投过两档，投过的一档才含版式本身和当时须知的副本。两档内容和复核处置见 `projects\manuscript-docx.md` 中精简 QC 一条之后的版式各条。
 - 子工程候选刊**只用 csv/xlsx**：`ref\citation\journals.csv` + 合并笔记 `ref\citation\_notes.md`；被替代原稿进 `ref\tmp\`。选刊结果只交到 Downloads、桌面或聊天时，不算记录，还须写入该课题的 `ref\citation`。
 
 ## 5 索引与巡检（harvest-watch）
