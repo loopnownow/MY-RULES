@@ -29,29 +29,24 @@ owns: [W1, W2, W3, W4, W5, X1, P1, S1, S2]
 4. **网络红线**：禁止网段默认拒绝；敏感外发先说明再获同意（`network-security.md`）。
 5. **§S1** **三仓写边界**：`{RULES}` / `{SKILLS}` 只读，变更走 PR；可写代码只在 `{CODES}`。
 
-**§P1** **PII 边界**：姓名 / 电话 / 身份证 / 地址只许落本机家族库 `_PHI` 的 `id` 表，不进仓、回执或聊天。项目小写 `phi` 工作单例外，固定非统计，不进 ini / 预览 / 导出 / 可选工作单；现行子工程 `<slug>.xlsx` 必带 `phi`（`_PHI` 保留，外发/投稿前剥离）；P1 不放宽，不进分析工作单或子库。无 PHI 家族用 `meta.family_code`；跨库用 `family_uid`，不以姓名为键。细则 → `db-library-layout.md`「PII 边界」、`db-schema.md` §P2–P3。
+**§P1** **PII 边界**：姓名 / 电话 / 身份证 / 地址只许落本机家族库 `_PHI` 的 `id` 表，不进仓、回执或聊天。细则 → `db-library-layout.md`「PII 边界」、`db-schema.md` §P2–P3。
 
 # 2 写盘与授权
 **§W1** **总闸：只读不用授权（`{mem_root}\` 查阅见下条）；任何新建 / 编辑 / 覆盖 / 移动 / 删除前，须用户当轮点名该项或明确同意；未获授权即停，不静默落盘。**
-- **§W3** **mem 查阅：** 未经当轮点名，`{mem_root}\` 只许读 `README.md` 与 `SENSITIVE.md`；其余路径与子夹（含列出、打开、检索）须点名（细则 → `execution.md`「mem 查阅」）。写盘仍按 §W1。
-- **§W2** **授权按项按轮**：点名 A 只授权 A 的该处；「继续」「好」「你看着办」不等于写盘许可。须问条款（D-1 移底表、网络、MY-SKILLS PR/merge、Word 城城已改先问、稿件回滚须授权）继续有效。
-- **§X1** **禁删**：清理只移不删，保留相对路径；禁止静默永久删除。旧稿与中间件落点 → §X2。 `{DEL}` 只能由主人手动清空（空目录、就地 `_Del` 等细则 → `zone-del.md` §1）。
+- **§W3** **mem 查阅：** 未经当轮点名，`{mem_root}\` 只许读 `README.md` 与 `SENSITIVE.md`；其余须点名。细则 → `execution.md`「mem 查阅」。写盘仍按 §W1。
+- **§W2** **授权按项按轮**：点名 A 只授权 A 的该处；「继续」「好」「你看着办」不等于写盘许可。须问条款 → `execution.md`「写盘与授权细则」。
+- **§X1** **禁删**：清理只移不删，保留相对路径；禁止静默永久删除。旧稿与中间件落点 → §X2。`{DEL}` 只能由主人手动清空 → `zone-del.md` §1。
 - **新建**默认只许 `{DEL}`；显式例外与细则 → §N1。
-- **§W4** 默认禁止直接改 `{RULES}`、`{SKILLS}`、`{doc_root}`、子工程已有文件；**改已有文件同样须当轮点名**，含 `{doc_root}\_harvest\*`、`{mem_root}\*`、已有稿（含 Track Changes）。
-- 目录名一律 ASCII 英文，中文只进索引列；`{doc_root}` 下 mkdir 见 `zone-del.md`「位置授权矩阵」。
-- **§W5** **后果性操作**（投稿 Approve、付费、改稿开跑、接审）与**开工**（目标与验收、假设 ≤3、取舍、谁执行）都先出计划等「同意」；「直接做」不跳过 PR/merge 确认与须批网络。
+- **§W4** 默认禁止直接改 `{RULES}`、`{SKILLS}`、`{doc_root}`、子工程已有文件；**改已有文件同样须当轮点名**。细则 → `execution.md`「写盘与授权细则」。
+- **§W5** **后果性操作**与**开工**都先出计划等「同意」；「直接做」不跳过 PR/merge 确认与须批网络。细则 → `execution.md`「写盘与授权细则」。
 - 盘问 / grill-me（§W6）→ `execution.md`。
 
-位置授权矩阵（9 类位置的建 / 改 / 移 / 删）→ `zone-del.md`「位置授权矩阵」；所有写盘另须 §W1。
+位置授权矩阵 → `zone-del.md`「位置授权矩阵」；所有写盘另须 §W1。
 
 # 3 交付落点
-子工程**没有** `0result\`：最终交付 → 子工程根；中间 → `ref\` 地图（`project-ref-layout.md`）；子工程内临时 / 中间 / 旧版稿，以及无子工程的一次性件，落点 → §X2；把原件放入 Downloads 仍须当轮点名。
-
-交付表（最终交付 / 需查看件 / 报告 QC / DOCX 与 XLSX / 文献全文 / 期刊池与批件 / 扫描参数与实验室范围）→ `zone-projects.md`「文件落点」；`ref\` 地图 → `project-ref-layout.md`。
-
-- **稿件硬闸**：未当轮点名禁改稿件版式；**不主动生成任何文档 clean 版**（仅点名，§M5）；助手改稿、手改后禁止重标、回滚、无稿不造空件 → §M1–§M6（`manuscript-docx.md`）。
-- 备忘录夹与备忘录正文 → `execution.md`。
-- 单档体量上限、分卷说明与同一分析 `Results*.html` / `.xlsx` 冲突口径 → `zone-projects.md`「文件落点」。
+子工程没有 `0result\`：最终交付 → 子工程根；中间 → `ref\`。细则 → `zone-projects.md`「交付落点细则」。
+- 交付表 → `zone-projects.md`「文件落点」。
+- **稿件硬闸**：未当轮点名禁改稿件版式；不主动生成任何文档 clean 版（仅点名，§M5）→ `manuscript-docx.md`。
 
 # 4 别名与术语
 活路径别名（含 `{RULES}` / `{SKILLS}` / `{CODES}` / `{RAW}` / `{DEL}` / `{doc_root}` / `{mem_root}` 等）的唯一机器来源是同仓根 `paths.yaml`；正文只写 token，不重复值。`{RAW}` 的只读例外（`_index.csv` / `_index-nonpaper.csv` / `_diseases.csv`）记在该文件 `readonly_exceptions`。
@@ -62,20 +57,21 @@ owns: [W1, W2, W3, W4, W5, X1, P1, S1, S2]
 
 旧名一律不写进正文，映射见 `aliases.yaml`。术语：`A`=城城的修订与批注作者标记；`Adm`=不得新写的历史标记；各席展示名 `Aitor` / `Bai` / `Loopnow` / `Aitee` / `Victor` / `Lee` 为该席作者标记；本机 DeepSeek 的作者标记用 `D`，不得写 `A`；Cline 不新写作者标记；`00`–`07`=技能层。
 
-角色（草稿，本轮不替换现行用词）：主人 / 城城 = 所有者（点名授权、批准、手改、清空 `{DEL}`、说「合」）；Aitor = 总调度（派单、开子代理）；用户 = 当轮发话者（只有它能放宽硬闸）。
 
 # 5 路由表（第一跳）
 | 触发 | 读 |
 |---|---|
 | 盘面 / 根目录总图 / 退役禁建 / 旧根去向 | `workspace-layout.md`、`retired-paths.md` |
 | `{DEL}` / 三档 / 新建禁区 / 旧稿落点 / 位置授权矩阵 | `zone-del.md` |
-| `_DataBase` 家族分桶/`_` 分支/家族桶 `_PHI`、`__zip`/家族库与子库/散表归并/台账/`id` 表/病理段/入表清洗/DICOM 映射/D 码与库门禁/入库判据/建库契约/全局 dict/map.csv | `zone-database.md`、`db-library-layout.md`、`db-schema.md`、`db-schema-identity.md`、`db-gates.md`、`db-gates-data.md`、`db-adjudication.md`、`db-build-contract.md` |
+| `_DataBase` / 建库 / 库门禁 | `zone-database.md`、`db-library-layout.md`、`db-schema.md`、`db-schema-identity.md`、`db-gates.md`、`db-gates-data.md`、`db-adjudication.md`、`db-build-contract.md` |
 | `{doc_root}` / harvest / `{mem_root}` / `{lib_root}` / 库分类 L1–L2 / 批件 / 期刊池 | `zone-docs.md`、`library-taxonomy.md` |
 | 阶段夹 / closeout / paper 收工 / 子工程约定 / 交付落点总表 | `zone-projects.md` |
 | 项目 `ref\` 地图 / 稿名 / 幂等 | `project-ref-layout.md` |
 | Track Changes / 手改 / 回滚 / 无稿不造空件 / 稿件禁令 | `manuscript-docx.md` |
 | 通讯作者 / 伦理号 / 扫描序列 / 实验室范围 | `project-fact-lookup.md` |
 | 执行准则 / 汇报 / 备忘录 / 盘问 / 长任务交接 / 席位执行 / 库管理座位 / 模型与供应商故障切换 | `execution.md` |
+| 写盘授权细则 / 须问条款 / 开工计划 | `execution.md` |
+| 交付落点细则 | `zone-projects.md` |
 | 运行回执 / 复现记录 / provenance | `run-receipt.md` |
 | 网络 / 敏感外发 / 代理 / 留痕 | `network-security.md` |
 | 技能库 / PR 同步 / 演进 | `skills.md` |
@@ -85,9 +81,9 @@ owns: [W1, W2, W3, W4, W5, X1, P1, S1, S2]
 | 文献 / 选刊 / 统计 / 建模 | 挂 `03_research` / `find-journal` / `02_data-processing` |
 
 # 6 QC 与三仓流程
-- **频率**：改规则跑 `python -B check_paths.py --check` + `python -B qc_rules.py`（判据与豁免见 `QC.md`；负向用例 `python -B -m pytest -q tests`；R11 活文档门在 `{doc_root}\_test\structure_check.py` S30）；每季度清一次史。
+- **频率**：改规则跑规则 QC。命令、判据与豁免 → `QC.md`。
 - **规则门 R1–R17**（判据 / 豁免 / 失败处置）→ `QC.md`；QC 不得 ignore / skip / 假绿，skip / archived / 退役仅指针不是停放位（技能树 → `skills.md` §6）。
 - **§S2** **三仓流程**：本地分支 + 测试 → 出示完整变更清单 → 批准开 PR → 不直推 main → 用户说「合」「和」「推合」才 merge；默认 QC 由 Aitor 本人做（点名除外）；MY-SKILLS 细则 → `skills.md` §5。
 
 # 7 库管理 / 座位
-管理栈三层（规则与调度 / 技能全席 SSOT / 资料库·课题·`{DEL}`）是管理权划分，不改活树、不搬家；各层归属、各座分工与 `{mem_root}` 查阅 → `execution.md`「库管理 / 座位分层」。写盘仍须当轮点名（§W1）；三仓变更走 §S2，须「合」；活树 → `workspace-layout.md`。
+管理栈三层是管理权划分，不改活树。各层归属 → `execution.md`「库管理 / 座位分层」。

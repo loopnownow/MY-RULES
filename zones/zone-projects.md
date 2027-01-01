@@ -171,3 +171,12 @@ owns: [Z1, Z2]
 - **`ref\` 子目录** → 同仓 `project-ref-layout.md`；技能正文按席位 `00_orchestrator` 读取。
 
 - **工程入口不用 `.bat`**：课题工程根不建、不复制入口 `.bat`；已有的移 `{DEL}` 并留台账。同步入口 `{lab_root}\syn.bat` 不在此列。
+
+## 交付落点细则
+- 子工程没有 `0result\`：最终交付 → 子工程根；中间 → `ref\` 地图（`project-ref-layout.md`）。
+- 子工程内临时 / 中间 / 旧版稿，以及无子工程的一次性件，落点 → §X2。
+- 把原件放入 Downloads 仍须当轮点名。
+- 交付表（最终交付 / 需查看件 / 报告 QC / DOCX 与 XLSX / 文献全文 / 期刊池与批件 / 扫描参数与实验室范围）→ 本节「文件落点」；`ref\` 地图 → `project-ref-layout.md`。
+- 稿件硬闸：未当轮点名禁改稿件版式；不主动生成任何文档 clean 版（仅点名，§M5）；助手改稿、手改后禁止重标、回滚、无稿不造空件 → §M1–§M6（`manuscript-docx.md`）。
+- 备忘录夹与备忘录正文 → `execution.md`。
+- 单档体量上限、分卷说明与同一分析 `Results*.html` / `.xlsx` 冲突口径 → 本节「文件落点」。
