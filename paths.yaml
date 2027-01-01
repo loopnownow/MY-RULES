@@ -24,18 +24,18 @@ aliases:
   mem_root: D:\MyProjects\.Mem
   DEL: D:\MyProjects\.Del
   RAW: D:\MyProjects\_DataBase
-  lib_root: D:\MyProjects\_Library
-  doc_root: D:\MyProjects\_Library
+  lib_root: '{RAW}'
+  doc_root: '{RAW}'
   memo_dir: C:\Users\loopn\Downloads\备忘录
 
-  # ── library / docs (all under {lib_root} unless noted) ──────────────
-  doc_skill_harvest: '{lib_root}\harvest'
-  find_journal_submission: '{lib_root}\journals'
-  doc_library_references: '{lib_root}\references'
-  doc_ethics: '{lib_root}\ethics'
-  doc_ethics_approvals: '{lib_root}\ethics\approvals'
-  doc_ethics_index: '{lib_root}\ethics\approvals-index.xlsx'
-  doc_glossary: '{lib_root}\glossary'
+  # ── library / docs (prefixed seats under {RAW}; {lib_root} = {RAW}) ──
+  doc_skill_harvest: '{lib_root}\_harvest'
+  find_journal_submission: '{lib_root}\_journals'
+  doc_library_references: '{lib_root}\_references'
+  doc_ethics: '{lib_root}\_ethics'
+  doc_ethics_approvals: '{lib_root}\_ethics\approvals'
+  doc_ethics_index: '{lib_root}\_ethics\approvals-index.xlsx'
+  doc_glossary: '{lib_root}\_glossary'
   doc_grants: '{RAW}\_lab\doc-word\03-research\grants'
   doc_word_archive: '{RAW}\_lab\doc-word'
   doc_lab_ste: '{SKILLS}\05_manuscript\advanced\lab-ste'
@@ -53,7 +53,7 @@ aliases:
   code_write_paper: '{CODES}\tools\write-paper'
 
   # ── deliberate off-tree aliases (reported, not silently repointed) ──
-  code_bank_qc: '{lib_root}\test'
+  code_bank_qc: '{lib_root}\_test'
 
 # `{RAW}` is read-only by default. These three ledgers are the explicit
 # exception the rules quote: they may be written when a task names them.

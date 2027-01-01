@@ -37,7 +37,7 @@ owns: [W1, W2, W3, W4, W5, X1, P1, S1, S2]
 - **§W2** **授权按项按轮**：点名 A 只授权 A 的该处；「继续」「好」「你看着办」不等于写盘许可。须问条款（D-1 移底表、网络、MY-SKILLS PR/merge、Word 城城已改先问、稿件回滚须授权）继续有效。
 - **§X1** **禁删**：清理只移不删，保留相对路径；禁止静默永久删除。旧稿与中间件落点 → §X2。 `{DEL}` 只能由主人手动清空（空目录、就地 `_Del` 等细则 → `zone-del.md` §1）。
 - **新建**默认只许 `{DEL}`；显式例外与细则 → §N1。
-- **§W4** 默认禁止直接改 `{RULES}`、`{SKILLS}`、`{doc_root}`、子工程已有文件；**改已有文件同样须当轮点名**，含 `{doc_root}\harvest\*`、`{mem_root}\*`、已有稿（含 Track Changes）。
+- **§W4** 默认禁止直接改 `{RULES}`、`{SKILLS}`、`{doc_root}`、子工程已有文件；**改已有文件同样须当轮点名**，含 `{doc_root}\_harvest\*`、`{mem_root}\*`、已有稿（含 Track Changes）。
 - 目录名一律 ASCII 英文，中文只进索引列；`{doc_root}` 下 mkdir 见 `zone-del.md`「位置授权矩阵」。
 - **§W5** **后果性操作**（投稿 Approve、付费、改稿开跑、接审）与**开工**（目标与验收、假设 ≤3、取舍、谁执行）都先出计划等「同意」；「直接做」不跳过 PR/merge 确认与须批网络。
 - 盘问 / grill-me（§W6）→ `execution.md`。
@@ -58,7 +58,7 @@ owns: [W1, W2, W3, W4, W5, X1, P1, S1, S2]
 
 机位差异（`{RULES}` / `{SKILLS}` / `{CODES}` 的实际盘面、`{AITOR}`、盘位与只读口径）由 `local-overlay.md` §1 承接。
 
-中文称呼：`{doc_root}`（`_Library`，旧名 `_Docs`）称**资料库**，`{RAW}`（`_DataBase`）称**数据库**。两区勿混称。
+中文称呼：资料库子夹在`{RAW}`，加 `_` 前缀。`{doc_root}`=`{lib_root}`=`{RAW}`。家族桶称**数据库**，前缀子夹称**资料库**。
 
 旧名一律不写进正文，映射见 `aliases.yaml`。术语：`A`=城城的修订与批注作者标记；`Adm`=不得新写的历史标记；各席展示名 `Aitor` / `Bai` / `Loopnow` / `Aitee` / `Victor` / `Lee` 为该席作者标记；本机 DeepSeek 的作者标记用 `D`，不得写 `A`；Cline 不新写作者标记；`00`–`07`=技能层。
 
@@ -85,7 +85,7 @@ owns: [W1, W2, W3, W4, W5, X1, P1, S1, S2]
 | 文献 / 选刊 / 统计 / 建模 | 挂 `03_research` / `find-journal` / `02_data-processing` |
 
 # 6 QC 与三仓流程
-- **频率**：改规则跑 `python -B check_paths.py --check` + `python -B qc_rules.py`（判据与豁免见 `QC.md`；负向用例 `python -B -m pytest -q tests`；R11 活文档门在 `{doc_root}\test\structure_check.py` S30）；每季度清一次史。
+- **频率**：改规则跑 `python -B check_paths.py --check` + `python -B qc_rules.py`（判据与豁免见 `QC.md`；负向用例 `python -B -m pytest -q tests`；R11 活文档门在 `{doc_root}\_test\structure_check.py` S30）；每季度清一次史。
 - **规则门 R1–R17**（判据 / 豁免 / 失败处置）→ `QC.md`；QC 不得 ignore / skip / 假绿，skip / archived / 退役仅指针不是停放位（技能树 → `skills.md` §6）。
 - **§S2** **三仓流程**：本地分支 + 测试 → 出示完整变更清单 → 批准开 PR → 不直推 main → 用户说「合」「和」「推合」才 merge；默认 QC 由 Aitor 本人做（点名除外）；MY-SKILLS 细则 → `skills.md` §5。
 

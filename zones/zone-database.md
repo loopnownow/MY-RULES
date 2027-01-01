@@ -5,7 +5,7 @@ up: My rule.md §5
 ---
 
 # `_DataBase` 区（数据库）
-- 中文称**数据库**；活根仍是 `{RAW}`，不改路径、不另造活根。与 `{doc_root}`（资料库）分区，勿混称。
+- 中文称**数据库**；活根仍是 `{RAW}`，不改路径、不另造活根。资料库并入 `{RAW}`，来源子夹使用 `_` 前缀。`{doc_root}` / `{lib_root}` 与 `{RAW}` 同根。家族桶仍称数据库，这些前缀子夹仍称资料库。
 - 管：`{RAW}` 落点、家族分桶、`_PHI` / `__zip`（学位目标落点 `__zip\thesis`）、家族桶目标树（`Family` 容器层已退役）、家族库与子库 1+N、散表归并、`_DataBase` 可收、`_grants` / `_reviews`。
 - 不管：表结构与 DICOM 映射（→ `db-schema.md`）；D 码（→ `db-gates.md` / `db-gates-data.md`）；伦理材料留存（→ `library-taxonomy.md` §3）。
 - 管理权：`{RAW}` 归 Loopnow，不再与 Aitee 分席。→ `execution.md`「库管理 / 座位分层」。
@@ -43,7 +43,7 @@ up: My rule.md §5
   - `<prefix>` = sub-PI 缩写；`<family>` = `_diseases.csv` 的 `family` 列（留空 = 该基码即家族根）。
   - `<prefix_suffix>` 的**后缀仍是基码**（剥末尾 `_\d+` 实例；语义复合如 `SCH_HE` / `SSD_DKI` 整段保留），实例号只在叶子夹名。
   - 家族根本身必须在 `suffix` 列有行，清单一律由 `_diseases.csv` 决定，不另设 allowlist。
-  - 存量编号桶（`SSD_1\`、`LUNG2\`、`MHE1\`、`SHE\` 等）已批量归并为家族桶；家族桶与收工落点 `<family>\<slug>\paper\` 用同名家族桶（含 `OTHERS` 兜底），`{doc_root}/test/structure_check.py` S23 守门。
+  - 存量编号桶（`SSD_1\`、`LUNG2\`、`MHE1\`、`SHE\` 等）已批量归并为家族桶；家族桶与收工落点 `<family>\<slug>\paper\` 用同名家族桶（含 `OTHERS` 兜底），`{doc_root}/_test/structure_check.py` S23 守门。
 - **同源聚合：** `<family>` 按**同源数据**聚合，不是按病名近义随便并。
   1. 同一影像/队列母集、同一纳排、或多篇稿共用一批 raw/底表 → 同一 `family`。
   2. 同病但非同源（独立采集 / 独立伦理 / raw 不可互指）→ 可自家族；若仅临床谱系同桶仍分叶，**文件不得跨叶混放**。
@@ -58,7 +58,7 @@ up: My rule.md §5
   6. **短码夹层级：** 目标态位于 `{RAW}\<family>\<prefix_suffix>`。层深见 `db-build-contract.md` 契 10。**现行盘面**：31 个家族夹已在 `{RAW}\<family>\`，`_DataBase` 根只留非家族夹。无活叶 5 个（`GDM`、`LAA`、`SFRP4`、`STD`、`VEGF`）；不要再写成仅 `VEGF` 无子库。**叶内目录 ≤3 层**，超深链条按 `<父>_<子>` 合并为单层名（实例：`DER\zyx_H`，原 8 层 / 1,188 个超深目录 → 3 层）；派生件（期刊成图 / 投稿包 / 汇报稿）不进叶内 raw，`_未标天数` 这类纯归档中间层不保留；
       表格入库后叶内现行四件套为 `<slug>db`、`<slug>.xlsx`（含 `phi` 工作单）、`map.csv`、`目录说明.md`（见「家族库 `_PHI\`」），不得另留散表或压缩档。
   7. 收工落点同桶：`paper\` 在 `<family>\<slug>\` 叶内，L1 仍跟同一 `family`；收工硬留清单见 `zone-projects.md`「closeout 收工」。
-- **文档支：** 学位论文 / 标书 / 伦理申请材料不建 `_DataBase` 顶层 `_thesis`、`_grants\_misc`、`_ethics\_misc` 三夹；勿再新建家族 `_thesis`，论文目标落点 `<family>\__zip\thesis\<slug>\`（家族在 `{RAW}\<family>\`）。标书原件归 `{lib_root}\_grants\<year>\`；伦理材料不进 `_DataBase`：批件与写作模式提取物归 `{lib_root}\ethics\`，方案与知情同意随家族退役进 `{DEL}`。禁止再建 `_grants\2025\_ethics-forms\`（申报随附伦理表，清理时移 `{DEL}`）。
+- **文档支：** 学位论文 / 标书 / 伦理申请材料不建 `_DataBase` 顶层 `_thesis`、`_grants\_misc`、`_ethics\_misc` 三夹；勿再新建家族 `_thesis`，论文目标落点 `<family>\__zip\thesis\<slug>\`（家族在 `{RAW}\<family>\`）。标书原件归 `{lib_root}\_grants\<year>\`；伦理材料不进家族桶：批件与写作模式提取物归 `{lib_root}\_ethics\`，方案与知情同意随家族退役进 `{DEL}`。禁止再建 `_grants\2025\_ethics-forms\`（申报随附伦理表，清理时移 `{DEL}`）。
 
 ## 3 非课题 `_` 分支与台账
 | 分支 | 放 | 不放 |
@@ -72,8 +72,8 @@ up: My rule.md §5
 
 - **硬规则：** 课题原始数据不得进 `_` 分支；`_` 分支不得被课题 `ref\settings.ini` 当数据源。
 - **`目录说明.md`：** 每个 `_` 分支根与 `_lab` 根必须有（放什么、谁维护、更新日）；它是**活文档**——正文里作现行指令的路径与计数须与实盘一致，史证须同句带标记词，搬件 / 改名 / 计数变化当轮同步（门 → `QC.md` R11）。
-- **`{RAW}\_diseases.csv`：** 列 `suffix,name_en,name_zh,l1,l2,aliases,family`；`suffix`=基码（无 `_\d+` 实例）；`family`=该基码所属家族根（留空=自家族；家族根必须在 `suffix` 列有本人行，如 `MHE`、`SCC`、`EC`、`THESIS`、`OTHERS`）；编号形式进 `aliases`；library `l1`/`l2` 对照 ethics/references。全称不进路径规则。`_diseases.csv` 复核：`RI` 挂 `SCH`（IR 数据随 SCH 队列）；`SCH\ly_RI` 只留 `目录说明.md` 为最终态（archived 同挂 SCH 口径）。
-- **可写台账（两张，列结构相同）：** 列均为 `kind,slug,prefix,suffix,title,l1,l2,stage,owner,indexed_on,note`；新建/改名当轮更新。`{RAW}\_index.csv` 只留课题（paper）主表，拆表时空 stage 不补造。`{RAW}\_index-nonpaper.csv` 收非课题行：ethics / grant / teach / review / thesis / med / book / personal / archive。此为数据库台账，与资料库文献三库 `lit-bank\index.csv`、`references\index.csv`、`journals\index.csv` 不是同一张表，那些文件名不跟着拆。
+- **`{RAW}\_diseases.csv`：** 列 `suffix,name_en,name_zh,l1,l2,aliases,family`；`suffix`=基码（无 `_\d+` 实例）；`family`=该基码所属家族根（留空=自家族；家族根必须在 `suffix` 列有本人行，如 `MHE`、`SCC`、`EC`、`THESIS`、`OTHERS`）；编号形式进 `aliases`；library `l1`/`l2` 对照 _ethics/references。全称不进路径规则。`_diseases.csv` 复核：`RI` 挂 `SCH`（IR 数据随 SCH 队列）；`SCH\ly_RI` 只留 `目录说明.md` 为最终态（archived 同挂 SCH 口径）。
+- **可写台账（两张，列结构相同）：** 列均为 `kind,slug,prefix,suffix,title,l1,l2,stage,owner,indexed_on,note`；新建/改名当轮更新。`{RAW}\_index.csv` 只留课题（paper）主表，拆表时空 stage 不补造。`{RAW}\_index-nonpaper.csv` 收非课题行：ethics / grant / teach / review / thesis / med / book / personal / archive。此为数据库台账，与资料库文献三库 `_lit-bank\index.csv`、`_references\index.csv`、`_journals\index.csv` 不是同一张表，那些文件名不跟着拆。
 - **只读不变：** 除 `_index.csv`、`_index-nonpaper.csv` 与 `_diseases.csv` 外 `_DataBase` 默认只读；新建分支/子夹属写盘，须当轮点名（`My rule.md` §2 不豁免）。
 - 不预建空夹。
 可选：数据课题也可在上述子工程树内自建文件夹；约定写在该子工程内，不进全局 rules/skills。
@@ -87,12 +87,12 @@ up: My rule.md §5
 - 不可复现资料图
 - 去重合并底表 `MergedTables_*.xlsx`、纳排日志（非 FinalData）
 - 难再算中间产物（手工 ROI/掩膜、半自动分割、radiomics 大表、外验导出、第三方一次性结果）
-- 影像旁路元数据（DICOM 头汇总、序列清单、质控截图栈、扫描仪参数快照；整库登记仍可在 `{lib_root}\scanner-registry`）
+- 影像旁路元数据（DICOM 头汇总、序列清单、质控截图栈、扫描仪参数快照；整库登记仍可在 `{lib_root}\_scanner-registry`）
 - 不可再采过程件（知情扫描、纸质 CRF 扫描、科教科/财务回执扫描、唯一仪器打印；PHI 敏感不进 skill 正文）
 - 可选投稿锁定包（终版图+表压缩包）
 - 外部数据快照（公开库某日下载、合作方移交盘、不可再拉 API dump）
 
-**不进 DB：** 终稿 Word、glossary/期刊池/文献全文、可脚本重生图、热分析工作副本。
+**不进 DB：** 终稿 Word、_glossary/期刊池/文献全文、可脚本重生图、热分析工作副本。
 
 ## 7 `_grants` / `_reviews` 落点
 - **课题申请包** → `{lib_root}\_grants\<year>\`

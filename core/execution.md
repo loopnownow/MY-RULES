@@ -88,8 +88,8 @@ owns: [W6, E1, E2, E3, E4, E5, E6]
 ## 各层归属与各座分工
 - 一层：规则与调度归 Aitor。本仓（`{github_root}\MY-RULES`）内容、结构、台账与 QC，以及技能 00 执行，归 Aitor。harvest 仍由 00 调度（`00_orchestrator/harvest`），不新开 fine ID，不整项划给 Bai。`{mem_root}` 不划给专员（§W3 不变）。敏感信息（地址、电话、伦理批件号）只进 Vault（只写标签），不进 mem、不进仓。
 - 二层：`{SKILLS}` 是全席 SSOT，不整仓划给单一席。Lee 执行 06，并负责整仓 MY-SKILLS 的机械 validate / tests / CI；不改 00 / 02 / 03 / 05 / 07 技能正文。02 执行归 Loopnow，03 归 Victor，05 与 07 归 Aitee。`{CODES}`（`{github_root}\MY-CODES`）内容、结构、台账与 QC 归 Loopnow。`{RAW}` 库结构、台账与 db-library 归 Loopnow（含原 Aitee 的目录说明，不再分席）。
-- 三层（资料库）：`{doc_root}` / `{lib_root}` 内容、结构、harvest 耐久台账与 QC 归 Victor；检索 / 盘点也归 Victor（Bai 不再做 `{doc_root}` 检索 / 盘点）。耐久抽取落入 `_Library`，由 Victor 接收；SCI 期刊核验（来信）仍交 Victor。fill-protocol 例外不变（正文留 03，执行 Bai）。
-- 三层（课题）：活阶段夹（`drafting` / `pre-submit` / `reviewing`）内容、结构、稿件台账与 QC 归 Aitee；收工 `paper\`（closeout 会碰到 `_Library` 与 `{DEL}`），仅主人点名 closeout 时协同。课题内 `<project>\_Docs\` 是课题约定，不是实验室根。
+- 三层（资料库）：`{doc_root}` / `{lib_root}` 内容、结构、harvest 耐久台账与 QC 归 Victor；检索 / 盘点也归 Victor（Bai 不再做 `{doc_root}` 检索 / 盘点）。耐久抽取落入 `{RAW}` 下的资料库来源子夹，由 Victor 接收；SCI 期刊核验（来信）仍交 Victor。fill-protocol 例外不变（正文留 03，执行 Bai）。
+- 三层（课题）：活阶段夹（`drafting` / `pre-submit` / `reviewing`）内容、结构、稿件台账与 QC 归 Aitee；收工 `paper\`（closeout 会碰到 `{RAW}` 下的资料库来源子夹与 `{DEL}`），仅主人点名 closeout 时协同。课题内 `<project>\_Docs\` 是课题约定，不是实验室根。
 - 三层（`{DEL}`）：`{DEL}` 内容、结构与 QC 归 Bai（park / 勿清空 / 仅主人清空）；投稿门户、伦理表与主人邮箱仍归 Bai。投稿门户的 Submit / Approve 只能由 CC 本人点击，agents / bots 不得代点（`My rule.md` §W5）。不把 harvest 整项划给 Bai。
 - 各座管本层、向 Aitor 汇报。写盘仍须当轮点名（§W1）；三仓变更仍走 §S2，须「合」。活树与根对照 → `workspace-layout.md`；席位执行 → 本文件 §1；各区细则 → 对应 `zone-*.md`。
 
@@ -98,7 +98,7 @@ owns: [W6, E1, E2, E3, E4, E5, E6]
 - **Submit / Approve 只能由 CC 本人点击：** agents / bots 不得代点（即使当轮已同意），只能推进到可确认状态。若门户提供 **View Submission** 合成 PDF（下载后打开核对）或 **View Reference Checking Results** 等 checking 项，逐项核对；没有合成 PDF 的门户（如 Frontiers 系列）以 Preview / 确认页逐项核对，并在报告中写明「无预览 PDF」。再按 00 的 `pre-submit-qc.md` 工作流做投稿前快速 QC。
 - **快速 QC 的边界：** 查准备投出的稿件与投稿文件；与城城手改后的精简 QC 分开（精简 QC 只查改过的部分）；只检查、只报告，不改正文、不接受修订，不代替全量 QC，不新开细 ID。开查前先读本课题已有的修改记录，只复核其中属于投稿检查、且已经改掉或已经确认的旧问题有没有再出现；不因此重开全量 QC。
 - **快速 QC 的版式检查：** 投稿前快速 QC 也做版式检查，对象只限投稿版，即投稿包里的目标刊格式版，对照该刊作者须知写明的格式，检查时不改版式。该刊不要求另存格式版时，实际投出的母版仍按投稿版检查。该刊规定了格式时，按该刊格式检查。城城当轮指定了文件，就查指定的文件。目标刊不明，或投稿版无法认定时，在报告里说明不能核对投稿格式，并且不用母版顶替，除非属于不另存格式版的情形，或城城指定了文件。刊方写明了格式的项目，按刊方核对。刊方没有写明的格式项，按城城的标准格式核对。刊方完全没有规定格式时，这份投稿版就用城城的标准格式来查。
-- **快速 QC 版式检查的其余口径：** 格式要求平时先用 `{lib_root}\journals\format-records\` 的本地记录，投稿前快速 QC 时再核对官方作者须知；本地记录的两档内容和复核处置，见 `projects\manuscript-docx.md`。点名文件、桌面副本、全量 QC 与精简 QC 的母版对象和标准格式，见 `projects\manuscript-docx.md` 中精简 QC 一条之后的 QC 检查对象与版式各条。本入口仍只报告、不加批注。
+- **快速 QC 版式检查的其余口径：** 格式要求平时先用 `{lib_root}\_journals\format-records\` 的本地记录，投稿前快速 QC 时再核对官方作者须知；本地记录的两档内容和复核处置，见 `projects\manuscript-docx.md`。点名文件、桌面副本、全量 QC 与精简 QC 的母版对象和标准格式，见 `projects\manuscript-docx.md` 中精简 QC 一条之后的 QC 检查对象与版式各条。本入口仍只报告、不加批注。
 - **处置：** 发现问题先报 CC 并交 00（Aitor）快速 QC；不能确认的问 CC；未解决前不投稿；最终 Submit / Approve 由 CC 本人点击。快速 QC 步骤 → `00_orchestrator/workflows/pre-submit-qc.md`。
 - **快速 QC 固定报告：** 每轮都报告 AI 痕迹扫描结果（无命中也要写明），并逐条列出稿件/门户中的「免责/未做」否定陈述（AL-5 类，含位置与归类），不得压缩成单句 PASS。
 

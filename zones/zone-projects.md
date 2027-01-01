@@ -34,7 +34,7 @@ owns: [Z1, Z2]
 | 进场 | 新课题先建 `ref\` 四件（`settings.ini` / `README.md` / `manuscript-revision.md` + `ref\`），`INPUT` 必须可解析；空 `INPUT` 视为未开跑。 |
 | 出场 | 阶段推进靠事件（开跑 / 投稿 / 接收 / 校样），不靠目录名；`reviewing` 收工按本文件「closeout 收工」落到 `paper\`。 |
 | 痕迹 | 版本推进、搬件、改名、`.bak` 处置都写 `ref\manuscript-revision.md`；台账追加，不覆盖。 |
-| 判据 | 骨架 / 命名 / 数据口径 → `{doc_root}\test\STAGE-QC-STANDARD.md`；机器门 S32–S34（`structure_check.py`）每轮 QC 必跑。 |
+| 判据 | 骨架 / 命名 / 数据口径 → `{doc_root}\_test\STAGE-QC-STANDARD.md`；机器门 S32–S34（`structure_check.py`）每轮 QC 必跑。 |
 
 **`accepted` / `archived` 已退役：** 不是阶段，不进上表、不进 `study_folder_stage_aliases`，勿重建；收工落点见本文件「paper 收工落点」。关系总图 → §Z1、§Z2、§Z3。
 
@@ -58,7 +58,7 @@ owns: [Z1, Z2]
 
 ### **§Z2** harvest（抽取）≠ closeout（搬盘）
 
-- **harvest：** 抽「怎么做」→ `{DEL}\harvest-park` 草稿；吸收进 MY-SKILLS 须「进skills」，写入 `{doc_root}` 活夹须「进库」或「放 _Library」。`{doc_root}\harvest` 只留台账与标准，不当摘录投放点（extract ≠ promote；流程与纳入门禁由席位 `00_orchestrator` 的 harvest 技能承担，00 只调度/门禁/复核；指针见 `skills.md` §3）。先吸收再抽完即搬，见 `zone-docs.md` §1 / `zone-del.md` §1。
+- **harvest：** 抽「怎么做」→ `{DEL}\harvest-park` 草稿；吸收进 MY-SKILLS 须「进skills」，写入 `{doc_root}` 活夹须「进库」或「放 _Library」。`{doc_root}\_harvest` 只留台账与标准，不当摘录投放点（extract ≠ promote；流程与纳入门禁由席位 `00_orchestrator` 的 harvest 技能承担，00 只调度/门禁/复核；指针见 `skills.md` §3）。先吸收再抽完即搬，见 `zone-docs.md` §1 / `zone-del.md` §1。
 - **closeout：** 物理落点与精简；**不是** harvest 的替代步骤。
 - **harvest 也不代替搬盘：** 抽完仍须按 closeout 把字节落到 `_DataBase` / `{doc_root}` / `.Del` / `paper\`。
 - **harvest 剩余件 / 先判 H1–H4 / 轮次去留** → `zone-del.md` §1 / §2 与 `zone-docs.md` §1（本文件不复写判据）。
@@ -119,9 +119,9 @@ owns: [Z1, Z2]
 | 需查看件 / 在做项目的查阅入口 | `{memo_dir}` 不放 `.lnk`；查阅入口与原件不搬家、不另存 → `execution.md` |
 | 报告 / QC（HTML，中间） | 子工程 `ref\` 或阶段夹；否则 `{DEL}` |
 | DOCX 稿件 / XLSX 终表 | 子工程根；稿名见 `manuscript-docx.md`「SCI 稿件文件名」 |
-| 文献全文（PDF / HTML） | `{lib_root}\references\`（路径、命名与三类保留见 `library-taxonomy.md`）；子工程 `ref\refer\` 只留 `DOI_*.md` / `NOID_*.md` 指针 |
-| 期刊池 / 批件 | `{lib_root}\journals\index.csv`；`{lib_root}\ethics\approvals\<L1>\<L2>\`（口径 `library-taxonomy.md`） |
-| 扫描参数 / 实验室参考范围 | `{lib_root}\scanner-registry\`；`{lib_root}\lab-ref-ranges\`（查找口径 `project-fact-lookup.md`） |
+| 文献全文（PDF / HTML） | `{lib_root}\_references\`（路径、命名与三类保留见 `library-taxonomy.md`）；子工程 `ref\refer\` 只留 `DOI_*.md` / `NOID_*.md` 指针 |
+| 期刊池 / 批件 | `{lib_root}\_journals\index.csv`；`{lib_root}\_ethics\approvals\<L1>\<L2>\`（口径 `library-taxonomy.md`） |
+| 扫描参数 / 实验室参考范围 | `{lib_root}\_scanner-registry\`；`{lib_root}\_lab-ref-ranges\`（查找口径 `project-fact-lookup.md`） |
 
 - **单档 ≤1 GiB**；预计超限直接分 900 MiB 字节卷 + `分卷说明.md`，不先造大档再拆（细则 `zone-database.md`）。
 - 同一分析 `Results*.html` 与 `.xlsx` 冲突 → 以 HTML 为准并写明；清理旧稿 → §X2，长表口径按席位 `00_orchestrator` 的交付契约执行。
