@@ -16,7 +16,7 @@ up: My rule.md §5
 
 新建一个子库，先冻结三份契约，缺一不许建表、不许导数据：
 
-1. **`map.csv`**：源列 → 目标列的逐列契约，13 列固定（见下表）。文件名即 `map.csv`（目录名已含 slug）；开工落 `{RAW}\_lab\db-runtime\db5t\_work\<slug>\`，收口后随库。
+1. **`map.csv`**：源列 → 目标列的逐列契约，13 列固定（见下表）。文件名即 `map.csv`（目录名已含 slug）；开工落 `{RAW}\.lab\db-runtime\db5t\_work\<slug>\`，收口后随库。
 2. **`qc_codes.tsv`**：`qc.code` 受控词表，家族级台账，新增码必须先在词表登记。
 3. **`schema.sql`**：结构唯一真源，由 `schema-v1.md` 反编译生成；手工改库不算建库。生成物落
    `{CODES}\tools\db-library\db5t\schema.sql`，随 MY-CODES 提交；生成与校验用 `mkschema.py`
@@ -222,12 +222,12 @@ _DataBase\
 │  ├─ __zip\thesis\<slug>\ ← 论文原件目标落点（勿再新建 _thesis）
 │  └─ <slug>\               ← 子工程叶：<slug>db（clin / person / qc / src / _modules_* / *_value）+ 收工件 paper\
 ├─ …共 31 个家族
-└─ _lab\                      ← 不再新建 _work 类工作区；_grants / _reviews / _teach / _med 在 `{RAW}` 根，保持原 `_` 前缀
+└─ .lab\                      ← 不再新建 _work 类工作区；_grants / _reviews / _teach / _med 在 `{RAW}` 根，保持原 `_` 前缀
 ```
 
 - 家族库与子库文件名必须等于所在目录名 + `db`。
 - 勿再新建 `_thesis`；论文目标落点 `__zip\thesis\<slug>\`；实体改挂待另点名。
-- 非家族目录 `_lab` 留 `_DataBase` 根；`_grants` / `_reviews` / `_teach` / `_med` 留在 `{RAW}` 根，保持原 `_` 前缀；`Family` 容器层已退役，勿重建。
+- 非家族目录 `.lab` 留 `_DataBase` 根；`_grants` / `_reviews` / `_teach` / `_med` 留在 `{RAW}` 根，保持原 `_` 前缀；`Family` 容器层已退役，勿重建。
 - `__zip` 下普通叶仍 ≤2 层（`__zip\<leaf>\<文件>`）；`__zip\thesis\<slug>\<文件>` 是学位支例外。
 - 自 `_DataBase` 起：家族深 1，叶深 2，子库文件深 3（`Family` 容器层已退役）。现行盘面已迁入 `{RAW}\<family>\`。
 - 叶库预置官方模态空桩（白名单 7 对：`_modules_<mod>` + `<mod>_value`，即使现行工作簿空席不垫）；白名单外的特征域须成对追加，禁止多模态共用一张长表。不要把「库里已有某模态宽表」读成「这份工作簿有该模态数据」。

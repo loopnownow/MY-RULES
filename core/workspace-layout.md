@@ -14,9 +14,9 @@ up: My rule.md §5
 
 | 根 | 角色 | 细则 |
 |---|---|---|
-| `{RAW}` | **数据库**（`_DataBase`）：课题原始件（`{RAW}\<family>\` 家族桶 `_PHI` / `__zip`，学位改挂 `__zip\thesis`；勿再新建 `_thesis`）+ `_` 非课题分支 + `_lab` 历史档只读；除 `_index.csv` / `_index-nonpaper.csv` / `_diseases.csv` 外只读除非点名 | `zone-database.md`；表结构见 `db-schema.md`；身份表见 `db-schema-identity.md`；D 码见 `db-gates.md`；D87+ 见 `db-gates-data.md`；建库契约 `db-build-contract.md` |
+| `{RAW}` | **数据库**（`_DataBase`）：课题原始件（`{RAW}\<family>\` 家族桶 `_PHI` / `__zip`，学位改挂 `__zip\thesis`；勿再新建 `_thesis`）+ `_` 非课题分支 + `.lab` 历史档只读；除 `_index.csv` / `_index-nonpaper.csv` / `_diseases.csv` 外只读除非点名 | `zone-database.md`；表结构见 `db-schema.md`；身份表见 `db-schema-identity.md`；D 码见 `db-gates.md`；D87+ 见 `db-gates-data.md`；建库契约 `db-build-contract.md` |
 | `{DEL}` | AI 可操作临时 / 移出区（`_by-project` / `_by-function`）；**syn 不同步**（`/XD .Del`） | `zone-del.md` |
-| `{doc_root}` / `{lib_root}` | **资料库**：并入 `{RAW}`。来源子夹为 `_references` / `_ethics` / `_journals` / `_templates` / `_test` / `_harvest` / `_glossary` / `_lit-bank` / `_lab-ref-ranges` / `_scanner-registry`，以及原已带前缀的 `_grants` / `_reviews` / `_teach` / `_med`。根上说明文件在 `{RAW}\_library`。旧根 `_Library` 不再是活根 | `zone-docs.md`；`library-taxonomy.md` |
+| `{doc_root}` / `{lib_root}` | **资料库**：并入 `{RAW}`。来源子夹为 `_references`（含书目 `_references\_lit-bank`）/ `_ethics` / `_journals` / `_templates` / `_test` / `_harvest` / `_glossary` / `_lab-ref-ranges` / `_scanner-registry`，以及原已带前缀的 `_grants` / `_reviews` / `_teach` / `_med`。根上说明文件在 `{RAW}\_library`。旧根 `_Library` 不再是活根 | `zone-docs.md`；`library-taxonomy.md` |
 | `{github_root}` | 三仓 MY-RULES / MY-SKILLS / MY-CODES（旧名 `{doc_root}\GitHub`） | `My rule.md` §4 / §7 |
 | `{mem_root}` | bot 记忆导出（仅隐私 + 可变 SSOT）；查阅授权 → `My rule.md` §2 | `execution.md` |
 | `{lab_root}` | 分阶段子工程工作区（`drafting` / `pre-submit` / `reviewing` (accepted/archived retired)） | `zone-projects.md` |
