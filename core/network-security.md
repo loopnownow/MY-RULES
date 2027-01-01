@@ -53,6 +53,12 @@ HIS/PACS 登录客户端只留在医院机器。禁止把 Selenium 脚本、HIS 
 - **会话环境变量 ≠ 改系统代理**（见下条「不改代理」）。
 - 直连 GitHub 失败时用本节会话代理。若会话代理仍失败：改用 cursor-github 或 GitHub API，再同步本地克隆。
 
+### DSH 默认直连
+
+- DSH（桌面应用、模型 API 调用、其会话内工具与子代理）默认直连，不开代理：不得为 DSH 设置 `HTTP_PROXY` / `HTTPS_PROXY` / `ALL_PROXY` / `NODE_USE_ENV_PROXY`，也不让系统代理带它走。
+- 不要在系统代理开启时启动 DSH；关掉代理后若 DSH 仍连不上，重启 DSH 清掉启动时带入的旧代理环境，不要为此重新打开系统代理。
+- 仅当某个公网请求直连失败（典型：`git` / `gh` 访问 GitHub）时，才对该请求或该 shell 会话临时使用本机代理，用完撤销；模型请求不转代理。
+
 ## 本机 DeepSeek
 
 控制本机 DeepSeek（DSH）只用本机本地界面，禁止用 ngrok、Cloudflare Tunnel 或其他公网隧道；禁止把 token 写入聊天；禁止把 3080 端口暴露到公网。DSH 桌面应用须保持运行。
