@@ -5,7 +5,7 @@ description: 库分类 L1/L2、文献三库与其它根席分工、批件与期�
 
 # 库分类与三库契约（L1/L2 SSOT）
 
-**范围**：`{lib_root}` 的现役根席：`references`（全文）、`lit-bank`（书目）、`journals`（期刊池）、`ethics`（批件/提取）、`lab-ref-ranges`（写稿/审稿数值可压性）、`glossary`（自有写作语料）、`scanner-registry`（扫描参数）。`authors`（作者名册）已退役，不再是现役根席；稿件首页人员信息记 `{mem_root}\人员.xlsx` 的「工作单」。范围还包括子工程 `ref\citation` / `ref\refer` 的分工。文献侧三库（references / lit-bank / journals）与 ethics 的 L1/L2 仍按 §1–§4；后四席不按临床 L1/L2 归类。
+**范围**：`{lib_root}` 的现役根席：`references`（全文；书目在 `_references\_lit-bank`）、`journals`（期刊池）、`ethics`（批件/提取）、`lab-ref-ranges`（写稿/审稿数值可压性）、`glossary`（自有写作语料）、`scanner-registry`（扫描参数）。`authors`（作者名册）已退役，不再是现役根席；稿件首页人员信息记 `{mem_root}\人员.xlsx` 的「工作单」。范围还包括子工程 `ref\citation` / `ref\refer` 的分工。文献侧（references 含 lit-bank 书目 / journals）与 ethics 的 L1/L2 仍按 §1–§4；后四席不按临床 L1/L2 归类。
 
 权威顺序：用户当轮 > 本文件 > `project-ref-layout.md` > `zone-docs.md` / `workspace-layout.md`。
 
@@ -37,7 +37,7 @@ description: 库分类 L1/L2、文献三库与其它根席分工、批件与期�
 | 库 | 放 | 不放 |
 |---|---|---|
 | `{lib_root}\_references\<L1>\<L2>\` | 文献全文实体（PDF/HTML），一文一文件；文件名见下「references 命名」；`index.csv` 记 `doi,pmid,l1,l2,rel_path,sha256,source_project,fetched_at,notes` | 书目卡片、批件、稿件、第二份副本 |
-| `{lib_root}\_lit-bank\` | 书目 SSOT：`index.csv`（NLM 引用 + 结论 + 主题），**无 PDF** | 全文实体 |
+| `{lib_root}\_references\_lit-bank\` | 书目 SSOT：`index.csv`（NLM 引用 + 结论 + 主题），**无 PDF** | 全文实体 |
 | `{lib_root}\_journals\` | 期刊池 `index.csv`（单表；不再留 xlsx）/ `l1-l2-map.csv` / 选刊侧私有 `whitelist-submitted.csv` + `submission-prior.jsonl`（旧表按年重建时移 `{DEL}`，不留 `archive\`）/ 期刊版式本地记录 `format-records\` | 全文、`submission-urls.csv`、名单本体 |
 | `{lib_root}\_ethics\` | `approvals\<L1>\<L2>\` 批件 PDF + `approvals-index.xlsx` + `extract\`（briefs/phrases/doc-role/held-out 提取层） + **`sections\`** | 已填申请材料原件、第二份全文副本 |
 | `{lib_root}\_glossary\` | **自有写作语料 + 四层**（与 glossary README 同口径）：`words\` / `sentences\` / `paragraphs\` + `sections\*.md` **指针页**（无正文）+ `index.csv`（**13 列**，含 `sections` 列，**由 md 生成**）；证据层 `banks\`（jsonl + `glossary.db`，gitignore；`GATES.md` 已清）。环境变量 **`GLOSSARY_ROOT`**。判据 SSOT 在 local pack `vocab`（席位 `05_manuscript`；具名 advanced 同席）；此处只放实例 + `rule_ptr` | **他人文献**（不进 `references`/`lit-bank`）、L1/L2 归类、规则/词表本体 |
@@ -65,7 +65,7 @@ description: 库分类 L1/L2、文献三库与其它根席分工、批件与期�
 
 - 最新诊断标准 / 国际指南：`_references\guidelines\<L1|other>\`
 - 近 5 年相关研究：按临床专科 `_references\<L1>\<L2>\`；近 5 年按核对当日往前推
-- 本课题组研究（金山医院）：按临床专科 `_references\<L1>\<L2>\`，不另建课题组夹；书目可记在 `_lit-bank\index.csv`，层标 `fsk`
+- 本课题组研究（金山医院）：按临床专科 `_references\<L1>\<L2>\`，不另建课题组夹；书目可记在 `_references\_lit-bank\index.csv`，层标 `fsk`
 
 被替换或从文献表拿掉，不构成从库里拿掉 PDF 的理由。其他只核对过、但不属于这三类的文献，子工程留指针即可，不要求为此补 PDF。
 
@@ -82,7 +82,7 @@ description: 库分类 L1/L2、文献三库与其它根席分工、批件与期�
 - **伦理材料落点** = `{lib_root}\_ethics\`，只收两处产物：`approvals\<L1>\<L2>\` + `approvals-index.xlsx`（批件 PDF）、`extract\{briefs,phrases}\`（写作模式提取物，SSOT 层）。`sections\` 是空白表分节的生成物，不手放原件。`_DataBase` 侧不设伦理桶：原件按家族落 `{DEL}\retired-_ethics\<family>\`，带 sha256 台账。
 - **批件原件**：仅保留日期 ≥ 2023-11-10 的进 `{lib_root}\_ethics\approvals\<L1>\<L2>\`，并在 `approvals-index.xlsx` 登记。日期取批件批准日 / 文件标注日（能确定者；不能确定则按上条待判、留原夹、不得自填日期）；**早于 2023-11-10** 的批件原件 → `{DEL}`。分类口径见本节，不另造 approvals 路径。
 - **临床研究方案 + 知情同意书**：随所在家族整夹退役进 `{DEL}`，不落 `sections\`；文件名保留 `<CODE>__` 前缀便于回溯。harvest 只抽写作模式进 `extract\`，原件不留 `_DataBase`。
-- **`_DataBase\_lab\ethics` 子树**：禁止再建（→ 总图退役禁建表）；`_lab` 根其它历史档只读口径不变。
+- **`_DataBase\.lab\ethics` 子树**：禁止再建（→ 总图退役禁建表）；`.lab` 根其它历史档只读口径不变。
 - 申请包/申报原件不是批件：随家族退役进 `{DEL}`，不落 `{lib_root}\_ethics\sections\`。`{lib_root}\_ethics` 只收批件 PDF + 索引 + 提取层。
 - `{doc_root}` 目录命名 → §N2（`zone-docs.md`）。
 
@@ -98,7 +98,7 @@ description: 库分类 L1/L2、文献三库与其它根席分工、批件与期�
 ## 5 索引与巡检（harvest-watch）
 
 `{lib_root}\_library\INDEX.md` 的 Harvest watch 段是**索引清单**：只列路径、形态、计数、复查节奏
-（`_lit-bank/index.csv`、`_references/index.csv`、`_journals/index.csv`、`_journals/l1-l2-map.csv`、`_journals/whitelist-submitted.csv`、`_journals/submission-prior.jsonl`、`_ethics/approvals-index.xlsx`、`_glossary/index.csv` + `_glossary/banks/` 的 jsonl 与 `glossary.db`、`lab-ref-ranges` 工作簿、`scanner-registry` 工作簿与 `protocol-registry.csv`）。
+（`_references/_lit-bank/index.csv`、`_references/index.csv`、`_journals/index.csv`、`_journals/l1-l2-map.csv`、`_journals/whitelist-submitted.csv`、`_journals/submission-prior.jsonl`、`_ethics/approvals-index.xlsx`、`_glossary/index.csv` + `_glossary/banks/` 的 jsonl 与 `glossary.db`、`lab-ref-ranges` 工作簿、`scanner-registry` 工作簿与 `protocol-registry.csv`）。
 `authors\` 已退役，原夹在 `{DEL}\_keep-do-not-purge\_by-function\authors-retired-20261231\`，不进 Harvest watch。
 
 **禁止**把 PDF 全文、批件扫描、期刊全量行抽进技能正文；技能只引用路径与列名。

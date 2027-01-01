@@ -58,7 +58,7 @@ owns: [Z3, N2]
 - `authors\`：已退役，不再是活去向夹。原夹在 `{DEL}\_keep-do-not-purge\_by-function\authors-retired-20261231\`。去向类名字仍可叫 `authors`。首页人员信息 → `library-taxonomy.md` §2
 - `_journals\`：期刊池、投稿 prior、期刊版式本地记录 `_journals\format-records\`（选过的刊与投过的刊分两档，不写入 `index.csv`）
 - `_lab-ref-ranges\`：实验室参考范围
-- `_lit-bank\`：书目
+- `_references\_lit-bank\`：书目
 - `_references\`：文献全文；课题 `ref\refer` 只 DOI 指针
 - `_scanner-registry\`：扫描仪登记
 - `_templates\`：空白伦理/SCI骨架/清单/金样/brand

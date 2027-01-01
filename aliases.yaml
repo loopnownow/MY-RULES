@@ -17,7 +17,7 @@
 #   note    一句说明；不写规则正文
 
 version: 1
-updated: '2026-12-19'
+updated: '2027-01-01'
 owner: MY-RULES
 
 entries:
@@ -413,7 +413,7 @@ entries:
     kind: dir
     status: retired
     since: '2026-11-14'
-    note: '抢救文本与已吸收页原件已在 `_DataBase\_lab\doc-word\` 或 `0doc-corpus.db`；park 只留方法原文与入口散件。'
+    note: '抢救文本与已吸收页原件已在 `_DataBase\.lab\doc-word\` 或 `0doc-corpus.db`；park 只留方法原文与入口散件。'
   # ── 家族桶四类落点 2026-11-27 ─────────────────────────────────────
   - old: 'D:\MyProjects\_DataBase\<family>\_db'
     tokens: ['_db']
@@ -456,6 +456,54 @@ entries:
     since: '2026-11-28'
     note: '勿再新建 `_thesis`；学位 / 博士后 / 汇报稿原件目标落点 `__zip\thesis\<slug>\`。实体改挂待另点名。'
 
+  - old: '_DataBase\Family'
+    tokens: ['Family\\', '\\Family\\']
+    new: '_DataBase\<family>\'
+    kind: dir
+    status: retired
+    since: '2026-12-19'
+    note: 'Family container retired; dict.db at _DataBase\dict.db; do not recreate.'
+
+  # --- lit-bank / _lab 2027-01-01 ---
+  # No short tokens: bare _lit-bank remains the leaf folder name under _references;
+  # bare _lab would false-positive on _lab-ref-ranges (R3 boundary allows hyphen).
+  - old: 'D:\MyProjects\_DataBase\_lit-bank'
+    new: 'D:\MyProjects\_DataBase\_references\_lit-bank'
+    kind: dir
+    status: renamed
+    since: '2027-01-01'
+    ref: t26u
+    note: '书目整夹并入 _references\_lit-bank；全文库与书目索引分开保留。'
+  - old: 'D:\MyProjects\_DataBase\_lab'
+    new: 'D:\MyProjects\_DataBase\.lab'
+    kind: dir
+    status: renamed
+    since: '2027-01-01'
+    ref: t26u
+    note: '数据库历史档/建库活根改名为 .lab；_lab-ref-ranges 无关。'
+  - old: '{RAW}\_lab'
+    new: '{RAW}\.lab'
+    kind: dir
+    status: renamed
+    since: '2027-01-01'
+    ref: t26u
+    note: '同 _DataBase\_lab -> .lab。'
+
+  - old: 'D:\MyProjects\_DataBase\__lab'
+    new: 'D:\MyProjects\_DataBase\.lab'
+    kind: dir
+    status: renamed
+    since: '2027-01-01'
+    ref: t26u
+    note: '过渡名 __lab 再改为 .lab。'
+  - old: '{RAW}\__lab'
+    new: '{RAW}\.lab'
+    kind: dir
+    status: renamed
+    since: '2027-01-01'
+    ref: t26u
+    note: '同 __lab -> .lab。'
+
 # 术语登记（R15 词表；不是禁用表。现行用词「主人」保留，见 L0 §4）
 terms:
   A: 城城本人的修订与批注作者标记
@@ -473,11 +521,3 @@ terms:
   Cline: 不再新写的修订与批注作者标记；既有稿面不回改
   用户: 当轮发话者
   主人: 所有者（现行用词，与城城同指；R15 不禁用）
-
-  - old: '_DataBase\Family'
-    tokens: ['Family\\', '\\Family\\']
-    new: '_DataBase\<family>\'
-    kind: dir
-    status: retired
-    since: '2026-12-19'
-    note: 'Family container retired; dict.db at _DataBase\dict.db; do not recreate.'

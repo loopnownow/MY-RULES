@@ -36,8 +36,8 @@ aliases:
   doc_ethics_approvals: '{lib_root}\_ethics\approvals'
   doc_ethics_index: '{lib_root}\_ethics\approvals-index.xlsx'
   doc_glossary: '{lib_root}\_glossary'
-  doc_grants: '{RAW}\_lab\doc-word\03-research\grants'
-  doc_word_archive: '{RAW}\_lab\doc-word'
+  doc_grants: '{RAW}\.lab\doc-word\03-research\grants'
+  doc_word_archive: '{RAW}\.lab\doc-word'
   doc_lab_ste: '{SKILLS}\05_manuscript\advanced\lab-ste'
 
   # ── MY-CODES subdirectories (relative to {CODES}) ──────────────────
