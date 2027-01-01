@@ -456,24 +456,6 @@ entries:
     since: '2026-11-28'
     note: '勿再新建 `_thesis`；学位 / 博士后 / 汇报稿原件目标落点 `__zip\thesis\<slug>\`。实体改挂待另点名。'
 
-# 术语登记（R15 词表；不是禁用表。现行用词「主人」保留，见 L0 §4）
-terms:
-  A: 城城本人的修订与批注作者标记
-  Adm: 不得新写的历史标记，不再作为主人 harvest 标记
-  seats: '00–07 技能层'
-  城城: 所有者
-  Aitor: 总调度；亦为该席 Word 修订与批注作者标记
-  Bai: 该席 Word 修订与批注作者标记
-  Loopnow: 该席 Word 修订与批注作者标记
-  Aitee: 该席 Word 修订与批注作者标记
-  Victor: 该席 Word 修订与批注作者标记
-  Lee: 该席 Word 修订与批注作者标记
-  D: 本机 DeepSeek 改稿的修订与批注作者标记（不得写 A）
-  DSH: 本机 DeepSeek 工具名；既有稿面的作者标记 DSH 不回改，不再新写为作者标记
-  Cline: 不再新写的修订与批注作者标记；既有稿面不回改
-  用户: 当轮发话者
-  主人: 所有者（现行用词，与城城同指；R15 不禁用）
-
   - old: '_DataBase\Family'
     tokens: ['Family\\', '\\Family\\']
     new: '_DataBase\<family>\'
@@ -521,3 +503,21 @@ terms:
     since: '2027-01-01'
     ref: t26u
     note: '同 __lab -> .lab。'
+
+# 术语登记（R15 词表；不是禁用表。现行用词「主人」保留，见 L0 §4）
+terms:
+  A: 城城本人的修订与批注作者标记
+  Adm: 不得新写的历史标记，不再作为主人 harvest 标记
+  seats: '00–07 技能层'
+  城城: 所有者
+  Aitor: 总调度；亦为该席 Word 修订与批注作者标记
+  Bai: 该席 Word 修订与批注作者标记
+  Loopnow: 该席 Word 修订与批注作者标记
+  Aitee: 该席 Word 修订与批注作者标记
+  Victor: 该席 Word 修订与批注作者标记
+  Lee: 该席 Word 修订与批注作者标记
+  D: 本机 DeepSeek 改稿的修订与批注作者标记（不得写 A）
+  DSH: 本机 DeepSeek 工具名；既有稿面的作者标记 DSH 不回改，不再新写为作者标记
+  Cline: 不再新写的修订与批注作者标记；既有稿面不回改
+  用户: 当轮发话者
+  主人: 所有者（现行用词，与城城同指；R15 不禁用）
