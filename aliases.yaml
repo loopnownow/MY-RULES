@@ -87,7 +87,7 @@ entries:
     ref: t1791u/t1794u/t1796u
 
   - old: 'D:\MyProjects\_Docs'
-    new: 'D:\MyProjects\_Library'
+    new: 'D:\MyProjects\_DataBase'
     kind: dir
     status: renamed
     since: '2026-11-29'
@@ -103,12 +103,12 @@ entries:
     note: '三仓物理根；不再放在 {doc_root} 下。'
 
   - old: 'D:\MyProjects\_Docs\_library'
-    new: 'D:\MyProjects\_Library'
+    new: 'D:\MyProjects\_DataBase'
     kind: dir
     status: merged
     since: '2026-11-29'
     ref: t2397u
-    note: '{lib_root} 与 {doc_root} 同根，不再套一层 _library。'
+    note: '{lib_root} 与 {doc_root} 同根，根上说明文件在 `{RAW}\_library`。'
 
   - old: 'D:\MyProjects\_Docs\mem'
     new: 'D:\MyProjects\.Mem'
@@ -120,12 +120,12 @@ entries:
 
   - old: 'D:\MyProjects\0doc'
     tokens: ['0doc']
-    new: 'D:\MyProjects\_Library'
+    new: 'D:\MyProjects\_DataBase'
     kind: dir
     status: renamed
     since: '2026-11-08'
     ref: t1791u/t1794u/t1796u/t2397u
-    note: '中间名 _Docs；现行资料库根是 _Library。'
+    note: '中间名 _Docs；现行资料库已并入 _DataBase，来源子夹使用 _ 前缀。'
 
   - old: 'D:\MyProjects\00db'
     tokens: ['00db']
@@ -180,7 +180,7 @@ entries:
 
   - old: 'D:\MyProjects\_Docs\_bank'
     tokens: ['_bank']
-    new: 'D:\MyProjects\_Library\glossary'
+    new: 'D:\MyProjects\_DataBase\_glossary'
     kind: dir
     status: renamed
     since: '2026-11-01'
@@ -430,12 +430,11 @@ entries:
     since: '2026-11-27'
     note: '原始件池：按子工程分夹放压缩档与随档非表格件；学位一支目标落点 `__zip\thesis\<slug>\`，勿再新建 `_thesis`（实体改挂待另点名）；伦理一支整夹退役。'
   - old: 'D:\MyProjects\_DataBase\<family>\_share\ethics'
-    tokens: ['_ethics']
-    new: 'D:\MyProjects\_Library\ethics'
+    new: 'D:\MyProjects\_DataBase\_ethics'
     kind: ref_dir
     status: retired
     since: '2026-11-27'
-    note: '伦理材料不进 `_DataBase`：批件 PDF 与索引在 `approvals\`，写作模式提取物在 `extract\`；`sections\` 为生成物不手放；方案 / 知情同意随家族退役进 `{DEL}`。'
+    note: '伦理材料不进家族桶：批件 PDF 与索引在 `approvals\`，写作模式提取物在 `extract\`；`sections\` 为生成物不手放；方案 / 知情同意随家族退役进 `{DEL}`。'
   - old: 'modal_<mod>'
     tokens: ['modal_']
     new: '_modules_<mod>'

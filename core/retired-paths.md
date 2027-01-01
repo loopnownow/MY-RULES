@@ -18,7 +18,7 @@ up: My rule.md §5
 | 勿建 `_code\04-analysis\stats-analysis` | 禁止再建；改用 `{CODES}` |
 | 课题根或 `ref\` 下的 `results\` / `analysis\` / `materials\` / `exec\` / `code\` / `gates\` / `writing-refs\` / `raw-pre\` | 禁止再建；改用 `ref\` 地图（`project-ref-layout.md`） |
 | `harvest-sources-park` 吸收批次夹 | 禁止按旧批次名再建；原件去向见 `aliases.yaml` |
-| `<family>\_share\ethics` / `_DataBase` 伦理桶 | 禁止再建；伦理材料不进 `{RAW}`；批件与提取物 → `{lib_root}\ethics\`（`library-taxonomy.md` §3） |
+| `<family>\_share\ethics` / `_DataBase` 伦理桶 | 禁止再建；伦理材料不进家族桶；批件与提取物 → `{lib_root}\_ethics\`（`library-taxonomy.md` §3） |
 | `accepted` stage folder | retired; read as `reviewing`; closeout -> `{RAW}\<family>\<slug>\paper\` |
 | `archived` cold folder | retired; read as `{RAW}\<family>\<slug>\paper\` |
 | `_DataBase\Family` | retired; families at `_DataBase\<family>\`; `dict.db` -> `_DataBase\dict.db` |
